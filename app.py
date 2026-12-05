@@ -58,6 +58,22 @@ DATA_NOTICES = {
               "Do not use the doses on this page for Lidocaine; read them in the book itself. "
               "The drug class shown is wrong too.",
     },
+    "Pentobarbital": {
+        "fa": "متن دوز این صفحه مربوط به داروهای Euthanasia حاوی Pentobarbital است، نه دوزهای درمانی Pentobarbital. "
+              "از آن برای بیهوشی، آرام‌بخشی یا کنترل تشنج استفاده نکنید و دوز را از خود کتاب "
+              "(ویرایش ۱۰، حدود صفحه ۹۹۸) بخوانید.",
+        "en": "The dosage text on this page belongs to the pentobarbital euthanasia agents, not to therapeutic "
+              "Pentobarbital. Do not use it for anesthesia, sedation or seizure control; read the dose in the "
+              "book itself (10th edition, about page 998).",
+    },
+    "Praziquantel/Praziquantel Combination Products": {
+        "fa": "متن این صفحه با دوزهای فرآورده‌ی ترکیبی Emodepside/Praziquantel مخلوط است و بعضی عددها مربوط به "
+              "Emodepside است، نه Praziquantel (مثلاً 3 mg/kg در گربه). ماشین‌حساب برای این صفحه عددی نمی‌دهد؛ "
+              "دوز را از خود کتاب (ویرایش ۱۰، حدود صفحه ۱۰۵۳) بخوانید.",
+        "en": "The text on this page is mixed with doses of the Emodepside/Praziquantel combination, and some numbers "
+              "are emodepside's, not praziquantel's (for example 3 mg/kg in cats). The calculator gives no numbers "
+              "for this page; read the dose in the book itself (10th edition, about page 1053).",
+    },
 }
 
 # Build a lightweight index for autocomplete (name + class + species available)
