@@ -239,9 +239,13 @@ function renderDoseSelect() {
     : allDoses;
 
   if (!filtered.length) {
-    const msg = currentLang==="fa"
+    let msg = currentLang==="fa"
       ? `دوزی برای روش ${routeLabel(selectedRoute)} در پلامبز ثبت نشده — متن کامل را ببینید`
       : `No ${selectedRoute} dose in Plumb's — see full dosage text`;
+    // never send the vet to a text that is known to be wrong
+    if (currentDrug.data_notice) msg = currentLang==="fa"
+      ? "دوزی نیست؛ هشدار بالای صفحه را ببینید"
+      : "No dose; see the warning at the top";
     sel.innerHTML = `<option value="-1">${msg}</option>`;
     sel.disabled  = true;
     $("resultBox").hidden = true;
@@ -351,6 +355,12 @@ function setupTabs() {
 }
 
 function renderTabs() {
+  // Known error in this entry: said at the top and again above the text itself
+  const known  = currentDrug.data_notice;
+  const notice = known ? "⚠️ " + (currentLang==="fa" ? known.fa : known.en) : "";
+  $("drugNotice").hidden = !notice;
+  $("drugNotice").textContent = notice;
+
   // ── Dosage ──
   const dosageEl = $("tab-dosage");
   if (dosageEl) {
@@ -362,8 +372,8 @@ function renderTabs() {
       const raw = (s.text||"").replace(new RegExp("^"+escRegex(s.key)+":?\\s*","i"),"").trim();
       if (raw) html += `<span class="sp-head">${s.emoji} ${s.label_en}</span>\n${highlight(raw)}\n\n`;
     });
-    dosageEl.innerHTML = html.trim() ||
-      (currentLang==="fa"?"اطلاعاتی ثبت نشده است.":"No dosage information recorded.");
+    dosageEl.innerHTML = (notice ? `<div class="data-notice">${esc(notice)}</div>` : "") +
+      (html.trim() || (currentLang==="fa"?"اطلاعاتی ثبت نشده است.":"No dosage information recorded."));
   }
 
   // ── Precautions ──

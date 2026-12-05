@@ -47,11 +47,24 @@ SPECIES_EMOJI = {
     "GOATS": "🐐", "SMALL MAMMALS": "🐹", "PRIMATES": "🐒",
 }
 
+# Entries of drugs.json known to hold wrong text. The text stays; the page says so,
+# and the calculator gets no numbers from it.
+DATA_NOTICES = {
+    "Lidocaine, Local Anesthetic": {
+        "fa": "متن دوز این دارو در برنامه اشتباه است: این متن مربوط به Clonidine است، نه Lidocaine. "
+              "از دوزهای این صفحه برای Lidocaine استفاده نکنید و دوز آن را از خود کتاب بخوانید. "
+              "رده‌ی دارویی نوشته‌شده هم اشتباه است.",
+        "en": "The dosage text of this entry is wrong: it is the text of Clonidine, not Lidocaine. "
+              "Do not use the doses on this page for Lidocaine; read them in the book itself. "
+              "The drug class shown is wrong too.",
+    },
+}
+
 # Build a lightweight index for autocomplete (name + class + species available)
 DRUG_INDEX = []
 for name, d in DRUGS.items():
     species = list(d.get("species", {}).keys())
-    has_dose = any(d["species"][s]["doses"] for s in species)
+    has_dose = name not in DATA_NOTICES and any(d["species"][s]["doses"] for s in species)
     DRUG_INDEX.append({
         "name": name,
         "drug_class": d.get("drug_class"),
@@ -100,6 +113,7 @@ def api_drug(name):
     if not d:
         return jsonify({"error": "not found"}), 404
 
+    notice = DATA_NOTICES.get(name)
     species_out = []
     for sp, sd in d.get("species", {}).items():
         species_out.append({
@@ -108,12 +122,13 @@ def api_drug(name):
             "label_en": sp.title(),
             "emoji": SPECIES_EMOJI.get(sp, "🐾"),
             "text": sd["text"],
-            "doses": sd["doses"],
-            "available_routes": sd.get("available_routes", []),
+            "doses": [] if notice else sd["doses"],
+            "available_routes": [] if notice else sd.get("available_routes", []),
         })
 
     return jsonify({
         "name": name,
+        "data_notice": notice,
         "drug_class": d.get("drug_class"),
         "general_note": d.get("general_note", ""),
         "species": species_out,
