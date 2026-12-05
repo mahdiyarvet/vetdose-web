@@ -243,7 +243,7 @@ function renderDoseSelect() {
       ? `دوزی برای روش ${routeLabel(selectedRoute)} در پلامبز ثبت نشده — متن کامل را ببینید`
       : `No ${selectedRoute} dose in Plumb's — see full dosage text`;
     // never send the vet to a text that is known to be wrong
-    if (currentDrug.data_notice) msg = currentLang==="fa"
+    if (currentDrug.data_notice && !allDoses.length) msg = currentLang==="fa"
       ? "دوزی نیست؛ هشدار بالای صفحه را ببینید"
       : "No dose; see the warning at the top";
     sel.innerHTML = `<option value="-1">${msg}</option>`;

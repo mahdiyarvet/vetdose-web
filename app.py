@@ -47,9 +47,20 @@ SPECIES_EMOJI = {
     "GOATS": "🐐", "SMALL MAMMALS": "🐹", "PRIMATES": "🐒",
 }
 
-# Entries of drugs.json known to hold wrong text. The text stays; the page says so,
-# and the calculator gets no numbers from it.
+# Entries of drugs.json known to hold wrong or incomplete text. The text stays; the page says so,
+# and the calculator gets no numbers from it (only for the listed species, if "species" is given).
 DATA_NOTICES = {
+    "Acepromazine": {
+        "species": ("DOGS",),
+        "fa": "هشدار برای سگ: در بخش سگِ این صفحه فقط دوز برچسبی (label) آمده که خود کتاب آن را ۱۰ تا ۱۰۰ برابر "
+              "(یا بیشتر) بالاتر از نیاز اغلب موارد می‌داند و دوزهای کمتر extra-label را قویاً توصیه می‌کند. "
+              "ماشین‌حساب برای سگ عددی نمی‌دهد. دوزهای extra-label (مشترک سگ و گربه) در متن بخش گربه آمده است؛ "
+              "آن‌ها را آنجا یا در خود کتاب (ویرایش ۱۰، صفحه ۵ و ۶) بخوانید.",
+        "en": "Warning for dogs: the dog section of this page has only the label dose, which the book itself calls 10 to "
+              "100 times (or more) greater than needed for most indications; it strongly recommends lower extra-label "
+              "doses. The calculator gives no numbers for dogs. The extra-label doses (shared by dogs and cats) are in "
+              "the cat section's text; read them there or in the book itself (10th edition, pages 5-6).",
+    },
     "Lidocaine, Local Anesthetic": {
         "fa": "متن دوز این دارو در برنامه اشتباه است: این متن مربوط به Clonidine است، نه Lidocaine. "
               "از دوزهای این صفحه برای Lidocaine استفاده نکنید و دوز آن را از خود کتاب بخوانید. "
@@ -76,11 +87,17 @@ DATA_NOTICES = {
     },
 }
 
+def withheld(name, species):
+    """True if the calculator must get no numbers for this species of this entry."""
+    notice = DATA_NOTICES.get(name)
+    return bool(notice) and species in notice.get("species", (species,))
+
+
 # Build a lightweight index for autocomplete (name + class + species available)
 DRUG_INDEX = []
 for name, d in DRUGS.items():
     species = list(d.get("species", {}).keys())
-    has_dose = name not in DATA_NOTICES and any(d["species"][s]["doses"] for s in species)
+    has_dose = any(d["species"][s]["doses"] for s in species if not withheld(name, s))
     DRUG_INDEX.append({
         "name": name,
         "drug_class": d.get("drug_class"),
@@ -138,13 +155,13 @@ def api_drug(name):
             "label_en": sp.title(),
             "emoji": SPECIES_EMOJI.get(sp, "🐾"),
             "text": sd["text"],
-            "doses": [] if notice else sd["doses"],
-            "available_routes": [] if notice else sd.get("available_routes", []),
+            "doses": [] if withheld(name, sp) else sd["doses"],
+            "available_routes": [] if withheld(name, sp) else sd.get("available_routes", []),
         })
 
     return jsonify({
         "name": name,
-        "data_notice": notice,
+        "data_notice": notice and {"fa": notice["fa"], "en": notice["en"]},
         "drug_class": d.get("drug_class"),
         "general_note": d.get("general_note", ""),
         "species": species_out,
