@@ -376,8 +376,11 @@ function calculate() {
 
   const mgml = VetCalc.concentrationPerMl($("concInput").value, $("concUnit").value);
   const showHint = $("concUnit").value === "%" && mgml !== null;
-  $("concHint").hidden = !showHint;
+  // No concentration yet: say what is needed to get the volume in ml
+  const askConc = !!result.total && !result.volume && !result.error && !$("concField").hidden && !$("concInput").value.trim();
+  $("concHint").hidden = !(showHint || askConc);
   if (showHint) $("concHint").textContent = `${VetCalc.parseNumber($("concInput").value)}% = ${VetCalc.format(mgml)} mg/ml`;
+  else if (askConc) $("concHint").textContent = t("برای محاسبه حجم (ml)، غلظت دارو را وارد کنید و واحد آن را انتخاب کنید.", "Enter the drug concentration and pick its unit to get the volume (ml).");
 
   $("calcError").hidden = !result.error;
   if (result.error) $("calcError").textContent = t(...CALC_ERRORS[result.error]);
