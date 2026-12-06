@@ -41,6 +41,17 @@ class AppTests(unittest.TestCase):
         self.assertFalse([d for s in data["species"] for d in s["book_doses"]])
         self.assertIsNone(self.client.get("/api/drug/Enrofloxacin").get_json()["data_notice"])
 
+    def test_notice_withholds_only_its_species(self):
+        # remove an entry from DATA_NOTICES (and here) once approved rows replace its text
+        data = self.client.get("/api/drug/Acepromazine").get_json()
+        self.assertEqual(set(data["data_notice"]), {"fa", "en"})
+        for species in data["species"]:
+            if species["key"] in ("DOGS", "CATS"):
+                self.assertEqual(species["book_doses"], [], species["key"])
+        index = {d["name"]: d for d in self.client.get("/api/drugs").get_json()}
+        self.assertFalse(index["Pentobarbital"]["has_dose"])
+        self.assertFalse(index["Lidocaine, Local Anesthetic"]["has_dose"])
+
     def test_drug_data(self):
         data = self.client.get("/api/drug/Enrofloxacin").get_json()
         self.assertTrue(data["species"])
