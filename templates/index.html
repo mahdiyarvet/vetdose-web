@@ -6,7 +6,7 @@
   <title>VetDose Pro — محاسبه‌گر دوز داروهای دامپزشکی</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='fonts.css') }}"/>
   <link rel="stylesheet" href="{{ url_for('static', filename='tabler-icons.css') }}"/>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=11) }}"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=12) }}"/>
   <!-- PWA -->
   <link rel="manifest" href="/manifest.json"/>
   <meta name="theme-color" content="#2dd4a7"/>
@@ -74,29 +74,29 @@
           <label for="speciesSelect" data-fa="گونه حیوان" data-en="Species">گونه حیوان</label>
           <select id="speciesSelect"></select>
         </div>
-        <div class="calc-field">
-          <label for="weightInput" data-fa="۱. وزن (کیلوگرم)" data-en="1. Weight (kg)">۱. وزن (کیلوگرم)</label>
+        <div class="calc-field step">
+          <label for="weightInput" data-fa="وزن (کیلوگرم)" data-en="Weight (kg)">وزن (کیلوگرم)</label>
           <input type="text" inputmode="decimal" id="weightInput" autocomplete="off" placeholder="0.0"/>
         </div>
       </div>
 
       <!-- Steps 2-4, all from the book: route, then dosing interval for that route, then the dose -->
       <p class="no-dose" id="noDose" hidden></p>
-      <div class="calc-field" id="routeField">
-        <span class="field-caption" data-fa="۲. راه تجویز" data-en="2. Route">۲. راه تجویز</span>
+      <div class="calc-field step" id="routeField">
+        <span class="field-caption" data-fa="راه تجویز" data-en="Route">راه تجویز</span>
         <div class="interval-row" id="routeButtons"></div>
       </div>
-      <div class="calc-field" id="intervalField" hidden>
-        <span class="field-caption" data-fa="۳. فاصله‌ی تجویز (هر چند وقت یک‌بار)" data-en="3. Dosing interval">۳. فاصله‌ی تجویز (هر چند وقت یک‌بار)</span>
+      <div class="calc-field step" id="intervalField" hidden>
+        <span class="field-caption" data-fa="فاصله‌ی تجویز (هر چند وقت یک‌بار)" data-en="Dosing interval">فاصله‌ی تجویز (هر چند وقت یک‌بار)</span>
         <div class="interval-row" id="intervalButtons"></div>
       </div>
-      <div class="calc-field" id="doseField" hidden>
-        <span class="field-caption" data-fa="۴. دوز (طبق کتاب)" data-en="4. Dose (as in the book)">۴. دوز (طبق کتاب)</span>
+      <div class="calc-field step" id="doseField" hidden>
+        <span class="field-caption" data-fa="دوز (طبق کتاب)" data-en="Dose (as in the book)">دوز (طبق کتاب)</span>
         <div class="dose-options" id="doseOptions"></div>
       </div>
 
       <!-- Concentration: typed by the vet -->
-      <div class="calc-field" id="concField" hidden>
+      <div class="calc-field step" id="concField" hidden>
         <label for="concInput" data-fa="غلظت دارو" data-en="Drug concentration">غلظت دارو</label>
         <div class="input-unit">
           <input type="text" inputmode="decimal" id="concInput" autocomplete="off"
@@ -141,7 +141,7 @@
 
   <!-- Empty state -->
   <section id="emptyState" class="empty-state">
-    <i class="ti ti-paw" aria-hidden="true" style="font-size:52px;color:var(--accent);display:block;margin-bottom:16px;"></i>
+    <i class="ti ti-paw" aria-hidden="true" style="font-size:44px;color:var(--accent);"></i>
     <h2 data-fa="جستجوی دوز داروهای دامپزشکی" data-en="Search veterinary drug dosages">جستجوی دوز داروهای دامپزشکی</h2>
     <p data-fa="نام دارو را به انگلیسی تایپ کنید" data-en="Type a drug name in English">نام دارو را به انگلیسی تایپ کنید</p>
   </section>
@@ -160,7 +160,7 @@
 </footer>
 
 <script src="{{ url_for('static', filename='calc.js', v=10) }}"></script>
-<script src="{{ url_for('static', filename='app.js', v=16) }}"></script>
+<script src="{{ url_for('static', filename='app.js', v=17) }}"></script>
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/sw.js', {scope: '/'});

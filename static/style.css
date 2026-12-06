@@ -176,3 +176,102 @@ body:not([data-lang="en"]) .dose-amount { text-align:right; }
   .result-box { grid-template-columns:1fr; }
   #drugName { font-size:20px; }
 }
+
+/* ───────── Polish ───────── */
+:root { --radius:18px; --radius-sm:12px; --shadow:0 10px 30px rgba(0,0,0,.28), 0 1px 0 rgba(255,255,255,.04) inset; }
+.card { background:linear-gradient(180deg,#202a36 0%,var(--surface) 100%); border-color:#2f3b49; }
+.calc-card { position:relative; overflow:hidden; }
+.calc-card::before { content:''; position:absolute; inset:0 0 auto 0; height:3px; background:linear-gradient(90deg,var(--accent),var(--blue)); }
+@keyframes rise { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+.calc-field.step, .result-box, .drug-header-card, .calc-prompt { animation:rise .28s ease both; }
+
+/* Header */
+.brand-mark { width:50px; height:50px; border-radius:15px; box-shadow:0 8px 22px rgba(45,212,167,.35), 0 0 0 4px rgba(45,212,167,.08); }
+.brand-text h1 { letter-spacing:.2px; }
+.lang-toggle { border-radius:999px; padding:8px 16px; }
+
+/* Search */
+#drugSearch { padding:15px 46px; font-size:16px; border-radius:14px; background:#121920; }
+#drugSearch:focus { box-shadow:0 0 0 4px rgba(45,212,167,.16); }
+.suggestions { border-radius:14px; box-shadow:0 14px 34px rgba(0,0,0,.4); overflow:hidden auto; }
+.sugg-item { padding:12px 16px; }
+
+/* Drug header */
+.drug-header-card { border-inline-start:4px solid var(--accent); }
+#drugName { font-size:28px; letter-spacing:.2px; }
+.drug-class { display:inline-block; margin-top:8px; padding:3px 12px; border-radius:999px; background:var(--accent-soft); font-size:12.5px; }
+
+/* Calculator steps: round numbered badges */
+.calc-card { counter-reset:step; }
+.section-title::before { display:none; }
+.section-title { font-size:18px; }
+.section-title::after { content:''; flex:1; height:1px; background:linear-gradient(90deg,var(--border),transparent); }
+[dir="rtl"] .section-title::after, body:not([data-lang="en"]) .section-title::after { background:linear-gradient(270deg,var(--border),transparent); }
+.calc-field.step { counter-increment:step; }
+.calc-field.step > label, .calc-field.step > .field-caption { display:flex; align-items:center; gap:10px; font-size:14px; font-weight:600; color:var(--text); margin-bottom:10px; }
+.calc-field.step > label::before, .calc-field.step > .field-caption::before {
+  content:counter(step); content:counter(step, persian);
+  flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center;
+  background:var(--accent); color:#04201a; font-size:14px; font-weight:800; font-family:var(--font-fa);
+  box-shadow:0 0 0 4px rgba(45,212,167,.14);
+}
+body[data-lang="en"] .calc-field.step > label::before, body[data-lang="en"] .calc-field.step > .field-caption::before { content:counter(step); font-family:var(--font-en); }
+.calc-field select, .calc-field input { padding:13px 15px; border-radius:var(--radius-sm); background:#121920; }
+.calc-field select:focus, .calc-field input:focus { box-shadow:0 0 0 4px rgba(45,212,167,.16); }
+#weightInput { font-size:20px; font-weight:600; }
+
+/* Routes: tinted tiles with an icon medallion */
+#routeButtons { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+.route-btn { --rc:154,167,180; display:grid; grid-template-columns:auto 1fr; grid-template-rows:auto auto; column-gap:11px; align-items:center; text-align:start;
+  padding:11px 13px; border-radius:14px; border:1.5px solid rgba(var(--rc),.28); background:rgba(var(--rc),.07); color:var(--text); transition:.16s; }
+.route-btn:hover { background:rgba(var(--rc),.14); transform:translateY(-1px); }
+.route-btn .ti { grid-row:1 / 3; width:38px; height:38px; border-radius:50%; display:grid; place-items:center; font-size:20px; background:rgba(var(--rc),.18); color:rgb(var(--rc)) !important; transition:.16s; }
+.route-btn .route-abbr { grid-column:2; font-size:15px; line-height:1.3; }
+.route-btn .route-name { grid-column:2; font-size:12px; color:var(--text-soft); line-height:1.3; opacity:1; }
+.route-btn.r-iv { --rc:111,177,255; } .route-btn.r-im { --rc:255,180,84; } .route-btn.r-sc { --rc:199,155,255; }
+.route-btn.r-po { --rc:91,224,184; } .route-btn.r-other { --rc:154,167,180; }
+.route-btn[aria-pressed="true"] { background:rgba(var(--rc),.2); border-color:rgb(var(--rc)); box-shadow:0 0 0 4px rgba(var(--rc),.14); color:var(--text); }
+.route-btn[aria-pressed="true"] .ti { background:rgb(var(--rc)); color:#101820 !important; }
+.route-btn[aria-pressed="true"] .route-name { color:var(--text); }
+
+/* Intervals: segmented pills */
+#intervalButtons .interval-btn { padding:10px 16px; border-radius:999px; background:#121920; border-width:1.5px; transition:.16s; }
+#intervalButtons .interval-btn:hover { border-color:var(--accent); color:var(--text); }
+#intervalButtons .interval-btn[aria-pressed="true"] { background:var(--accent); color:#04201a; box-shadow:0 4px 14px rgba(45,212,167,.3); }
+
+/* Dose cards */
+.dose-option { border-radius:14px; background:#121920; border-width:1.5px; transition:.16s; position:relative; }
+.dose-option::before { content:''; position:absolute; inset-block:0; inset-inline-start:0; width:4px; background:var(--border); transition:.16s; }
+.dose-option.selected { background:linear-gradient(180deg,#12261f,#121920); box-shadow:0 8px 24px rgba(45,212,167,.12); }
+.dose-option.selected::before { background:var(--accent); }
+.dose-pick { padding:14px 16px 14px 20px; }
+.dose-amount { font-size:20px; font-weight:700; color:#eafff9; }
+.dose-note { margin-top:2px; line-height:1.6; }
+.badge { padding:2px 10px; font-weight:500; }
+
+/* Result: the answer, as a glowing hero */
+.result-box { gap:14px; margin-top:20px; }
+.result-item { border-radius:16px; padding:18px 16px; background:linear-gradient(180deg,#12382f,#0f2f27); border:1.5px solid #1f6b57; }
+.result-item.blue { background:radial-gradient(120% 140% at 50% 0%,#1d4378 0%,#13284a 70%); border:1.5px solid #3b78c9; box-shadow:0 12px 34px rgba(77,150,255,.22); padding:24px 16px; }
+.result-item.blue .result-value { font-size:44px; line-height:1.15; color:#e3efff; text-shadow:0 2px 18px rgba(77,150,255,.45); }
+.result-item.blue .result-label { font-size:13.5px; letter-spacing:.3px; }
+.result-value { font-weight:800; }
+.calc-note { border-top-style:solid; border-color:var(--border-soft); }
+.calc-prompt { border-radius:var(--radius-sm); }
+.dose-hint { background:rgba(45,212,167,.07); border-radius:10px; padding:8px 12px; }
+.dose-warning { border-radius:12px; }
+
+/* Tabs as a segmented control */
+.tabs { background:#121920; padding:5px; border-radius:999px; border:1px solid var(--border); display:flex; flex-wrap:nowrap; gap:4px; width:100%; }
+.tab { flex:1 1 auto; border:none; background:transparent; padding:9px 10px; white-space:nowrap; text-align:center; font-size:13px; }
+.tab.active { box-shadow:0 4px 14px rgba(45,212,167,.28); }
+
+/* Empty state */
+.empty-state .ti { display:grid; margin-inline:auto; place-items:center; width:84px; height:84px; border-radius:50%; background:radial-gradient(circle,#123d33,#0f2a24); box-shadow:0 0 0 8px rgba(45,212,167,.07); margin-bottom:18px; }
+
+@media (max-width:560px) {
+  #routeButtons { grid-template-columns:1fr 1fr; }
+  .result-item.blue .result-value { font-size:40px; }
+}
+@media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
+@media (min-width:561px) { #routeButtons { grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); } }
