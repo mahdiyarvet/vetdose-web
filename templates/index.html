@@ -6,7 +6,7 @@
   <title>VetDose Pro — محاسبه‌گر دوز داروهای دامپزشکی</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='fonts.css') }}"/>
   <link rel="stylesheet" href="{{ url_for('static', filename='tabler-icons.css') }}"/>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=9) }}"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=10) }}"/>
   <!-- PWA -->
   <link rel="manifest" href="/manifest.json"/>
   <meta name="theme-color" content="#2dd4a7"/>
@@ -101,6 +101,7 @@
 
       <div id="doseHints"></div>
       <p class="dose-warning" id="calcError" role="alert" hidden></p>
+      <p class="calc-prompt" id="calcPrompt" hidden></p>
 
       <!-- Results -->
       <div id="resultBox" class="result-box" hidden>
@@ -152,7 +153,7 @@
 </footer>
 
 <script src="{{ url_for('static', filename='calc.js', v=8) }}"></script>
-<script src="{{ url_for('static', filename='app.js', v=12) }}"></script>
+<script src="{{ url_for('static', filename='app.js', v=13) }}"></script>
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/sw.js', {scope: '/'});

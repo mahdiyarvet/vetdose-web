@@ -126,6 +126,13 @@ body:not([data-lang="en"]) .dose-amount { text-align:right; }
 .result-item.blue .result-label { color:#8fbaff; }
 .result-value { display:block; font-size:24px; font-weight:700; color:#7ff0d8; font-family:var(--font-en); }
 .result-item.blue .result-value { color:#a9caff; }
+/* The volume in ml is the answer the vet came for: full width, first, large */
+.result-item.blue { grid-column:1 / -1; order:-1; padding:20px 16px; border-width:2px; }
+.result-item.blue .result-label { font-size:14px; }
+.result-item.blue .result-value { font-size:38px; }
+.calc-prompt { font-size:14px; color:var(--accent-text); background:var(--accent-soft); border:1px dashed #1b5a4a; border-radius:var(--radius-sm); padding:10px 12px; margin-top:12px; }
+.calc-prompt[hidden] { display:none; }
+.conc-hint.ask { direction:inherit; text-align:start; font-family:inherit; font-size:13px; }
 .calc-note { font-size:13px; color:var(--text-soft); margin-top:12px; padding-top:10px; border-top:1px dashed var(--border); font-family:var(--font-en); direction:ltr; text-align:left; }
 
 /* Calculator errors */

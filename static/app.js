@@ -218,7 +218,10 @@ function intervalOrder(key) {
 
 function setupCalculator() {
   ["weightInput", "concInput"].forEach(id => $(id).addEventListener("input", calculate));
-  $("concUnit").addEventListener("change", calculate);
+  $("concUnit").addEventListener("change", () => {
+    try { if ($("concUnit").value) localStorage.setItem("vd_conc_unit", $("concUnit").value); } catch (e) {}
+    calculate();
+  });
 }
 
 // A dose or concentration must never carry over to another drug or species
@@ -230,7 +233,12 @@ function resetDoseInputs() {
   renderDoses();
 }
 
+function savedConcUnit() {
+  try { return localStorage.getItem("vd_conc_unit") || ""; } catch (e) { return ""; }
+}
+
 // The unit starts empty on purpose: 10 % and 10 mg/ml differ tenfold.
+// Only a unit the vet picked earlier is pre-selected.
 function renderConcUnits() {
   const units = selectedDose ? CONC_UNITS[selectedDose.unit] : [];
   const sel = $("concUnit");
@@ -238,7 +246,10 @@ function renderConcUnits() {
   sel.innerHTML = "";
   if (units.length > 1) sel.add(new Option(t("واحد…", "unit…"), ""));
   units.forEach(u => sel.add(new Option(u, u)));
+  const remembered = savedConcUnit();
   if (units.includes(previous)) sel.value = previous;
+  // the unit the vet picked last time (they chose it themselves, so it is not a silent default)
+  else if (!previous && units.length > 1 && units.includes(remembered)) sel.value = remembered;
   // e.g. switching to IU: a number typed as mg/ml must not be reused as IU/ml
   else if (previous) $("concInput").value = "";
   $("concField").hidden = !units.length;
@@ -379,8 +390,14 @@ function calculate() {
   // No concentration yet: say what is needed to get the volume in ml
   const askConc = !!result.total && !result.volume && !result.error && !$("concField").hidden && !$("concInput").value.trim();
   $("concHint").hidden = !(showHint || askConc);
+  $("concHint").classList.toggle("ask", askConc && !showHint);
   if (showHint) $("concHint").textContent = `${VetCalc.parseNumber($("concInput").value)}% = ${VetCalc.format(mgml)} mg/ml`;
   else if (askConc) $("concHint").textContent = t("برای محاسبه حجم (ml)، غلظت دارو را وارد کنید و واحد آن را انتخاب کنید.", "Enter the drug concentration and pick its unit to get the volume (ml).");
+
+  // A dose is picked but the weight is missing: say so instead of staying blank
+  const needWeight = !!selectedDose && selectedDose.basis !== "animal" && !result.total && !result.error && !$("weightInput").value.trim();
+  $("calcPrompt").hidden = !needWeight;
+  if (needWeight) $("calcPrompt").textContent = t("ابتدا وزن حیوان (کیلوگرم) را وارد کنید.", "Enter the animal's weight (kg) first.");
 
   $("calcError").hidden = !result.error;
   if (result.error) $("calcError").textContent = t(...CALC_ERRORS[result.error]);
