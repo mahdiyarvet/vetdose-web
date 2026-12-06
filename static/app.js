@@ -241,7 +241,7 @@ function savedConcUnit() {
 // The unit starts empty on purpose: 10 % and 10 mg/ml differ tenfold.
 // Only a unit the vet picked earlier is pre-selected.
 function renderConcUnits() {
-  const units = selectedDose ? CONC_UNITS[selectedDose.unit] : [];
+  const units = (selectedDose && !NO_CONC_ROUTES.includes(selectedDose.route) && CONC_UNITS[selectedDose.unit]) || [];
   const sel = $("concUnit");
   const previous = sel.value;
   sel.innerHTML = "";
@@ -254,10 +254,18 @@ function renderConcUnits() {
   // e.g. switching to IU: a number typed as mg/ml must not be reused as IU/ml
   else if (previous) $("concInput").value = "";
   $("concField").hidden = !units.length;
+  // a dose per animal does not use the weight
+  $("weightInput").closest(".calc-field").hidden = selectedDose?.basis === "animal";
 }
 
 // "mg/kg", "mg/animal", "mg/m²", "µg/kg/min"
+// Counted units (drops, puffs, tablets...) are fixed doses: no weight, no concentration
+const COUNT_UNITS = ["drop", "inch", "puff", "pump", "packet", "tablet", "patch", "implant", "teaspoon", "syringe", "%"];
+// no concentration to type for these routes: the drug is not a solution to measure out in ml
+const NO_CONC_ROUTES = ["inhaled", "transdermal", "spray"];
+
 function doseUnitLabel(dose) {
+  if (COUNT_UNITS.includes(dose.unit) && dose.basis === "animal") return dose.unit;
   if (dose.basis === "animal") return `${dose.unit}/animal`;
   if (dose.basis === "m2") return `${dose.unit}/m²`;
   const per = dose.rate === "min" ? "/min" : dose.rate === "hour" ? "/h" : "";
@@ -268,7 +276,10 @@ function doseUnitLabel(dose) {
 function renderHints() {
   const hints = [];
   const dose = selectedDose;
-  if (dose?.basis === "animal") hints.push(t(
+  if (dose && COUNT_UNITS.includes(dose.unit) && dose.basis === "animal") hints.push(t(
+    "این یک دوز ثابت است (تعداد قطره، پاف، قرص و…)؛ وزن و غلظت لازم نیست.",
+    "This is a fixed dose (a count of drops, puffs, tablets...): no weight or concentration needed."));
+  else if (dose?.basis === "animal") hints.push(t(
     "این دوز به‌ازای هر حیوان است؛ وزن در محاسبه استفاده نمی‌شود.",
     "This dose is per animal: weight is not used."));
   if (dose?.basis === "m2") hints.push(t(
@@ -404,7 +415,7 @@ function calculate() {
   if (result.error) $("calcError").textContent = t(...CALC_ERRORS[result.error]);
 
   $("resultBox").hidden = !result.total;
-  $("formula").hidden = !result.total;
+  $("formula").hidden = !result.total || (COUNT_UNITS.includes(selectedDose?.unit) && selectedDose?.basis === "animal");
   if (!result.total) return;
   $("totalDose").textContent = result.total;
   $("volumeResult").hidden = !result.volume;

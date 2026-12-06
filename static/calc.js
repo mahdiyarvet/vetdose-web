@@ -68,6 +68,8 @@ const VetCalc = (() => {
     }
 
     if (doseUnit === "ml") return { total, volume: total, formula };
+    // drops, strips, puffs, tablets...: a count, not a mass: no concentration, no volume
+    if (!(doseUnit in MG_PER_UNIT) && !(doseUnit in IU_PER_UNIT)) return { total, volume: null, formula };
     if (!filled(conc)) return { total, volume: null, formula };
 
     if (parseNumber(conc) === null) return { error: "conc" };

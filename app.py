@@ -43,44 +43,20 @@ SPECIES_FA = {
     "GOATS": "بز",
     "SMALL MAMMALS": "پستانداران کوچک",
     "PRIMATES": "پستانداران نخستی",
+    "ALL": "همه‌ی گونه‌ها",
 }
 
 SPECIES_EMOJI = {
     "DOGS": "🐕", "CATS": "🐈", "DOGS & CATS": "🐕🐈", "HORSES": "🐎",
     "CATTLE": "🐄", "RABBITS": "🐇", "BIRDS": "🦜", "REPTILES": "🦎",
     "FERRETS": "🦦", "SWINE": "🐖", "PIGS": "🐖", "SHEEP": "🐑",
-    "GOATS": "🐐", "SMALL MAMMALS": "🐹", "PRIMATES": "🐒",
+    "GOATS": "🐐", "SMALL MAMMALS": "🐹", "PRIMATES": "🐒", "ALL": "🐾",
 }
 
 # Entries of drugs.json known to hold wrong or incomplete text. The text stays; the page says so,
 # and the calculator gets no numbers from it (only for the listed species, if "species" is given).
-# Drop an entry from here once vet-approved rows replace its text.
-DATA_NOTICES = {
-    "Lidocaine, Local Anesthetic": {
-        "fa": "متن دوز این دارو در برنامه اشتباه است: این متن مربوط به Clonidine است، نه Lidocaine. "
-              "از دوزهای این صفحه برای Lidocaine استفاده نکنید و دوز آن را از خود کتاب بخوانید. "
-              "رده‌ی دارویی نوشته‌شده هم اشتباه است.",
-        "en": "The dosage text of this entry is wrong: it is the text of Clonidine, not Lidocaine. "
-              "Do not use the doses on this page for Lidocaine; read them in the book itself. "
-              "The drug class shown is wrong too.",
-    },
-    "Pentobarbital": {
-        "fa": "متن دوز این صفحه مربوط به داروهای Euthanasia حاوی Pentobarbital است، نه دوزهای درمانی Pentobarbital. "
-              "از آن برای بیهوشی، آرام‌بخشی یا کنترل تشنج استفاده نکنید و دوز را از خود کتاب "
-              "(ویرایش ۱۰، حدود صفحه ۹۹۸) بخوانید.",
-        "en": "The dosage text on this page belongs to the pentobarbital euthanasia agents, not to therapeutic "
-              "Pentobarbital. Do not use it for anesthesia, sedation or seizure control; read the dose in the "
-              "book itself (10th edition, about page 998).",
-    },
-    "Praziquantel/Praziquantel Combination Products": {
-        "fa": "متن این صفحه با دوزهای فرآورده‌ی ترکیبی Emodepside/Praziquantel مخلوط است و بعضی عددها مربوط به "
-              "Emodepside است، نه Praziquantel (مثلاً 3 mg/kg در گربه). ماشین‌حساب برای این صفحه عددی نمی‌دهد؛ "
-              "دوز را از خود کتاب (ویرایش ۱۰، حدود صفحه ۱۰۵۳) بخوانید.",
-        "en": "The text on this page is mixed with doses of the Emodepside/Praziquantel combination, and some numbers "
-              "are emodepside's, not praziquantel's (for example 3 mg/kg in cats). The calculator gives no numbers "
-              "for this page; read the dose in the book itself (10th edition, about page 1053).",
-    },
-}
+# Drop an entry from here once vet-approved rows replace its text. Currently none.
+DATA_NOTICES = {}
 
 def withheld(name, species):
     """True if the calculator must get no numbers for this species of this entry."""
@@ -160,7 +136,7 @@ def api_drug(name):
         species_out.append({
             "key": sp,
             "label_fa": SPECIES_FA.get(sp, sp.title()),
-            "label_en": sp.title(),
+            "label_en": "All species" if sp == "ALL" else sp.title(),
             "emoji": SPECIES_EMOJI.get(sp, "🐾"),
             "text": sd["text"],
             "book_doses": [] if withheld(name, sp) else BOOK_DOSES.get((name, sp), []),

@@ -5,7 +5,9 @@ Run with:  python -m unittest
 import csv
 import os
 import tempfile
+import json
 import unittest
+import unittest.mock
 
 from app import DRUGS, app
 from default_doses import load_default_doses
@@ -33,22 +35,25 @@ class AppTests(unittest.TestCase):
         cattle = next(s for s in data["species"] if s["key"] == "CATTLE")
         self.assertIn("20 mg/mL", " ".join(cattle["warnings"]))
 
-    def test_known_wrong_entry_is_flagged(self):
-        # its dosage text is Clonidine's; if drugs.json gets fixed, remove the notice and this test
-        data = self.client.get("/api/drug/Lidocaine, Local Anesthetic").get_json()
-        self.assertIn("Clonidine", data["data_notice"]["fa"])
-        self.assertIn("Clonidine", data["data_notice"]["en"])
-        self.assertFalse([d for s in data["species"] for d in s["book_doses"]])
+    def test_notice_mechanism_withholds_doses(self):
+        # DATA_NOTICES is empty now (the wrong text of Lidocaine, Pentobarbital and Praziquantel was replaced
+        # by the book's); the mechanism must still work for any entry added later
+        import app as app_module
+        notice = {"fa": "x", "en": "y"}
+        with unittest.mock.patch.dict(app_module.DATA_NOTICES, {"Enrofloxacin": notice}):
+            data = self.client.get("/api/drug/Enrofloxacin").get_json()
+            self.assertEqual(data["data_notice"], notice)
+            self.assertFalse([d for s in data["species"] for d in s["book_doses"]])
         self.assertIsNone(self.client.get("/api/drug/Enrofloxacin").get_json()["data_notice"])
 
-    def test_notice_withholds_doses(self):
-        # remove an entry from DATA_NOTICES (and here) once approved rows replace its text
+    def test_formerly_wrong_entries_now_have_book_doses(self):
         index = {d["name"]: d for d in self.client.get("/api/drugs").get_json()}
-        for name in ("Pentobarbital", "Lidocaine, Local Anesthetic"):
+        for name in ("Pentobarbital", "Lidocaine, Local Anesthetic", "Praziquantel/Praziquantel Combination Products"):
             data = self.client.get("/api/drug/" + name).get_json()
-            self.assertEqual(set(data["data_notice"]), {"fa", "en"})
-            self.assertFalse([d for s in data["species"] for d in s["book_doses"]])
-            self.assertFalse(index[name]["has_dose"])
+            self.assertIsNone(data["data_notice"])
+            self.assertTrue([d for s in data["species"] for d in s["book_doses"]], name)
+            self.assertTrue(index[name]["has_dose"], name)
+            self.assertNotIn("Clonidine", json.dumps(data))
 
     def test_drug_data(self):
         data = self.client.get("/api/drug/Enrofloxacin").get_json()
