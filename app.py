@@ -56,18 +56,6 @@ SPECIES_EMOJI = {
 # and the calculator gets no numbers from it (only for the listed species, if "species" is given).
 # Drop an entry from here once vet-approved rows replace its text.
 DATA_NOTICES = {
-    "Acepromazine": {
-        "species": ("DOGS", "CATS"),
-        "fa": "هشدار برای سگ و گربه: ماشین‌حساب برای این دو گونه عددی نمی‌دهد. در عددهای گربه خطا بود (دوز داروی دیگر "
-              "و دوز سگ) و برای سگ فقط دوز برچسبی (label) آمده بود که خود کتاب آن را ۱۰ تا ۱۰۰ برابر (یا بیشتر) بالاتر از "
-              "نیاز اغلب موارد می‌داند و دوزهای کمتر extra-label را قویاً توصیه می‌کند. دوزها را در متن بخش گربه "
-              "(قسمت مشترک DOGS & CATS) یا در خود کتاب (ویرایش ۱۰، صفحه ۵ و ۶) بخوانید.",
-        "en": "Warning for dogs and cats: the calculator gives no numbers for these two species. The cat numbers held "
-              "errors (another drug's dose and a dog dose), and for dogs only the label dose was listed, which the book "
-              "itself calls 10 to 100 times (or more) greater than needed for most indications; it strongly recommends "
-              "lower extra-label doses. Read the doses in the cat section's text (the shared DOGS & CATS part) or in the "
-              "book itself (10th edition, pages 5-6).",
-    },
     "Lidocaine, Local Anesthetic": {
         "fa": "متن دوز این دارو در برنامه اشتباه است: این متن مربوط به Clonidine است، نه Lidocaine. "
               "از دوزهای این صفحه برای Lidocaine استفاده نکنید و دوز آن را از خود کتاب بخوانید. "
