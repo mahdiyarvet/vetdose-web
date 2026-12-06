@@ -188,6 +188,7 @@ const TAGS = {
   notrabbit:   ["برای جوندگان است، نه خرگوش", "for rodents, NOT rabbits"],
 };
 
+let selectedRoute = null;      // e.g. "iv" (lower case key of one route)
 let selectedInterval = null;   // e.g. "q12h"
 let selectedDose = null;       // one entry of species.book_doses
 let concForRate = false;       // was the concentration typed for a CRI?
@@ -227,6 +228,7 @@ function setupCalculator() {
 
 // A dose or concentration must never carry over to another drug or species
 function resetDoseInputs() {
+  selectedRoute = null;
   selectedInterval = null;
   selectedDose = null;
   $("concInput").value = "";
@@ -301,6 +303,42 @@ function el(tag, className, text) {
   return node;
 }
 
+// Routes: icon, colour class, Persian and English names. "IV/IM" doses belong to both IV and IM.
+const ROUTES = {
+  iv:  ["IV", "وریدی", "Intravenous", "droplet", "r-iv"],
+  im:  ["IM", "عضلانی", "Intramuscular", "needle", "r-im"],
+  sc:  ["SC", "زیرجلدی", "Subcutaneous", "vaccine", "r-sc"],
+  po:  ["PO", "خوراکی", "Oral", "pill", "r-po"],
+  io:  ["IO", "داخل استخوانی", "Intraosseous", "bone", "r-iv"],
+  ip:  ["IP", "داخل صفاقی", "Intraperitoneal", "vaccine-bottle", "r-sc"],
+  in:  ["IN", "داخل بینی", "Intranasal", "wind", "r-other"],
+  otm: ["OTM", "مخاط دهان", "Oral transmucosal", "pill", "r-po"],
+  sl:  ["SL", "زیر زبان", "Sublingual", "pill", "r-po"],
+  it:  ["IT", "داخل نای", "Intratracheal", "wind", "r-iv"],
+  intrathecal: ["Intrathecal", "داخل نخاع", "Intrathecal", "needle", "r-im"],
+  ophthalmic:   ["Ophthalmic", "چشمی", "Eye", "eye", "r-other"],
+  inhaled:      ["Inhaled", "استنشاقی", "Inhaled", "wind", "r-other"],
+  topical:      ["Topical", "موضعی", "Topical", "bandage", "r-other"],
+  transdermal:  ["Transdermal", "پوستی (patch)", "Transdermal", "bandage", "r-other"],
+  spray:        ["Spray", "اسپری", "Spray", "spray", "r-other"],
+  epidural:     ["Epidural", "اپیدورال", "Epidural", "needle", "r-im"],
+  rectal:       ["Rectal", "رکتال", "Rectal", "point", "r-po"],
+};
+const ROUTE_ORDER = ["iv", "im", "sc", "po"];
+
+const routeTokens = dose => (dose.route || "").split("/").map(r => r.trim().toLowerCase()).filter(Boolean);
+
+function routeInfo(key) {
+  const known = ROUTES[key];
+  if (known) return { label: known[0], name: t(known[1], known[2]), icon: known[3], cls: known[4] };
+  return { label: key || t("نامشخص", "Not stated"), name: "", icon: "point", cls: "r-other" };
+}
+
+function routeOrder(key) {
+  const i = ROUTE_ORDER.indexOf(key);
+  return i >= 0 ? i : (key ? 10 : 99);
+}
+
 function renderDoses() {
   const species = currentSpecies();
   const doses = species?.book_doses || [];
@@ -319,9 +357,36 @@ function renderDoses() {
     : t("برای این دارو و گونه هنوز دوزِ تأییدشده با فاصله‌ی تجویز ثبت نشده است. متن کامل کتاب را در پایین بخوانید.",
         "No approved interval-based dose for this drug and species yet. Read the full book text below.");
 
-  const keys = [...new Set(doses.map(d => d.frequency))]
+  // Step 2: the route (an "IV/IM" dose is offered under both)
+  const routes = [...new Set(doses.flatMap(d => routeTokens(d).length ? routeTokens(d) : [""]))]
+    .sort((a, b) => routeOrder(a) - routeOrder(b));
+  if (!routes.includes(selectedRoute)) selectedRoute = routes.length === 1 ? routes[0] : null;
+  $("routeField").hidden = !doses.length;
+  $("routeButtons").replaceChildren(...routes.map(key => {
+    const info = routeInfo(key);
+    const button = el("button", "interval-btn route-btn " + info.cls);
+    button.type = "button";
+    button.setAttribute("aria-pressed", String(key === selectedRoute));
+    const icon = el("i", "ti ti-" + info.icon);
+    icon.setAttribute("aria-hidden", "true");
+    button.append(icon, el("bdi", "route-abbr", info.label));
+    if (info.name) button.append(el("span", "route-name", info.name));
+    button.addEventListener("click", () => {
+      selectedRoute = key;
+      selectedInterval = null;
+      selectedDose = null;
+      renderDoses();
+    });
+    return button;
+  }));
+
+  // Step 3: how often, as the book gives it for this route
+  const routeDoses = selectedRoute === null ? [] : doses.filter(d =>
+    routeTokens(d).length ? routeTokens(d).includes(selectedRoute) : selectedRoute === "");
+  const keys = [...new Set(routeDoses.map(d => d.frequency))]
     .sort((a, b) => intervalOrder(a) - intervalOrder(b));
-  if (keys.length === 1) selectedInterval = keys[0];
+  if (!keys.includes(selectedInterval)) { selectedInterval = keys.length === 1 ? keys[0] : null; selectedDose = null; }
+  $("intervalField").hidden = !keys.length;
 
   $("intervalButtons").replaceChildren(...keys.map(key => {
     const button = el("button", "interval-btn", intervalLabel(key));
@@ -335,8 +400,11 @@ function renderDoses() {
     return button;
   }));
 
-  const options = doses.filter(d => d.frequency === selectedInterval)
+  // Step 4: the dose
+  const options = routeDoses.filter(d => d.frequency === selectedInterval)
     .sort((a, b) => b.label - a.label);       // labelled (FDA) doses first
+  $("doseField").hidden = !options.length;
+  if (selectedDose && !options.includes(selectedDose)) selectedDose = null;
   if (options.length === 1) selectedDose = options[0];
   $("doseOptions").replaceChildren(...options.map(doseOption));
 
