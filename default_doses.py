@@ -14,7 +14,7 @@ import os
 
 APPROVED = {"yes", "y", "ok", "1", "true", "بله", "بلی", "تایید", "تأیید"}
 REJECTED = {"no", "n", "0", "false", "خیر", "نه", "رد"}   # never served, not even as a draft
-UNITS = {"mg": "mg", "g": "g", "µg": "µg", "μg": "µg", "mcg": "µg",
+UNITS = {"mg": "mg", "g": "g", "µg": "µg", "μg": "µg", "mcg": "µg", "ng": "ng",
          "iu": "IU", "units": "IU", "unit": "IU", "u": "IU", "mu": "mU", "ml": "ml"}
 BASES = {"kg", "animal", "m2"}
 BSA_SPECIES = {"DOGS", "CATS"}   # the only surface-area formulas in static/calc.js

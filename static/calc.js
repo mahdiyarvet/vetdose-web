@@ -2,7 +2,7 @@
 // Dose arithmetic only (no DOM), so it also works offline and can be tested
 // with:  node --test
 const VetCalc = (() => {
-  const MG_PER_UNIT = { mg: 1, g: 1000, "µg": 0.001 };
+  const MG_PER_UNIT = { mg: 1, g: 1000, "µg": 0.001, ng: 0.000001 };
   const IU_PER_UNIT = { IU: 1, mU: 0.001 };
   // Body surface area: m² = K × (weight in grams)^(2/3) ÷ 10 000
   const BSA_K = { DOGS: 10.1, CATS: 10.0 };
@@ -29,6 +29,7 @@ const VetCalc = (() => {
     if (unit === "mg/ml" || unit === "IU/ml") return n;
     if (unit === "%") return n <= 100 ? n * 10 : null;   // 1 % w/v = 10 mg/ml
     if (unit === "µg/ml") return n / 1000;
+    if (unit === "ng/ml") return n / 1000000;
     return null;
   }
 
@@ -77,12 +78,15 @@ const VetCalc = (() => {
     const isIU = doseUnit in IU_PER_UNIT;
     if (isIU !== (concUnit === "IU/ml")) return { error: "conc_unit" };
 
-    const baseUnit = isIU ? "IU" : "mg";
-    const factor = isIU ? IU_PER_UNIT[doseUnit] : MG_PER_UNIT[doseUnit];
+    // ng doses are shown in µg: a result such as 0.000003 mg would be unreadable
+    const baseUnit = isIU ? "IU" : doseUnit === "ng" ? "µg" : "mg";
+    const toMg = isIU ? 1 : doseUnit === "ng" ? 1000 : 1;       // base units per mg/IU
+    const factor = (isIU ? IU_PER_UNIT[doseUnit] : MG_PER_UNIT[doseUnit]) * toMg;
     const inBase = amounts.map(a => a * factor);
-    const volume = `${range(inBase.map(a => a / perMl))} ml${perHour}`;
+    const perMlBase = perMl * toMg;
+    const volume = `${range(inBase.map(a => a / perMlBase))} ml${perHour}`;
     if (baseUnit !== doseUnit) formula += ` = ${range(inBase)} ${baseUnit}${perHour}`;
-    formula += ` ÷ ${format(perMl)} ${baseUnit}/ml = ${volume}`;
+    formula += ` ÷ ${format(perMlBase)} ${baseUnit}/ml = ${volume}`;
     return { total, volume, formula };
   }
 

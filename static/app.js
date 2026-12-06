@@ -156,6 +156,7 @@ function currentSpecies() {
 const CONC_UNITS = {
   mg: ["mg/ml", "%", "µg/ml"],
   "µg": ["mg/ml", "%", "µg/ml"],
+  ng: ["µg/ml", "ng/ml", "mg/ml"],
   g:  ["mg/ml", "%"],
   IU: ["IU/ml"],
   mU: ["IU/ml"],

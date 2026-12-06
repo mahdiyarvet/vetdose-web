@@ -89,3 +89,13 @@ test("a book range gives a volume range", () => {
   assert.strictEqual(r.total, "200 – 400 mg");
   assert.strictEqual(r.volume, "2 – 4 ml");
 });
+
+test("ng doses are shown in µg and divided by the concentration", () => {
+  // 2 ng/kg x 20 kg = 40 ng = 0.04 µg; at 1 µg/ml that is 0.04 ml
+  const r = calc({ low: 2, high: 2, doseUnit: "ng", conc: "1", concUnit: "µg/ml" });
+  assert.strictEqual(r.total, "40 ng");
+  assert.strictEqual(r.volume, "0.04 ml");
+  assert.strictEqual(calc({ low: 2, high: 2, doseUnit: "ng", conc: "0.001", concUnit: "mg/ml" }).volume, "0.04 ml");
+  assert.strictEqual(calc({ low: 2, high: 2, doseUnit: "ng", conc: "1000", concUnit: "ng/ml" }).volume, "0.04 ml");
+  assert.strictEqual(calc({ low: 2, high: 2, doseUnit: "ng", conc: "1", concUnit: "IU/ml" }).error, "conc_unit");
+});
