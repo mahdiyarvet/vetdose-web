@@ -6,7 +6,7 @@
   <title>VetDose Pro — محاسبه‌گر دوز داروهای دامپزشکی</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='fonts.css') }}"/>
   <link rel="stylesheet" href="{{ url_for('static', filename='tabler-icons.css') }}"/>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=4) }}"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=9) }}"/>
   <!-- PWA -->
   <link rel="manifest" href="/manifest.json"/>
   <meta name="theme-color" content="#2dd4a7"/>
@@ -57,6 +57,7 @@
     <div class="card drug-header-card">
       <h2 id="drugName"></h2>
       <p id="drugClass" class="drug-class"></p>
+      <p id="drugNotice" class="dose-warning" role="alert" hidden></p>
     </div>
 
     <!-- Calculator -->
@@ -65,56 +66,55 @@
         <span data-fa="محاسبه دوز" data-en="Dose calculator">محاسبه دوز</span>
       </h3>
 
+      <div id="bookWarnings"></div>
+
       <!-- Species + Weight -->
       <div class="calc-grid">
         <div class="calc-field">
-          <label data-fa="گونه حیوان" data-en="Species">گونه حیوان</label>
+          <label for="speciesSelect" data-fa="گونه حیوان" data-en="Species">گونه حیوان</label>
           <select id="speciesSelect"></select>
         </div>
         <div class="calc-field">
-          <label data-fa="وزن (کیلوگرم)" data-en="Weight (kg)">وزن (کیلوگرم)</label>
-          <input type="number" id="weightInput" min="0.01" max="2000" step="0.01" placeholder="0.0"/>
+          <label for="weightInput" data-fa="وزن (کیلوگرم)" data-en="Weight (kg)">وزن (کیلوگرم)</label>
+          <input type="text" inputmode="decimal" id="weightInput" autocomplete="off" placeholder="0.0"/>
         </div>
       </div>
 
-      <!-- Route buttons (always visible) -->
+      <!-- Dose: fixed, as written in the book, picked by dosing interval -->
       <div class="calc-field">
-        <label data-fa="روش تجویز را انتخاب کنید" data-en="Select route of administration">روش تجویز را انتخاب کنید</label>
-        <div id="routeButtons" class="route-buttons"></div>
-        <p class="route-hint"
-           data-fa="دکمه‌های خاکستری = دوز عددی در پلامبز ثبت نشده"
-           data-en="Grey buttons = no numeric dose in Plumb's for this route">
-           دکمه‌های خاکستری = دوز عددی در پلامبز ثبت نشده</p>
+        <span class="field-caption" data-fa="فاصله‌ی تجویز" data-en="Dosing interval">فاصله‌ی تجویز</span>
+        <div class="interval-row" id="intervalButtons"></div>
+        <div class="dose-options" id="doseOptions"></div>
+        <p class="no-dose" id="noDose" hidden></p>
       </div>
 
-      <!-- Dose section (hidden until route chosen) -->
-      <div id="doseSection" style="display:none;">
-        <div class="calc-field">
-          <label data-fa="انتخاب دوز / مورد مصرف" data-en="Select dose / indication">انتخاب دوز / مورد مصرف</label>
-          <select id="doseSelect"></select>
+      <!-- Concentration: typed by the vet -->
+      <div class="calc-field" id="concField" hidden>
+        <label for="concInput" data-fa="غلظت دارو" data-en="Drug concentration">غلظت دارو</label>
+        <div class="input-unit">
+          <input type="text" inputmode="decimal" id="concInput" autocomplete="off"
+            data-fa-ph="مثلاً ۱۰" data-en-ph="e.g. 10" placeholder="مثلاً ۱۰"/>
+          <select id="concUnit" aria-label="concentration unit"></select>
         </div>
-
-        <div class="calc-field">
-          <label data-fa="غلظت دارو (mg/ml)" data-en="Concentration (mg/ml)">غلظت دارو (mg/ml)</label>
-          <input type="number" id="concInput" min="0.01" step="0.01"
-            data-fa-ph="وارد کنید تا حجم تزریق محاسبه شود"
-            data-en-ph="Enter to calculate injection volume"
-            placeholder="وارد کنید تا حجم تزریق محاسبه شود"/>
-        </div>
-
-        <!-- Results -->
-        <div id="resultBox" class="result-box" hidden>
-          <div class="result-item">
-            <span class="result-label" data-fa="دوز کل" data-en="Total dose">دوز کل</span>
-            <span class="result-value" id="totalDose"></span>
-          </div>
-          <div class="result-item blue" id="volumeResult" hidden>
-            <span class="result-label" data-fa="حجم تزریق" data-en="Injection volume">حجم تزریق</span>
-            <span class="result-value" id="totalVolume"></span>
-          </div>
-        </div>
-        <p class="calc-note" id="doseNote"></p>
+        <p class="conc-hint" id="concHint" hidden></p>
       </div>
+
+      <div id="doseHints"></div>
+      <p class="dose-warning" id="calcError" role="alert" hidden></p>
+
+      <!-- Results -->
+      <div id="resultBox" class="result-box" hidden>
+        <div class="result-item">
+          <span class="result-label" id="totalLabel" data-fa="دوز کل" data-en="Total dose">دوز کل</span>
+          <span class="result-value" id="totalDose"></span>
+        </div>
+        <div class="result-item blue" id="volumeResult" hidden>
+          <span class="result-label" id="volumeLabel" data-fa="حجم دارو" data-en="Volume">حجم دارو</span>
+          <span class="result-value" id="totalVolume"></span>
+        </div>
+      </div>
+      <p class="calc-note" id="formula" hidden></p>
+
     </div>
 
     <!-- Info tabs -->
@@ -151,7 +151,8 @@
      بر اساس مرجع Plumb's Veterinary Drug Handbook — ویرایش دهم</p>
 </footer>
 
-<script src="{{ url_for('static', filename='app.js', v=4) }}"></script>
+<script src="{{ url_for('static', filename='calc.js', v=8) }}"></script>
+<script src="{{ url_for('static', filename='app.js', v=11) }}"></script>
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/sw.js', {scope: '/'});

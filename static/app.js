@@ -1,56 +1,22 @@
 "use strict";
 
 let DRUG_INDEX = [];
-let currentDrug   = null;
-let currentLang   = "fa";
-let selectedRoute = null;   // null = nothing chosen yet
+let currentDrug = null;
+let currentLang = "fa";
 
 const $ = id => document.getElementById(id);
-
-// ── Main routes (always 4 fixed buttons) ────────────────────
-const MAIN_ROUTES = [
-  { key:"PO", emoji:"💊", fa:"خوراکی",    en:"Oral (PO)" },
-  { key:"IV", emoji:"💉", fa:"وریدی",     en:"Intravenous (IV)" },
-  { key:"IM", emoji:"💪", fa:"عضلانی",    en:"Intramuscular (IM)" },
-  { key:"SC", emoji:"🩹", fa:"زیرپوستی", en:"Subcutaneous (SC)" },
-];
-
-const EXTRA_ROUTE_FA = {
-  "Epidural":"اپیدورال","Topical":"موضعی","Inhaled":"استنشاقی",
-  "Nebulized":"نبولایزر","Intranasal":"داخل بینی","Rectal":"رکتال",
-  "IO":"داخل استخوانی","IP":"داخل صفاقی","Buccal":"باکال",
-  "Sublingual":"زیرزبانی","Transdermal":"ترنسدرمال",
-  "Intramammary":"داخل پستانی","Intratracheal":"داخل نایی",
-  "Intraruminal":"داخل شکمبه‌ای",
-};
-
-const FREQ_FA = {
-  "Once daily":"روزانه ۱ بار","Once daily (q24h)":"روزانه ۱ بار",
-  "Twice daily (q12h)":"روزانه ۲ بار","3 times daily (q8h)":"روزانه ۳ بار",
-  "4 times daily (q6h)":"روزانه ۴ بار","Every 48 hours":"هر ۴۸ ساعت",
-  "Every 72 hours":"هر ۷۲ ساعت","once daily":"روزانه ۱ بار",
-  "twice daily":"روزانه ۲ بار","every 12 hours":"هر ۱۲ ساعت",
-  "every 24 hours":"هر ۲۴ ساعت","every 8 hours":"هر ۸ ساعت",
-  "every 6 hours":"هر ۶ ساعت","every 8 to 12 hours":"هر ۸ تا ۱۲ ساعت",
-  "every 12 to 24 hours":"هر ۱۲ تا ۲۴ ساعت","every 6 to 8 hours":"هر ۶ تا ۸ ساعت",
-  "every 6 to 12 hours":"هر ۶ تا ۱۲ ساعت","every 4 to 8 hours":"هر ۴ تا ۸ ساعت",
-  "every 4 hours":"هر ۴ ساعت","every 48 hours":"هر ۴۸ ساعت",
-  "every 72 hours":"هر ۷۲ ساعت","every 4 to 6 hours":"هر ۴ تا ۶ ساعت",
-  "every 6 to 24 hours":"هر ۶ تا ۲۴ ساعت","every 2 to 4 hours":"هر ۲ تا ۴ ساعت",
-};
+const t = (fa, en) => currentLang === "fa" ? fa : en;
 
 // ── Boot ─────────────────────────────────────────────────────
 document.addEventListener("DOMContentLoaded", async () => {
+  setupSearch();
+  setupLang();
+  setupTabs();
+  setupCalculator();
   try {
     const r = await fetch("/api/drugs");
     DRUG_INDEX = await r.json();
   } catch(e) { console.error("Index load failed", e); }
-  setupSearch();
-  setupLang();
-  setupTabs();
-  setupCalcListeners();
-  // Dose section hidden until route chosen
-  setDoseSectionVisible(false);
 });
 
 // ── Language ─────────────────────────────────────────────────
@@ -70,7 +36,11 @@ function applyLang() {
   document.querySelectorAll("[data-fa-ph][data-en-ph]").forEach(el => {
     el.placeholder = currentLang === "fa" ? el.dataset.faPh : el.dataset.enPh;
   });
-  if (currentDrug) { renderSpeciesSelect(); renderTabs(); }
+  if (currentDrug) {
+    renderSpeciesSelect();
+    renderTabs();
+    renderDoses();
+  }
 }
 
 // ── Search ───────────────────────────────────────────────────
@@ -121,7 +91,7 @@ function renderSuggestions(matches) {
         <div class="sugg-name">${esc(d.name)}</div>
         ${d.drug_class ? `<div class="sugg-class">${esc(d.drug_class)}</div>`:""}
       </div>
-      <span class="sugg-badge ${d.has_dose?"":"no-dose"}">${currentLang==="fa"?(d.has_dose?"دوز عددی":"متن دوز"):(d.has_dose?"numeric":"text")}</span>
+      ${d.has_dose ? `<span class="sugg-badge">${t("دوز کتاب","book dose")}</span>` : ""}
     </div>`
   ).join("");
   box.querySelectorAll(".sugg-item").forEach(it =>
@@ -143,19 +113,23 @@ async function selectDrug(name) {
     data = await r.json();
   } catch(e) { console.error("Drug load failed", e); return; }
 
-  currentDrug   = data;
-  selectedRoute = null;
+  // Same patient, next drug: keep the species (and its weight) if this drug has it
+  const patient = currentSpecies()?.key;
+  currentDrug = data;
 
   $("emptyState").hidden = true;
   $("drugPanel").hidden  = false;
   $("drugName").textContent  = currentDrug.name || "";
   $("drugClass").textContent = currentDrug.drug_class || "";
 
+  $("speciesSelect").innerHTML = "";
   renderSpeciesSelect();
+  const same = currentDrug.species.findIndex(s => s.key === patient);
+  if (same >= 0) $("speciesSelect").value = String(same);
+  else $("weightInput").value = "";
   renderTabs();
-  setDoseSectionVisible(false);
-  $("resultBox").hidden = true;
-  $("doseNote").textContent = "";
+  // A dose or concentration must never carry over from the previous drug
+  resetDoseInputs();
 
   $("drugPanel").scrollIntoView({behavior:"smooth", block:"start"});
 }
@@ -163,177 +137,258 @@ async function selectDrug(name) {
 // ── Species ──────────────────────────────────────────────────
 function renderSpeciesSelect() {
   const sel = $("speciesSelect");
-  if (!currentDrug.species || !currentDrug.species.length) {
-    document.querySelector(".calc-card").style.display = "none";
-    return;
+  const chosen = sel.value;   // keep the species across a language switch
+  const species = currentDrug.species || [];
+  sel.innerHTML = species.map((s,i) =>
+    `<option value="${i}">${s.emoji} ${t(s.label_fa, s.label_en)}</option>`
+  ).join("");
+  if (chosen) sel.value = chosen;
+  sel.disabled = !species.length;
+  // another species is another patient
+  sel.onchange = () => { $("weightInput").value = ""; resetDoseInputs(); };
+}
+
+function currentSpecies() {
+  return currentDrug?.species?.[+$("speciesSelect").value];
+}
+
+// ── Calculator ───────────────────────────────────────────────
+const CONC_UNITS = {
+  mg: ["mg/ml", "%", "µg/ml"],
+  "µg": ["mg/ml", "%", "µg/ml"],
+  g:  ["mg/ml", "%"],
+  IU: ["IU/ml"],
+  mU: ["IU/ml"],
+  ml: [],
+};
+
+const CALC_ERRORS = {
+  weight:     ["وزن را بین ۰ و ۲۰۰۰ کیلوگرم وارد کنید (اعشار با نقطه).", "Enter a weight between 0 and 2000 kg (use a dot for decimals)."],
+  conc:       ["غلظت را به صورت یک عدد مثبت وارد کنید (اعشار با نقطه).", "Enter the concentration as a positive number (use a dot for decimals)."],
+  conc_unit:  ["واحد غلظت را انتخاب کنید (٪ یا mg/ml).", "Choose the concentration unit (% or mg/ml)."],
+  percent:    ["غلظت درصدی نمی‌تواند بیشتر از ۱۰۰ باشد.", "A percentage cannot exceed 100."],
+  bsa:        ["سطح بدن فقط برای سگ و گربه محاسبه می‌شود.", "Body surface area is only calculated for dogs and cats."],
+};
+
+const PERIODS = { h: ["ساعت", "h"], d: ["روز", "days"], wk: ["هفته", "weeks"], mo: ["ماه", "months"] };
+const HOURS = { h: 1, d: 24, wk: 168, mo: 720 };
+const TAGS = {
+  loading:     ["دوز شروع / بارگیری", "initial / loading dose"],
+  maintenance: ["دوز ادامه / نگهدارنده", "follow-up / maintenance dose"],
+  combo:       ["احتمالاً بخشی از پروتکل ترکیبی", "likely part of a drug combination"],
+  effect:      ["تا رسیدن به اثر (titrate)", "titrate to effect"],
+  weightband:  ["وابسته به وزن / اندازه / سن؛ جمله را بخوانید", "depends on weight / size / age: read the sentence"],
+  ceiling:     ["کتاب سقف دوز یا مدت گذاشته؛ جمله را بخوانید", "the book sets a limit: read the sentence"],
+  study:       ["از یک مطالعه یا گزارش موردی", "from a study or case report"],
+  warning:     ["کتاب درباره‌ی این دوز هشدار یا تردید دارد", "the book warns about or doubts this dose"],
+  protocol:    ["فقط یک مرحله از پروتکل چندمرحله‌ای", "only one step of a staged protocol"],
+  component:   ["دوز یک جزء ترکیب است؛ غلظت همان جزء را بزنید", "one component only: enter that component's strength"],
+  rabbitonly:  ["فقط خرگوش", "rabbits only"],
+  notrabbit:   ["برای جوندگان است، نه خرگوش", "for rodents, NOT rabbits"],
+};
+
+let selectedInterval = null;   // e.g. "q12h"
+let selectedDose = null;       // one entry of species.book_doses
+let concForRate = false;       // was the concentration typed for a CRI?
+
+const faNum = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+
+function parseInterval(key) {
+  const m = /^q(\d+)(?:-(\d+))?(h|d|wk|mo)$/.exec(key);
+  return m && { from: +m[1], to: m[2] ? +m[2] : null, unit: m[3] };
+}
+
+function intervalLabel(key) {
+  if (key === "once") return t("تک‌دوز", "Single dose");
+  if (key === "unstated") return t("بدون فاصله‌ی مشخص", "No interval stated");
+  if (key === "cri") return t("CRI (انفوزیون مداوم)", "CRI (constant rate)");
+  const p = parseInterval(key);
+  if (!p) return key;
+  const [fa, en] = PERIODS[p.unit];
+  return t(`هر ${faNum(p.from)}${p.to ? " تا " + faNum(p.to) : ""} ${fa}`,
+           `Every ${p.from}${p.to ? "–" + p.to : ""} ${en}`);
+}
+
+// shortest interval first, single doses last
+function intervalOrder(key) {
+  const p = parseInterval(key);
+  if (key === "cri") return 0;
+  return p ? p.from * HOURS[p.unit] + (p.to || p.from) * HOURS[p.unit] / 1000 : 1e9;
+}
+
+function setupCalculator() {
+  ["weightInput", "concInput"].forEach(id => $(id).addEventListener("input", calculate));
+  $("concUnit").addEventListener("change", calculate);
+}
+
+// A dose or concentration must never carry over to another drug or species
+function resetDoseInputs() {
+  selectedInterval = null;
+  selectedDose = null;
+  $("concInput").value = "";
+  $("concUnit").innerHTML = "";
+  renderDoses();
+}
+
+// The unit starts empty on purpose: 10 % and 10 mg/ml differ tenfold.
+function renderConcUnits() {
+  const units = selectedDose ? CONC_UNITS[selectedDose.unit] : [];
+  const sel = $("concUnit");
+  const previous = sel.value;
+  sel.innerHTML = "";
+  if (units.length > 1) sel.add(new Option(t("واحد…", "unit…"), ""));
+  units.forEach(u => sel.add(new Option(u, u)));
+  if (units.includes(previous)) sel.value = previous;
+  // e.g. switching to IU: a number typed as mg/ml must not be reused as IU/ml
+  else if (previous) $("concInput").value = "";
+  $("concField").hidden = !units.length;
+}
+
+// "mg/kg", "mg/animal", "mg/m²", "µg/kg/min"
+function doseUnitLabel(dose) {
+  if (dose.basis === "animal") return `${dose.unit}/animal`;
+  if (dose.basis === "m2") return `${dose.unit}/m²`;
+  const per = dose.rate === "min" ? "/min" : dose.rate === "hour" ? "/h" : "";
+  return `${dose.unit}/kg${per}`;
+}
+
+// What the vet has to know about the chosen dose before trusting the number
+function renderHints() {
+  const hints = [];
+  const dose = selectedDose;
+  if (dose?.basis === "animal") hints.push(t(
+    "این دوز به‌ازای هر حیوان است؛ وزن در محاسبه استفاده نمی‌شود.",
+    "This dose is per animal: weight is not used."));
+  if (dose?.basis === "m2") hints.push(t(
+    "دوز بر پایه‌ی سطح بدن است؛ سطح بدن با فرمول استاندارد از وزن تخمین زده می‌شود (فرمول در پایین).",
+    "Dose per body surface area, estimated from weight with the standard formula (shown below)."));
+  if (dose?.rate) hints.push(t(
+    "غلظت محلولی را وارد کنید که واقعاً انفوزیون می‌شود (بعد از رقیق‌سازی).",
+    "Enter the concentration of the solution actually infused (after dilution)."));
+  if (dose && currentDrug.name.includes("/")) hints.push(t(
+    "داروی ترکیبی: ببینید دوز بر پایه‌ی کدام جزء است و غلظت همان جزء را وارد کنید.",
+    "Combination product: check which component the dose refers to and enter that component's concentration."));
+  $("doseHints").replaceChildren(...hints.map(text => el("p", "dose-hint", text)));
+}
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
+}
+
+function renderDoses() {
+  const species = currentSpecies();
+  const doses = species?.book_doses || [];
+
+  $("bookWarnings").replaceChildren(...(species?.warnings || []).map(w => {
+    const p = el("p", "dose-warning book-warning");
+    p.append(el("strong", "", t("هشدار کتاب: ", "Book warning: ")), el("bdi", "", w));
+    return p;
+  }));
+
+  $("noDose").hidden = !!doses.length;
+  // never send the vet to a text that is known to be wrong
+  $("noDose").textContent = currentDrug.data_notice
+    ? t("برای این دارو دوزی در ماشین‌حساب نیست. هشدار بالای صفحه را ببینید.",
+        "The calculator has no dose for this drug. See the warning at the top.")
+    : t("برای این دارو و گونه هنوز دوزِ تأییدشده با فاصله‌ی تجویز ثبت نشده است. متن کامل کتاب را در پایین بخوانید.",
+        "No approved interval-based dose for this drug and species yet. Read the full book text below.");
+
+  const keys = [...new Set(doses.map(d => d.frequency))]
+    .sort((a, b) => intervalOrder(a) - intervalOrder(b));
+  if (keys.length === 1) selectedInterval = keys[0];
+
+  $("intervalButtons").replaceChildren(...keys.map(key => {
+    const button = el("button", "interval-btn", intervalLabel(key));
+    button.type = "button";
+    button.setAttribute("aria-pressed", String(key === selectedInterval));
+    button.addEventListener("click", () => {
+      selectedInterval = key;
+      selectedDose = null;
+      renderDoses();
+    });
+    return button;
+  }));
+
+  const options = doses.filter(d => d.frequency === selectedInterval)
+    .sort((a, b) => b.label - a.label);       // labelled (FDA) doses first
+  if (options.length === 1) selectedDose = options[0];
+  $("doseOptions").replaceChildren(...options.map(doseOption));
+
+  // A diluted infusion concentration must not be reused for a bolus, or the reverse
+  if (selectedDose && concForRate !== !!selectedDose.rate) {
+    $("concInput").value = "";
+    concForRate = !!selectedDose.rate;
   }
-  document.querySelector(".calc-card").style.display = "";
-  sel.innerHTML = currentDrug.species.map((s,i) => {
-    const label = currentLang==="fa" ? s.label_fa : s.label_en;
-    return `<option value="${i}">${s.emoji} ${label}</option>`;
-  }).join("");
-  sel.onchange = () => {
-    selectedRoute = null;
-    renderRouteButtons();
-    setDoseSectionVisible(false);
-    $("resultBox").hidden = true;
-  };
-  renderRouteButtons();
-}
+  renderHints();
 
-// ── Route buttons (always 4 main + extras) ───────────────────
-function renderRouteButtons() {
-  const spIdx = +$("speciesSelect").value;
-  const sp    = currentDrug.species[spIdx];
-  const drugRoutes = new Set(sp.available_routes || []);
-  const container  = $("routeButtons");
-
-  // Extra routes beyond the main 4
-  const extras = [...drugRoutes].filter(r => !MAIN_ROUTES.find(m => m.key===r));
-
-  let html = "";
-  // Always render the 4 main routes
-  MAIN_ROUTES.forEach(r => {
-    const hasData = drugRoutes.has(r.key);
-    const isActive = selectedRoute === r.key;
-    const label = currentLang==="fa" ? r.fa : r.en;
-    html += `<button class="route-btn${isActive?" active":""}${hasData?"":" no-data"}"
-      data-route="${r.key}" onclick="pickRoute('${r.key}')">
-      ${r.emoji} ${label}</button>`;
-  });
-  // Extra routes (dashed border)
-  extras.forEach(r => {
-    const isActive = selectedRoute === r;
-    const label = currentLang==="fa" ? (EXTRA_ROUTE_FA[r] || r) : r;
-    html += `<button class="route-btn extra${isActive?" active":""}"
-      data-route="${r}" onclick="pickRoute('${r}')">${label}</button>`;
-  });
-  container.innerHTML = html;
-}
-
-function pickRoute(route) {
-  selectedRoute = route;
-  // Update active state
-  document.querySelectorAll(".route-btn").forEach(btn =>
-    btn.classList.toggle("active", btn.dataset.route === route)
-  );
-  // Show dose section
-  setDoseSectionVisible(true);
-  renderDoseSelect();
-}
-
-function setDoseSectionVisible(visible) {
-  const el = $("doseSection");
-  if (el) el.style.display = visible ? "" : "none";
-}
-
-// ── Dose select ──────────────────────────────────────────────
-function renderDoseSelect() {
-  const spIdx = +$("speciesSelect").value;
-  const sp    = currentDrug.species[spIdx];
-  const sel   = $("doseSelect");
-
-  const allDoses = sp.doses || [];
-  const filtered = selectedRoute
-    ? allDoses.filter(d => d.route === selectedRoute)
-    : allDoses;
-
-  if (!filtered.length) {
-    const msg = currentLang==="fa"
-      ? `دوزی برای روش ${routeLabel(selectedRoute)} در پلامبز ثبت نشده — متن کامل را ببینید`
-      : `No ${selectedRoute} dose in Plumb's — see full dosage text`;
-    sel.innerHTML = `<option value="-1">${msg}</option>`;
-    sel.disabled  = true;
-    $("resultBox").hidden = true;
-    $("doseNote").textContent = "";
-    return;
-  }
-
-  sel.disabled  = false;
-  sel.innerHTML = filtered.map(d => {
-    const origIdx = allDoses.indexOf(d);
-    const range   = d.low===d.high ? `${d.low}` : `${d.low}–${d.high}`;
-    const freqRaw = d.freq_display || d.freq || "";
-    const freqLabel = freqRaw
-      ? (currentLang==="fa" ? (FREQ_FA[freqRaw]||FREQ_FA[d.freq]||freqRaw) : freqRaw)
-      : "";
-    // Indication: prefer Persian in fa mode
-    const indText = currentLang==="fa"
-      ? (d.indication_fa || d.indication || "")
-      : (d.indication || "");
-
-    let label = `${range} ${d.unit}/kg`;
-    if (freqLabel) label += ` | ${freqLabel}`;
-    if (indText)   label += ` — ${truncate(indText, 50)}`;
-
-    return `<option value="${origIdx}">${label}</option>`;
-  }).join("");
-  sel.onchange = onDoseChanged;
-  onDoseChanged();
-}
-
-function routeLabel(r) {
-  const m = MAIN_ROUTES.find(x => x.key===r);
-  if (m) return currentLang==="fa" ? m.fa : m.en;
-  return currentLang==="fa" ? (EXTRA_ROUTE_FA[r]||r) : r;
-}
-
-function onDoseChanged() {
-  const spIdx = +$("speciesSelect").value;
-  const dIdx  = +$("doseSelect").value;
-  const sp    = currentDrug.species[spIdx];
-  const dose  = sp.doses[dIdx];
-  if (!dose) { $("resultBox").hidden=true; return; }
-
-  const freqRaw   = dose.freq_display || dose.freq || "";
-  const freqLabel = currentLang==="fa"
-    ? (FREQ_FA[freqRaw]||FREQ_FA[dose.freq]||freqRaw)
-    : freqRaw;
-  const indText = currentLang==="fa"
-    ? (dose.indication_fa || dose.indication || "")
-    : (dose.indication || "");
-  const rLabel = dose.route ? routeLabel(dose.route) : "";
-
-  let note = indText;
-  if (freqLabel) note += (note?" · ":"")+freqLabel;
-  if (rLabel)    note += (note?" · ":"")+rLabel;
-  $("doseNote").textContent = note ? `Plumb's: ${note}` : "";
+  renderConcUnits();
   calculate();
 }
 
-// ── Calculation ──────────────────────────────────────────────
-function setupCalcListeners() {
-  ["weightInput","concInput"].forEach(id =>
-    $(id) && $(id).addEventListener("input", calculate)
-  );
+function doseOption(dose) {
+  const chosen = dose === selectedDose;
+  const box = el("div", "dose-option" + (chosen ? " selected" : ""));
+
+  const button = el("button", "dose-pick");
+  button.type = "button";
+  button.setAttribute("aria-pressed", String(chosen));
+  const range = dose.low === dose.high ? `${dose.low}` : `${dose.low} – ${dose.high}`;
+  button.append(el("strong", "dose-amount", `${range} ${doseUnitLabel(dose)} ${dose.route}`.trim()));
+  if (dose.note) button.append(el("bdi", "dose-note", dose.note));
+  const badges = el("span", "dose-badges");
+  if (dose.label) badges.append(el("span", "badge", t("دوز برچسب (FDA)", "Label (FDA)")));
+  dose.tag.split(" ").filter(tag => TAGS[tag])
+    .forEach(tag => badges.append(el("span", "badge amber", t(...TAGS[tag]))));
+  if (!dose.approved) badges.append(el("span", "badge red", t("پیش‌نویس تأییدنشده", "Unapproved draft")));
+  button.append(badges);
+  button.addEventListener("click", () => { selectedDose = dose; renderDoses(); });
+  box.append(button);
+
+  // The book's own sentence, with the extracted part highlighted
+  if (chosen && dose.source) {
+    const quote = el("p", "dose-source");
+    const [before, rest = ""] = dose.source.split("⟦");
+    const [marked, after = ""] = rest.split("⟧");
+    quote.append(before, el("mark", "", marked), after);
+    box.append(quote);
+  }
+  return box;
 }
 
-async function calculate() {
-  const weight = parseFloat($("weightInput").value);
-  const spIdx  = +$("speciesSelect").value;
-  const dIdx   = +$("doseSelect").value;
-  const sp     = currentDrug?.species[spIdx];
-  const dose   = sp?.doses?.[dIdx];
-  if (!dose || !weight || weight<=0) { $("resultBox").hidden=true; return; }
+function calculate() {
+  const result = VetCalc.calculate({
+    weight:   $("weightInput").value,
+    low:      selectedDose?.low,
+    high:     selectedDose?.high,
+    doseUnit: selectedDose?.unit,
+    conc:     $("concInput").value,
+    concUnit: $("concUnit").value,
+    basis:    selectedDose?.basis,
+    rate:     selectedDose?.rate,
+    species:  currentSpecies()?.key,
+  });
+  const infusion = !!selectedDose?.rate;
+  $("totalLabel").textContent = infusion ? t("مقدار دارو در ساعت", "Amount per hour") : t("دوز کل", "Total dose");
+  $("volumeLabel").textContent = infusion ? t("سرعت (میلی‌لیتر در ساعت)", "Rate (ml per hour)") : t("حجم دارو", "Volume");
 
-  const conc = parseFloat($("concInput").value)||null;
-  try {
-    const r = await fetch("/api/calculate",{
-      method:"POST", headers:{"Content-Type":"application/json"},
-      body: JSON.stringify({weight, dose_low:dose.low, dose_high:dose.high, unit:dose.unit, concentration:conc})
-    });
-    const res = await r.json();
-    if (res.error){ $("resultBox").hidden=true; return; }
-    const dl=res.total_dose_low, dh=res.total_dose_high;
-    $("totalDose").textContent = (dl===dh?fmt(dl):`${fmt(dl)} – ${fmt(dh)}`) + " " + res.unit;
-    if (res.volume_low!=null){
-      $("totalVolume").textContent = (res.volume_low===res.volume_high?fmt(res.volume_low):`${fmt(res.volume_low)} – ${fmt(res.volume_high)}`) + " ml";
-      $("volumeResult").hidden = false;
-    } else {
-      $("volumeResult").hidden = true;
-    }
-    $("resultBox").hidden = false;
-  } catch(e){ $("resultBox").hidden=true; }
+  const mgml = VetCalc.concentrationPerMl($("concInput").value, $("concUnit").value);
+  const showHint = $("concUnit").value === "%" && mgml !== null;
+  $("concHint").hidden = !showHint;
+  if (showHint) $("concHint").textContent = `${VetCalc.parseNumber($("concInput").value)}% = ${VetCalc.format(mgml)} mg/ml`;
+
+  $("calcError").hidden = !result.error;
+  if (result.error) $("calcError").textContent = t(...CALC_ERRORS[result.error]);
+
+  $("resultBox").hidden = !result.total;
+  $("formula").hidden = !result.total;
+  if (!result.total) return;
+  $("totalDose").textContent = result.total;
+  $("volumeResult").hidden = !result.volume;
+  $("totalVolume").textContent = result.volume || "";
+  $("formula").textContent = result.formula;
 }
 
 // ── Tabs ─────────────────────────────────────────────────────
@@ -351,6 +406,11 @@ function setupTabs() {
 }
 
 function renderTabs() {
+  // Known error in this entry: said at the top and again above the text itself
+  const notice = currentDrug.data_notice ? "⚠️ " + t(currentDrug.data_notice.fa, currentDrug.data_notice.en) : "";
+  $("drugNotice").hidden = !notice;
+  $("drugNotice").textContent = notice;
+
   // ── Dosage ──
   const dosageEl = $("tab-dosage");
   if (dosageEl) {
@@ -362,8 +422,8 @@ function renderTabs() {
       const raw = (s.text||"").replace(new RegExp("^"+escRegex(s.key)+":?\\s*","i"),"").trim();
       if (raw) html += `<span class="sp-head">${s.emoji} ${s.label_en}</span>\n${highlight(raw)}\n\n`;
     });
-    dosageEl.innerHTML = html.trim() ||
-      (currentLang==="fa"?"اطلاعاتی ثبت نشده است.":"No dosage information recorded.");
+    dosageEl.innerHTML = (notice ? `<span class="dose-warning data-notice">${esc(notice)}</span>\n` : "") +
+      (html.trim() || (currentLang==="fa"?"اطلاعاتی ثبت نشده است.":"No dosage information recorded."));
   }
 
   // ── Precautions ──

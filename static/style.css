@@ -20,6 +20,8 @@
   --font-en: 'Inter', sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
+/* Without this, "display:grid" keeps stale results visible despite [hidden] */
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body {
   background: radial-gradient(1200px 600px at 80% -10%, #14302a 0%, transparent 55%),
@@ -79,17 +81,41 @@ body[data-lang="en"] { font-family: var(--font-en); direction: ltr; }
 .calc-field label { display:block; font-size:13px; color:var(--text-soft); margin-bottom:7px; font-weight:500; }
 .calc-field select, .calc-field input { width:100%; padding:11px 14px; border-radius:var(--radius-sm); background:var(--bg-soft); border:1px solid var(--border); color:var(--text); font-size:14px; font-family:inherit; transition:.18s; }
 .calc-field select:focus, .calc-field input:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
-#doseSelect { font-family:var(--font-en); font-size:13px; }
+/* Numbers stay left-to-right, otherwise RTL shows "5 – 1" */
+.result-value { direction:ltr; }
 
-/* Route buttons */
-.route-buttons { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:6px; }
-.route-btn { padding:9px 18px; border-radius:8px; cursor:pointer; font-size:13.5px; font-weight:600; border:1.5px solid var(--border); background:var(--bg-soft); color:var(--text-soft); transition:.15s; font-family:inherit; }
-.route-btn:hover { border-color:var(--accent-text); color:var(--text); }
-.route-btn.active { background:var(--accent); color:#04201a; border-color:var(--accent); }
-.route-btn.no-data { opacity:.45; }
-.route-btn.no-data.active { opacity:.7; }
-.route-btn.extra { border-style:dashed; }
-.route-hint { font-size:11.5px; color:var(--text-dim); margin-top:6px; }
+/* Number + unit */
+.input-unit { display:flex; gap:8px; direction:ltr; }
+.calc-field .input-unit input { flex:1; min-width:0; text-align:left; font-family:var(--font-en); font-size:16px; }
+.calc-field .input-unit select { width:110px; flex-shrink:0; font-family:var(--font-en); }
+#weightInput { direction:ltr; text-align:left; font-size:16px; }
+.conc-hint { font-size:12px; color:var(--accent-text); margin-top:6px; direction:ltr; text-align:left; font-family:var(--font-en); }
+
+.dose-hint { font-size:12px; color:var(--accent-text); margin-top:6px; line-height:1.8; }
+
+/* Book doses by dosing interval */
+.field-caption { display:block; font-size:13px; color:var(--text-soft); margin-bottom:7px; font-weight:500; }
+.interval-row { display:flex; flex-wrap:wrap; gap:8px; }
+.interval-btn { padding:9px 14px; border-radius:999px; border:1px solid var(--border); background:var(--bg-soft); color:var(--text-soft); font-family:inherit; font-size:13.5px; font-weight:600; cursor:pointer; }
+.interval-btn[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#04201a; }
+.dose-options { margin-top:10px; display:grid; gap:8px; }
+.dose-option { border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--bg-soft); overflow:hidden; }
+.dose-option.selected { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent-soft); }
+.dose-pick { display:block; width:100%; padding:11px 14px; background:none; border:none; color:var(--text); font-family:inherit; text-align:start; cursor:pointer; }
+.dose-amount { display:block; direction:ltr; text-align:start; font-family:var(--font-en); font-size:16px; }
+body:not([data-lang="en"]) .dose-amount { text-align:right; }
+.dose-note { display:block; font-size:12.5px; color:var(--text-soft); font-family:var(--font-en); }
+.dose-badges { display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
+.badge { font-size:11px; padding:1px 8px; border-radius:999px; background:var(--accent-soft); color:var(--accent-text); }
+.badge.amber { background:#3a2f12; color:#ffd98a; }
+.badge.red { background:#3a1d1d; color:#ffc2c2; }
+.dose-source { direction:ltr; text-align:left; font-family:var(--font-en); font-size:12.5px; color:var(--text-soft); padding:10px 14px; border-top:1px dashed var(--border); }
+.dose-source mark { background:var(--accent-soft); color:#7ff0d8; border-radius:4px; padding:0 3px; }
+.no-dose { font-size:13px; color:var(--text-soft); }
+.book-warning { margin:0 0 14px; }
+.data-notice { display:block; margin:0 0 14px; white-space:normal; }
+[dir="rtl"] .data-notice { direction:rtl; text-align:right; }
+.book-warning bdi { display:block; direction:ltr; text-align:left; font-family:var(--font-en); }
 
 /* Results */
 .result-box { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px; }
@@ -99,7 +125,10 @@ body[data-lang="en"] { font-family: var(--font-en); direction: ltr; }
 .result-item.blue .result-label { color:#8fbaff; }
 .result-value { display:block; font-size:24px; font-weight:700; color:#7ff0d8; font-family:var(--font-en); }
 .result-item.blue .result-value { color:#a9caff; }
-.calc-note { font-size:12px; color:var(--text-dim); margin-top:12px; padding-top:10px; border-top:1px dashed var(--border); font-family:var(--font-en); direction:ltr; text-align:start; }
+.calc-note { font-size:13px; color:var(--text-soft); margin-top:12px; padding-top:10px; border-top:1px dashed var(--border); font-family:var(--font-en); direction:ltr; text-align:left; }
+
+/* Calculator errors */
+.dose-warning { margin-top:12px; padding:12px 14px; border-radius:var(--radius-sm); background:#3a1d1d; border:1px solid #8a3b3b; color:#ffc2c2; font-size:13px; }
 
 /* Tabs */
 .tabs { display:flex; gap:6px; margin-bottom:16px; flex-wrap:wrap; }
@@ -131,5 +160,4 @@ body[data-lang="en"] { font-family: var(--font-en); direction: ltr; }
   .calc-grid { grid-template-columns:1fr; }
   .result-box { grid-template-columns:1fr; }
   #drugName { font-size:20px; }
-  .route-btn { padding:8px 14px; font-size:13px; }
 }

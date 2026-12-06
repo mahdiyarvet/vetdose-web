@@ -1,0 +1,119 @@
+"""
+Run with:  python -m unittest
+"""
+
+import csv
+import os
+import tempfile
+import unittest
+
+from app import DRUGS, app
+from default_doses import load_default_doses
+
+HEADER = "drug,species,route,dose_low,dose_high,unit,frequency,note,approved\n"
+
+
+class AppTests(unittest.TestCase):
+    def setUp(self):
+        self.client = app.test_client()
+
+    def test_pages_and_static_files(self):
+        for url in ("/", "/api/drugs", "/sw.js", "/manifest.json",
+                    "/static/app.js", "/static/calc.js", "/static/style.css"):
+            with self.client.get(url) as response:
+                self.assertEqual(response.status_code, 200, url)
+
+    def test_no_external_files(self):
+        # CDNs time out on Iranian networks
+        html = self.client.get("/").get_data(as_text=True)
+        self.assertNotRegex(html, r'(?:src|href)="https?://')
+
+    def test_book_warnings_reach_the_calculator(self):
+        data = self.client.get("/api/drug/Xylazine").get_json()
+        cattle = next(s for s in data["species"] if s["key"] == "CATTLE")
+        self.assertIn("20 mg/mL", " ".join(cattle["warnings"]))
+
+    def test_known_wrong_entry_is_flagged(self):
+        # its dosage text is Clonidine's; if drugs.json gets fixed, remove the notice and this test
+        data = self.client.get("/api/drug/Lidocaine, Local Anesthetic").get_json()
+        self.assertIn("Clonidine", data["data_notice"]["fa"])
+        self.assertIn("Clonidine", data["data_notice"]["en"])
+        self.assertFalse([d for s in data["species"] for d in s["book_doses"]])
+        self.assertIsNone(self.client.get("/api/drug/Enrofloxacin").get_json()["data_notice"])
+
+    def test_drug_data(self):
+        data = self.client.get("/api/drug/Enrofloxacin").get_json()
+        self.assertTrue(data["species"])
+        for species in data["species"]:
+            self.assertIn("book_doses", species)
+            self.assertTrue(all(d["approved"] for d in species["book_doses"]))
+            self.assertNotIn("doses", species)
+
+
+class DefaultDoseTests(unittest.TestCase):
+    def load(self, text, encoding="utf-8-sig"):
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "d.csv")
+            with open(path, "w", encoding=encoding, newline="") as f:
+                f.write(text)
+            return load_default_doses(path, DRUGS)
+
+    def test_only_approved_rows_are_served(self):
+        found = self.load(HEADER
+                          + "Enrofloxacin,DOGS,PO,5,20,mg,q24h,,yes\n"
+                          + "Enrofloxacin,CATS,PO,5,5,mg,q24h,,\n")
+        self.assertEqual(list(found), [("Enrofloxacin", "DOGS")])
+
+    def test_drafts_are_marked_unapproved(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "d.csv")
+            with open(path, "w", encoding="utf-8", newline="") as f:
+                f.write(HEADER + "Enrofloxacin,CATS,PO,5,5,mg,q24h,,\n")
+            found = load_default_doses(path, DRUGS, include_drafts=True)
+        self.assertFalse(found[("Enrofloxacin", "CATS")][0]["approved"])
+
+    def test_basis_and_rate_are_checked(self):
+        import app as module
+        head = "drug,species,route,dose_low,dose_high,unit,basis,rate,frequency,approved\n"
+        drug = next(n for n, d in module.DRUGS.items() if {"DOGS", "HORSES"} <= set(d["species"]))
+        good = ["DOGS,IV,1,2,mU,kg,min,cri", "DOGS,IV,30,30,mg,m2,,q3wk", "HORSES,PO,3,3,g,animal,,q12h"]
+        bad = ["HORSES,IV,30,30,mg,m2,,q3wk", "DOGS,IV,1,1,mg,kg,min,q8h", "DOGS,IV,1,1,mg,animal,hour,cri",
+               "DOGS,IV,1,1,mg,litre,,q8h", "DOGS,IV,1,1,mg,kg,day,cri", "DOGS,IV,1,1,mg,kg,,cri"]
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "other.csv")
+            with open(path, "w", encoding="utf-8-sig") as f:
+                f.write(head + "".join(f'"{drug}",{row},yes\n' for row in good + bad))
+            found = load_default_doses(path, module.DRUGS)
+        doses = [d for group in found.values() for d in group]
+        self.assertEqual(sorted((d["unit"], d["basis"], d["rate"]) for d in doses),
+                         [("g", "animal", ""), ("mU", "kg", "min"), ("mg", "m2", "")])
+
+    def test_rejected_doses_are_never_served(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "d.csv")
+            with open(path, "w", encoding="utf-8", newline="") as f:
+                f.write(HEADER + "Enrofloxacin,CATS,PO,5,5,mg,q24h,,خیر\n")
+            self.assertEqual(load_default_doses(path, DRUGS, include_drafts=True), {})
+
+    def test_draft_doses_are_quoted_from_the_book(self):
+        with open("data/default_doses.csv", encoding="utf-8-sig", newline="") as f:
+            for row in csv.DictReader(f):
+                text = " ".join(DRUGS[row["drug"]]["species"][row["species"]]["text"].split())
+                quoted = row["source_text"].split("⟦")[1].split("⟧")[0]
+                self.assertIn(" ".join(quoted.split()), text, row["drug"])
+
+    def test_bad_rows_are_skipped(self):
+        self.assertEqual(self.load(HEADER
+                                   + "Nope,DOGS,PO,5,5,mg,,,yes\n"
+                                   + "Enrofloxacin,DOGS,PO,20,5,mg,,,yes\n"
+                                   + "Enrofloxacin,DOGS,PO,abc,,mg,,,yes\n"
+                                   + "Enrofloxacin,DOGS,PO,5,5,spoon,,,yes\n"), {})
+
+    def test_excel_on_persian_windows(self):
+        text = (HEADER + "Enrofloxacin,DOGS,PO,5,,mg,,,بله\n").replace(",", ";")
+        found = self.load(text, encoding="cp1256")
+        self.assertEqual(found[("Enrofloxacin", "DOGS")][0]["high"], 5)
+
+
+if __name__ == "__main__":
+    unittest.main()

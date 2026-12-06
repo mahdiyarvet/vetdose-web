@@ -1,0 +1,92 @@
+"use strict";
+// Dose arithmetic only (no DOM), so it also works offline and can be tested
+// with:  node --test
+const VetCalc = (() => {
+  const MG_PER_UNIT = { mg: 1, g: 1000, "µg": 0.001 };
+  const IU_PER_UNIT = { IU: 1, mU: 0.001 };
+  // Body surface area: m² = K × (weight in grams)^(2/3) ÷ 10 000
+  const BSA_K = { DOGS: 10.1, CATS: 10.0 };
+  const bsa = (kg, species) => BSA_K[species] * Math.pow(kg * 1000, 2 / 3) / 10000;
+
+  // Accepts Persian / Arabic digits and the Persian decimal marks "٫" and "/".
+  // A comma is rejected: "1,000" and "1,5" mean different things.
+  function parseNumber(text) {
+    const s = String(text).trim()
+      .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+      .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+      .replace(/[٫/]/g, ".");
+    if (!/^(\d+(\.\d*)?|\.\d+)$/.test(s)) return null;
+    const n = Number(s);
+    return Number.isFinite(n) && n > 0 ? n : null;
+  }
+
+  const format = n => String(Number(n.toPrecision(4)));
+
+  // mg/ml for mass units, IU/ml for IU; null if not usable.
+  function concentrationPerMl(text, unit) {
+    const n = parseNumber(text);
+    if (n === null) return null;
+    if (unit === "mg/ml" || unit === "IU/ml") return n;
+    if (unit === "%") return n <= 100 ? n * 10 : null;   // 1 % w/v = 10 mg/ml
+    if (unit === "µg/ml") return n / 1000;
+    return null;
+  }
+
+  // low/high: the book dose (equal when the book gives one number).
+  // basis: per "kg", per "animal" or per "m2"; rate "min" / "hour" for a CRI,
+  // whose results are always per hour.
+  // Returns {} while incomplete, {error} for bad input, or {total, volume, formula}.
+  function calculate({ weight, low, high, doseUnit, conc, concUnit, basis = "kg", rate = "", species }) {
+    const filled = v => String(v).trim() !== "";
+    const needsWeight = basis !== "animal";
+    const w = parseNumber(weight);
+    if (needsWeight && filled(weight) && (w === null || w > 2000)) return { error: "weight" };
+    if ((needsWeight && w === null) || !(low > 0 && high >= low)) return {};
+    if (basis === "m2" && !BSA_K[species]) return { error: "bsa" };
+
+    const ends = low === high ? [low] : [low, high];
+    const range = values => values.map(format).join(" – ");
+    const perHour = rate ? "/h" : "";
+    let amounts, total, formula;
+    if (basis === "animal") {
+      amounts = ends;
+      total = `${range(amounts)} ${doseUnit}`;
+      formula = `${range(ends)} ${doseUnit}/animal = ${total}`;
+    } else if (basis === "m2") {
+      const area = bsa(w, species);
+      amounts = ends.map(d => d * area);
+      total = `${range(amounts)} ${doseUnit}`;
+      formula = `BSA = ${BSA_K[species]} × (${format(w * 1000)} g)^(2/3) ÷ 10000 = ${format(area)} m²; `
+        + `${range(ends)} ${doseUnit}/m² × ${format(area)} m² = ${total}`;
+    } else {
+      const minutes = rate === "min" ? 60 : 1;
+      amounts = ends.map(d => d * w * minutes);
+      total = `${range(amounts)} ${doseUnit}${perHour}`;
+      const per = rate === "min" ? "/min" : rate ? "/h" : "";
+      formula = `${range(ends)} ${doseUnit}/kg${per} × ${format(w)} kg${rate === "min" ? " × 60 min" : ""} = ${total}`;
+    }
+
+    if (doseUnit === "ml") return { total, volume: total, formula };
+    if (!filled(conc)) return { total, volume: null, formula };
+
+    if (parseNumber(conc) === null) return { error: "conc" };
+    if (!concUnit) return { error: "conc_unit" };
+    const perMl = concentrationPerMl(conc, concUnit);
+    if (perMl === null) return { error: concUnit === "%" ? "percent" : "conc_unit" };
+    // IU and mass concentrations cannot be converted into each other
+    const isIU = doseUnit in IU_PER_UNIT;
+    if (isIU !== (concUnit === "IU/ml")) return { error: "conc_unit" };
+
+    const baseUnit = isIU ? "IU" : "mg";
+    const factor = isIU ? IU_PER_UNIT[doseUnit] : MG_PER_UNIT[doseUnit];
+    const inBase = amounts.map(a => a * factor);
+    const volume = `${range(inBase.map(a => a / perMl))} ml${perHour}`;
+    if (baseUnit !== doseUnit) formula += ` = ${range(inBase)} ${baseUnit}${perHour}`;
+    formula += ` ÷ ${format(perMl)} ${baseUnit}/ml = ${volume}`;
+    return { total, volume, formula };
+  }
+
+  return { parseNumber, concentrationPerMl, calculate, format };
+})();
+
+if (typeof module !== "undefined") module.exports = VetCalc;

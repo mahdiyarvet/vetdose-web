@@ -2,13 +2,16 @@
 VetDose Pro - Veterinary Drug Dosage Calculator
 Based on Plumb's Veterinary Drug Handbook, 10th Edition
 
-Backend: Flask
+Backend: Flask (drug data only; the dose calculation runs in static/calc.js)
 Author: Dr. Mahdiyar Ramzgooyan
 """
 
 import json
 import os
-from flask import Flask, render_template, jsonify, request
+import re
+from flask import Flask, render_template, jsonify
+
+from default_doses import load_default_doses
 
 app = Flask(__name__)
 
@@ -17,6 +20,8 @@ app = Flask(__name__)
 # ---------------------------------------------------------------------------
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_PATH = os.path.join(BASE_DIR, "data", "drugs.json")
+DOSE_FILES = [os.path.join(BASE_DIR, "data", name)
+              for name in ("default_doses.csv", "other_doses.csv")]
 
 with open(DATA_PATH, encoding="utf-8") as f:
     DRUGS = json.load(f)
@@ -47,16 +52,41 @@ SPECIES_EMOJI = {
     "GOATS": "🐐", "SMALL MAMMALS": "🐹", "PRIMATES": "🐒",
 }
 
-# Build a lightweight index for autocomplete (name + class + species available)
+# Entries of drugs.json known to hold wrong text. The text stays; the page says so.
+DATA_NOTICES = {
+    "Lidocaine, Local Anesthetic": {
+        "fa": "متن دوز این دارو در برنامه اشتباه است: این متن مربوط به Clonidine است، نه Lidocaine. "
+              "از دوزهای این صفحه برای Lidocaine استفاده نکنید و دوز آن را از خود کتاب بخوانید. "
+              "رده‌ی دارویی نوشته‌شده هم اشتباه است.",
+        "en": "The dosage text of this entry is wrong: it is the text of Clonidine, not Lidocaine. "
+              "Do not use the doses on this page for Lidocaine; read them in the book itself. "
+              "The drug class shown is wrong too.",
+    },
+}
+
+# Book doses per dosing interval. Visitors only get vet-approved rows;
+# VETDOSE_SHOW_DRAFTS=1 (local review) also shows the unapproved ones, labelled.
+SHOW_DRAFTS = os.environ.get("VETDOSE_SHOW_DRAFTS") == "1"
+BOOK_DOSES = {}
+for path in DOSE_FILES:
+    for key, doses in load_default_doses(path, DRUGS, include_drafts=SHOW_DRAFTS).items():
+        BOOK_DOSES.setdefault(key, []).extend(doses)
+
+
+def book_warnings(text):
+    """WARNING / CAUTION / label-dose notes of one species section, shown by the calculator."""
+    flat = re.sub(r"\s+", " ", text)
+    return [m.strip() for m in re.findall(r"(?:WARNING:|CAUTION:|NOTE:(?=\s*The label dosage))\s*(.{10,400}?\.(?=[\d,]*(?:\s|$))(?:[\d,]*\s(?!NOTE|WARNING|CAUTION)[A-Z].{5,200}?\.(?=[\d,]*(?:\s|$)))?)", flat)]
+
+# Build a lightweight index for autocomplete
 DRUG_INDEX = []
 for name, d in DRUGS.items():
     species = list(d.get("species", {}).keys())
-    has_dose = any(d["species"][s]["doses"] for s in species)
     DRUG_INDEX.append({
         "name": name,
         "drug_class": d.get("drug_class"),
         "species": species,
-        "has_dose": has_dose,
+        "has_dose": any((name, s) in BOOK_DOSES for s in species),
     })
 DRUG_INDEX.sort(key=lambda x: x["name"].lower())
 
@@ -108,70 +138,19 @@ def api_drug(name):
             "label_en": sp.title(),
             "emoji": SPECIES_EMOJI.get(sp, "🐾"),
             "text": sd["text"],
-            "doses": sd["doses"],
-            "available_routes": sd.get("available_routes", []),
+            "book_doses": BOOK_DOSES.get((name, sp), []),
+            "warnings": book_warnings(sd["text"]),
         })
 
     return jsonify({
         "name": name,
+        "data_notice": DATA_NOTICES.get(name),
         "drug_class": d.get("drug_class"),
         "general_note": d.get("general_note", ""),
         "species": species_out,
         "adverse": d.get("adverse"),
         "precautions": d.get("precautions"),
     })
-
-
-@app.route("/api/calculate", methods=["POST"])
-def api_calculate():
-    """
-    Calculate total dose and injection volume.
-
-    Expects JSON:
-      weight (kg), dose_low (mg/kg), dose_high (mg/kg),
-      unit (mg|g|mcg|...), concentration (mg/ml, optional)
-    """
-    data = request.get_json(force=True)
-    try:
-        weight = float(data["weight"])
-        dose_low = float(data["dose_low"])
-        dose_high = float(data.get("dose_high", dose_low))
-    except (KeyError, TypeError, ValueError):
-        return jsonify({"error": "invalid_input"}), 400
-
-    if weight <= 0 or weight > 2000:
-        return jsonify({"error": "weight_out_of_range"}), 400
-
-    unit = data.get("unit", "mg")
-
-    # Convert dose to mg for volume math when unit is mass-based
-    unit_to_mg = {"mg": 1.0, "g": 1000.0, "mcg": 0.001, "µg": 0.001}
-    factor = unit_to_mg.get(unit, None)
-
-    total_low = round(dose_low * weight, 3)
-    total_high = round(dose_high * weight, 3)
-
-    result = {
-        "total_dose_low": total_low,
-        "total_dose_high": total_high,
-        "unit": unit,
-        "volume_low": None,
-        "volume_high": None,
-    }
-
-    conc = data.get("concentration")
-    if conc:
-        try:
-            conc = float(conc)
-        except (TypeError, ValueError):
-            conc = None
-    if conc and conc > 0 and factor is not None:
-        total_low_mg = total_low * factor
-        total_high_mg = total_high * factor
-        result["volume_low"] = round(total_low_mg / conc, 3)
-        result["volume_high"] = round(total_high_mg / conc, 3)
-
-    return jsonify(result)
 
 
 if __name__ == "__main__":
