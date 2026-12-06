@@ -404,7 +404,7 @@ Metoclopramide,HORSES,IV,0.04,0.04,mg,kg,hour,cri,GI prokinetic,,,بله,,b) ⟦
 Metoclopramide,DOGS,IV,0.083,0.083,mg,kg,hour,cri,"Laryngeal paralysis: postoperative CRI, 24 h in total",,,بله,,"surgery for laryngeal paralysis (extra-label): 1 mg/kg IV loading dose followed by 1 mg/kg/hour IV CRI during surgery. Postoperatively, rate was reduced to ⟦0.083 mg/kg/hour IV CRI⟧ for a total treatment duration of 24 hours.11 Treatment for vomiting and reduced GI motility associated with gastritis, pyloric spasm, chronic nephritis, and digestive"
 Metoprolol,CATS,PO,2,15,mg,animal,,q8h,Beta-blockade,,,بله,,Anecdotal dosages of ⟦2 – 15 mg/cat (NOT mg/kg) PO every 8 hours⟧ have been noted
 Metronidazole,CATS,PO,62.5,62.5,mg,animal,,q12h,Clostridial enteritis,,,بله,,a) ⟦62.5 mg/cat (NOT mg/kg) PO every 12 hours⟧ for 5 days
-Metronidazole,SMALL MAMMALS,PO,10,40,mg,animal,,q24h,Spironucleus muris,,,,,c) Rats: ⟦10 – 40 mg/rat (NOT mg/kg) PO once daily⟧42
+Metronidazole,SMALL MAMMALS,PO,10,40,mg,animal,,q24h,Spironucleus muris,,,بله,,c) Rats: ⟦10 – 40 mg/rat (NOT mg/kg) PO once daily⟧42
 Metyrapone,CATS,PO,250,500,mg,animal,,q24h,Hyperadrenocorticism,,,بله,,b) ⟦250 – 500 mg/cat (NOT mg/kg) PO daily⟧
 Midazolam,DOGS,IV,0.25,0.4,mg,kg,hour,cri,Status epilepticus: CRI,,,بله,,Continuous rate IV infusion: ⟦0.25 – 0.4 mg/kg/hour IV CRI⟧ (range 0.1 – 2.5 mg/kg/hour); seizures were controlled in 77% of dogs
 Minocycline,CATS,PO,50,50,mg,animal,,q24h,Susceptible infections including respiratory tract infections,,,بله,,"Practically, ⟦50 mg/cat (NOT mg/kg) PO every 24 hours⟧ is recommended"
@@ -565,7 +565,7 @@ Vecuronium,DOGS,IV,0.2,0.2,mg,kg,hour,cri,Maintenance CRI with propofol-fentanyl
 Vecuronium,DOGS,IV,0.1,0.1,mg,kg,hour,cri,Maintenance CRI with isoflurane or sevoflurane plus fentanyl CRI,,combo,بله,,d) If using isoflurane or sevoflurane with fentanyl IV CRI anesthesia: vecuronium ⟦0.1 mg/kg/HOUR IV CRI⟧ for maintenance20
 Verapamil,DOGS,IV,2,10,µg,kg,min,cri,Supraventricular tachycardia,,,بله,,"For longer control, a ⟦2 – 10 µg/kg/minute IV CRI⟧ can be administered.9,10"
 Verapamil,CATS,IV,2,10,µg,kg,min,cri,Supraventricular tachycardia,,,بله,,"For longer control, a ⟦2 – 10 µg/kg per minute IV CRI⟧ can be administered.11"
-Verapamil,SMALL MAMMALS,SC,0.25,0.5,mg,animal,,unstated,,,,,,a) Hamsters: ⟦0.25 – 0.5 mg/hamster (NOT mg/kg) SC⟧13
+Verapamil,SMALL MAMMALS,SC,0.25,0.5,mg,animal,,unstated,,,,بله,,a) Hamsters: ⟦0.25 – 0.5 mg/hamster (NOT mg/kg) SC⟧13
 Vinblastine,DOGS,IV,1.5,3,mg,m2,,q1-2wk,Antineoplastic agent: often in combination with other chemotherapy drugs,,,بله,,"Depending on the protocol and the disease treated, vinblastine doses are usually ⟦1.5 – 3 mg/m2 (NOT mg/kg) IV every 1 to 2 weeks⟧, often in combination with other chemotherapy drugs (eg, cyclophosphamide and prednisolone in dogs)"
 Vinblastine,CATS,IV,1.5,3,mg,m2,,q1-2wk,Antineoplastic agent: often in combination with other chemotherapy drugs,,,بله,,"Depending on the protocol and the disease treated, vinblastine doses are usually ⟦1.5 – 3 mg/m2 (NOT mg/kg) IV every 1 to 2 weeks⟧, often in combination with other chemotherapy drugs (eg, cyclophosphamide and prednisolone in dogs)"
 Vincristine,DOGS,IV,0.5,0.75,mg,m2,,q1-2wk,Neoplastic diseases: usually used in combination protocols; consult a veterinary oncologist,,combo,بله,,Usually used in combination protocols with other drugs; consultation with a veterinary oncologist is encouraged before use; see NOTES. Vincristine is usually administered at ⟦0.5 – 0.75 mg/m2 (NOT mg/kg) IV every 1 to 2 weeks⟧
