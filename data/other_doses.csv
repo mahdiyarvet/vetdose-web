@@ -67,7 +67,7 @@ Cefepime,DOGS,IV,1.1,1.1,mg,kg,hour,cri,Susceptible infections,,,بله,,"Anecdo
 Cefepime,CATS,IV,1.1,1.1,mg,kg,hour,cri,Susceptible infections,,,بله,,"Anecdotal sources state that it can be given to dogs and cats at 50 mg/kg IM or IV every 8 hours or as a CRI using 1.4 mg/kg IV as a loading dose, followed by ⟦1.1 mg/kg/hour IV CRI⟧"
 Cefotaxime,DOGS,IV,5,5,mg,kg,hour,cri,Susceptible infections,,,بله,,b) Continuous-rate infusion: initial IV load of 3.2 mg/kg IV followed by ⟦5 mg/kg/hour IV CRI⟧
 Cefotaxime,CATS,IV,5,5,mg,kg,hour,cri,Susceptible infections,,,بله,,b) Continuous-rate infusion: initial IV load of 3.2 mg/kg IV followed by ⟦5 mg/kg/hour IV CRI⟧
-Cefotaxime,REPTILES,,100,100,mg,animal,,q12h,Susceptible infections,,,,,c) Nebulized antibiotic therapy: ⟦100 mg/animal (NOT mg/kg) twice daily⟧20
+Cefotaxime,REPTILES,,100,100,mg,animal,,q12h,"Susceptible infections: nebulized antibiotic therapy, per animal (NOT per kg)",,,بله,,c) Nebulized antibiotic therapy: ⟦100 mg/animal (NOT mg/kg) twice daily⟧20
 Ceftiofur Sodium,HORSES,IV,200,285.12,µg,kg,hour,cri,Susceptible infections in adults: CRI after the IV loading dose,,,بله,young_animals,"Susceptible Infections in adults (extra-label): 2.5 – 3.2 mg/kg IV loading dose, followed by ⟦200 – 285.12 µg/kg/hour (3.33 to 4.75 µg/kg/minute) IV CRI⟧18,19 Susceptible Infections in foals (extra-label):"
 Cetirizine,CATS,PO,5,5,mg,animal,,q24h,Adjunctive treatment of pruritus,,,بله,,a) Based on an open trial: ⟦5 mg/cat (NOT mg/kg) PO once daily⟧; 41% of cats had pruritus reduced
 Cetirizine,CATS,PO,2.5,5,mg,animal,,q12-24h,Adjunctive treatment of pruritus,,,بله,,b) Anecdotal: 0.5 – 1 mg/kg or ⟦2.5 – 5 mg/cat (NOT mg/kg) PO every 12 to 24 hours⟧
