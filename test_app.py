@@ -90,8 +90,9 @@ class DefaultDoseTests(unittest.TestCase):
         import app as module
         head = "drug,species,route,dose_low,dose_high,unit,basis,rate,frequency,approved\n"
         drug = next(n for n, d in module.DRUGS.items() if {"DOGS", "HORSES"} <= set(d["species"]))
-        good = ["DOGS,IV,1,2,mU,kg,min,cri", "DOGS,IV,30,30,mg,m2,,q3wk", "HORSES,PO,3,3,g,animal,,q12h"]
-        bad = ["HORSES,IV,30,30,mg,m2,,q3wk", "DOGS,IV,1,1,mg,kg,min,q8h", "DOGS,IV,1,1,mg,animal,hour,cri",
+        good = ["DOGS,IV,1,2,mU,kg,min,cri", "DOGS,IV,30,30,mg,m2,,q3wk", "HORSES,PO,3,3,g,animal,,q12h",
+                "DOGS,IV,1,1,units,animal,min,cri", "HORSES,IV,1,1,mg,cm3,,q2wk", "DOGS,PO,2,2,mEq,kg,,q12h"]
+        bad = ["HORSES,IV,30,30,mg,m2,,q3wk", "DOGS,IV,1,1,mg,kg,min,q8h", "DOGS,IV,1,1,mg,animal,hour,q8h", "DOGS,IV,1,1,mg,cm3,min,cri",
                "DOGS,IV,1,1,mg,litre,,q8h", "DOGS,IV,1,1,mg,kg,day,cri", "DOGS,IV,1,1,mg,kg,,cri"]
         with tempfile.TemporaryDirectory() as folder:
             path = os.path.join(folder, "other.csv")
@@ -100,7 +101,8 @@ class DefaultDoseTests(unittest.TestCase):
             found = load_default_doses(path, module.DRUGS)
         doses = [d for group in found.values() for d in group]
         self.assertEqual(sorted((d["unit"], d["basis"], d["rate"]) for d in doses),
-                         [("g", "animal", ""), ("mU", "kg", "min"), ("mg", "m2", "")])
+                         [("IU", "animal", "min"), ("g", "animal", ""), ("mEq", "kg", ""),
+                          ("mU", "kg", "min"), ("mg", "cm3", ""), ("mg", "m2", "")])
 
     def test_rejected_doses_are_never_served(self):
         with tempfile.TemporaryDirectory() as folder:

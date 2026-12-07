@@ -4,6 +4,7 @@
 const VetCalc = (() => {
   const MG_PER_UNIT = { mg: 1, g: 1000, "µg": 0.001, ng: 0.000001 };
   const IU_PER_UNIT = { IU: 1, mU: 0.001 };
+  const MEQ_PER_UNIT = { mEq: 1 };
   // Body surface area: m² = K × (weight in grams)^(2/3) ÷ 10 000
   const BSA_K = { DOGS: 10.1, CATS: 10.0 };
   const bsa = (kg, species) => BSA_K[species] * Math.pow(kg * 1000, 2 / 3) / 10000;
@@ -22,11 +23,11 @@ const VetCalc = (() => {
 
   const format = n => String(Number(n.toPrecision(4)));
 
-  // mg/ml for mass units, IU/ml for IU; null if not usable.
+  // mg/ml for mass units, IU/ml for IU, mEq/ml for mEq; null if not usable.
   function concentrationPerMl(text, unit) {
     const n = parseNumber(text);
     if (n === null) return null;
-    if (unit === "mg/ml" || unit === "IU/ml") return n;
+    if (unit === "mg/ml" || unit === "IU/ml" || unit === "mEq/ml") return n;
     if (unit === "%") return n <= 100 ? n * 10 : null;   // 1 % w/v = 10 mg/ml
     if (unit === "µg/ml") return n / 1000;
     if (unit === "ng/ml") return n / 1000000;
@@ -34,12 +35,17 @@ const VetCalc = (() => {
   }
 
   // low/high: the book dose (equal when the book gives one number).
-  // basis: per "kg", per "animal" or per "m2"; rate "min" / "hour" for a CRI,
-  // whose results are always per hour.
+  // basis: per "kg", per "animal", per "m2" or per "cm3" of tumour (tumor = its volume in cm³);
+  // rate "min" / "hour" for a CRI, whose results are always per hour.
   // Returns {} while incomplete, {error} for bad input, or {total, volume, formula}.
-  function calculate({ weight, low, high, doseUnit, conc, concUnit, basis = "kg", rate = "", species }) {
+  function calculate({ weight, low, high, doseUnit, conc, concUnit, basis = "kg", rate = "", species, tumor = "" }) {
     const filled = v => String(v).trim() !== "";
-    const needsWeight = basis !== "animal";
+    if (basis === "cm3") {
+      const v = parseNumber(tumor);
+      if (filled(tumor) && (v === null || v > 1000)) return { error: "tumor" };
+      if (v === null || !(low > 0 && high >= low)) return {};
+    }
+    const needsWeight = basis !== "animal" && basis !== "cm3";
     const w = parseNumber(weight);
     if (needsWeight && filled(weight) && (w === null || w > 2000)) return { error: "weight" };
     if ((needsWeight && w === null) || !(low > 0 && high >= low)) return {};
@@ -49,10 +55,18 @@ const VetCalc = (() => {
     const range = values => values.map(format).join(" – ");
     const perHour = rate ? "/h" : "";
     let amounts, total, formula;
-    if (basis === "animal") {
-      amounts = ends;
+    if (basis === "cm3") {
+      const v = parseNumber(tumor);
+      amounts = ends.map(d => d * v);
       total = `${range(amounts)} ${doseUnit}`;
-      formula = `${range(ends)} ${doseUnit}/animal = ${total}`;
+      formula = `${range(ends)} ${doseUnit}/cm³ × ${format(v)} cm³ = ${total}`;
+    } else if (basis === "animal") {
+      // a CRI per animal (e.g. units/min) is not scaled by weight
+      const minutes = rate === "min" ? 60 : 1;
+      amounts = ends.map(d => d * minutes);
+      total = `${range(amounts)} ${doseUnit}${perHour}`;
+      const per = rate === "min" ? "/min" : rate ? "/h" : "";
+      formula = `${range(ends)} ${doseUnit}${per}${rate ? "" : "/animal"}${rate === "min" ? " × 60 min" : ""} = ${total}`;
     } else if (basis === "m2") {
       const area = bsa(w, species);
       amounts = ends.map(d => d * area);
@@ -69,21 +83,22 @@ const VetCalc = (() => {
 
     if (doseUnit === "ml") return { total, volume: total, formula };
     // drops, strips, puffs, tablets...: a count, not a mass: no concentration, no volume
-    if (!(doseUnit in MG_PER_UNIT) && !(doseUnit in IU_PER_UNIT)) return { total, volume: null, formula };
+    if (!(doseUnit in MG_PER_UNIT) && !(doseUnit in IU_PER_UNIT) && !(doseUnit in MEQ_PER_UNIT)) return { total, volume: null, formula };
     if (!filled(conc)) return { total, volume: null, formula };
 
     if (parseNumber(conc) === null) return { error: "conc" };
     if (!concUnit) return { error: "conc_unit" };
     const perMl = concentrationPerMl(conc, concUnit);
     if (perMl === null) return { error: concUnit === "%" ? "percent" : "conc_unit" };
-    // IU and mass concentrations cannot be converted into each other
+    // IU, mEq and mass concentrations cannot be converted into each other
     const isIU = doseUnit in IU_PER_UNIT;
-    if (isIU !== (concUnit === "IU/ml")) return { error: "conc_unit" };
+    const isMEq = doseUnit in MEQ_PER_UNIT;
+    if (isIU !== (concUnit === "IU/ml") || isMEq !== (concUnit === "mEq/ml")) return { error: "conc_unit" };
 
     // ng doses are shown in µg: a result such as 0.000003 mg would be unreadable
-    const baseUnit = isIU ? "IU" : doseUnit === "ng" ? "µg" : "mg";
-    const toMg = isIU ? 1 : doseUnit === "ng" ? 1000 : 1;       // base units per mg/IU
-    const factor = (isIU ? IU_PER_UNIT[doseUnit] : MG_PER_UNIT[doseUnit]) * toMg;
+    const baseUnit = isIU ? "IU" : isMEq ? "mEq" : doseUnit === "ng" ? "µg" : "mg";
+    const toMg = isIU || isMEq ? 1 : doseUnit === "ng" ? 1000 : 1;       // base units per mg/IU/mEq
+    const factor = (isIU ? IU_PER_UNIT[doseUnit] : isMEq ? MEQ_PER_UNIT[doseUnit] : MG_PER_UNIT[doseUnit]) * toMg;
     const inBase = amounts.map(a => a * factor);
     const perMlBase = perMl * toMg;
     const volume = `${range(inBase.map(a => a / perMlBase))} ml${perHour}`;

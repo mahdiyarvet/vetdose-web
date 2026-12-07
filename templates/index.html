@@ -78,6 +78,10 @@
           <label for="weightInput" data-fa="وزن (کیلوگرم)" data-en="Weight (kg)">وزن (کیلوگرم)</label>
           <input type="text" inputmode="decimal" id="weightInput" autocomplete="off" placeholder="0.0"/>
         </div>
+        <div class="calc-field step" id="tumorField" hidden>
+          <label for="tumorInput" data-fa="حجم تومور (سانتی‌متر مکعب)" data-en="Tumour volume (cm³)">حجم تومور (سانتی‌متر مکعب)</label>
+          <input type="text" inputmode="decimal" id="tumorInput" autocomplete="off" placeholder="0.0"/>
+        </div>
       </div>
 
       <!-- Steps 2-4, all from the book: route, then dosing interval for that route, then the dose -->
@@ -159,8 +163,8 @@
      بر اساس مرجع Plumb's Veterinary Drug Handbook — ویرایش دهم</p>
 </footer>
 
-<script src="{{ url_for('static', filename='calc.js', v=10) }}"></script>
-<script src="{{ url_for('static', filename='app.js', v=18) }}"></script>
+<script src="{{ url_for('static', filename='calc.js', v=11) }}"></script>
+<script src="{{ url_for('static', filename='app.js', v=19) }}"></script>
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/sw.js', {scope: '/'});

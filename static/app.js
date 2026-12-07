@@ -160,6 +160,7 @@ const CONC_UNITS = {
   g:  ["mg/ml", "%"],
   IU: ["IU/ml"],
   mU: ["IU/ml"],
+  mEq: ["mEq/ml"],
   ml: [],
 };
 
@@ -168,6 +169,7 @@ const CALC_ERRORS = {
   conc:       ["غلظت را به صورت یک عدد مثبت وارد کنید (اعشار با نقطه).", "Enter the concentration as a positive number (use a dot for decimals)."],
   conc_unit:  ["واحد غلظت را انتخاب کنید (٪ یا mg/ml).", "Choose the concentration unit (% or mg/ml)."],
   percent:    ["غلظت درصدی نمی‌تواند بیشتر از ۱۰۰ باشد.", "A percentage cannot exceed 100."],
+  tumor:      ["حجم تومور را بین ۰ و ۱۰۰۰ سانتی‌متر مکعب وارد کنید (اعشار با نقطه).", "Enter the tumour volume between 0 and 1000 cm³ (use a dot for decimals)."],
   bsa:        ["سطح بدن فقط برای سگ و گربه محاسبه می‌شود.", "Body surface area is only calculated for dogs and cats."],
 };
 
@@ -219,7 +221,7 @@ function intervalOrder(key) {
 }
 
 function setupCalculator() {
-  ["weightInput", "concInput"].forEach(id => $(id).addEventListener("input", calculate));
+  ["weightInput", "tumorInput", "concInput"].forEach(id => $(id).addEventListener("input", calculate));
   $("concUnit").addEventListener("change", () => {
     try { if ($("concUnit").value) localStorage.setItem("vd_conc_unit", $("concUnit").value); } catch (e) {}
     calculate();
@@ -232,6 +234,7 @@ function resetDoseInputs() {
   selectedInterval = null;
   selectedDose = null;
   $("concInput").value = "";
+  $("tumorInput").value = "";
   $("concUnit").innerHTML = "";
   renderDoses();
 }
@@ -257,7 +260,9 @@ function renderConcUnits() {
   else if (previous) $("concInput").value = "";
   $("concField").hidden = !units.length;
   // a dose per animal does not use the weight
-  $("weightInput").closest(".calc-field").hidden = selectedDose?.basis === "animal";
+  $("weightInput").closest(".calc-field").hidden = selectedDose?.basis === "animal" || selectedDose?.basis === "cm3";
+  // a dose per cm³ of tumour needs the tumour volume instead of the weight
+  $("tumorField").hidden = selectedDose?.basis !== "cm3";
 }
 
 // "mg/kg", "mg/animal", "mg/m²", "µg/kg/min"
@@ -268,7 +273,9 @@ const NO_CONC_ROUTES = ["inhaled", "transdermal", "spray"];
 
 function doseUnitLabel(dose) {
   if (COUNT_UNITS.includes(dose.unit) && dose.basis === "animal") return dose.unit;
+  if (dose.basis === "animal" && dose.rate) return `${dose.unit}/${dose.rate === "min" ? "min" : "h"}`;
   if (dose.basis === "animal") return `${dose.unit}/animal`;
+  if (dose.basis === "cm3") return `${dose.unit}/cm³`;
   if (dose.basis === "m2") return `${dose.unit}/m²`;
   const per = dose.rate === "min" ? "/min" : dose.rate === "hour" ? "/h" : "";
   return `${dose.unit}/kg${per}`;
@@ -281,6 +288,9 @@ function renderHints() {
   if (dose && COUNT_UNITS.includes(dose.unit) && dose.basis === "animal") hints.push(t(
     "این یک دوز ثابت است (تعداد قطره، پاف، قرص و…)؛ وزن و غلظت لازم نیست.",
     "This is a fixed dose (a count of drops, puffs, tablets...): no weight or concentration needed."));
+  else if (dose?.basis === "cm3") hints.push(t(
+    "دوز به‌ازای هر سانتی‌متر مکعب تومور است؛ حجم تومور را وارد کنید و سقف حجم/دوز را در جمله‌ی کتاب بخوانید.",
+    "Dose per cm³ of tumour: enter the tumour volume, and read the book's sentence for the maximum volume/dose."));
   else if (dose?.basis === "animal") hints.push(t(
     "این دوز به‌ازای هر حیوان است؛ وزن در محاسبه استفاده نمی‌شود.",
     "This dose is per animal: weight is not used."));
@@ -471,6 +481,7 @@ function doseOption(dose) {
 function calculate() {
   const result = VetCalc.calculate({
     weight:   $("weightInput").value,
+    tumor:    $("tumorInput").value,
     low:      selectedDose?.low,
     high:     selectedDose?.high,
     doseUnit: selectedDose?.unit,
@@ -494,9 +505,13 @@ function calculate() {
   else if (askConc) $("concHint").textContent = t("برای محاسبه حجم (ml)، غلظت دارو را وارد کنید و واحد آن را انتخاب کنید.", "Enter the drug concentration and pick its unit to get the volume (ml).");
 
   // A dose is picked but the weight is missing: say so instead of staying blank
-  const needWeight = !!selectedDose && selectedDose.basis !== "animal" && !result.total && !result.error && !$("weightInput").value.trim();
+  const perTumor = selectedDose?.basis === "cm3";
+  const needWeight = !!selectedDose && selectedDose.basis !== "animal" && !result.total && !result.error
+    && !(perTumor ? $("tumorInput") : $("weightInput")).value.trim();
   $("calcPrompt").hidden = !needWeight;
-  if (needWeight) $("calcPrompt").textContent = t("ابتدا وزن حیوان (کیلوگرم) را وارد کنید.", "Enter the animal's weight (kg) first.");
+  if (needWeight) $("calcPrompt").textContent = perTumor
+    ? t("ابتدا حجم تومور (سانتی‌متر مکعب) را وارد کنید.", "Enter the tumour volume (cm³) first.")
+    : t("ابتدا وزن حیوان (کیلوگرم) را وارد کنید.", "Enter the animal's weight (kg) first.");
 
   $("calcError").hidden = !result.error;
   if (result.error) $("calcError").textContent = t(...CALC_ERRORS[result.error]);

@@ -99,3 +99,33 @@ test("ng doses are shown in µg and divided by the concentration", () => {
   assert.strictEqual(calc({ low: 2, high: 2, doseUnit: "ng", conc: "1000", concUnit: "ng/ml" }).volume, "0.04 ml");
   assert.strictEqual(calc({ low: 2, high: 2, doseUnit: "ng", conc: "1", concUnit: "IU/ml" }).error, "conc_unit");
 });
+
+test("mEq doses use mEq/ml and never mix with mg or IU", () => {
+  // sodium bicarbonate 1 - 2 mEq/kg x 20 kg = 20 - 40 mEq; 8.4 % solution = 1 mEq/ml
+  const r = calc({ low: 1, high: 2, doseUnit: "mEq", conc: "1", concUnit: "mEq/ml" });
+  assert.strictEqual(r.total, "20 – 40 mEq");
+  assert.strictEqual(r.volume, "20 – 40 ml");
+  assert.strictEqual(calc({ low: 1, high: 2, doseUnit: "mEq", conc: "1", concUnit: "mg/ml" }).error, "conc_unit");
+  assert.strictEqual(calc({ low: 1, high: 2, doseUnit: "mEq", conc: "1", concUnit: "IU/ml" }).error, "conc_unit");
+  assert.strictEqual(calc({ low: 1, high: 2, doseUnit: "mg", conc: "1", concUnit: "mEq/ml" }).error, "conc_unit");
+  assert.strictEqual(calc({ low: 1, high: 2, doseUnit: "mEq", conc: "" }).volume, null);
+});
+
+test("a dose per animal as a CRI (units/min) ignores the weight and is shown per hour", () => {
+  // vasopressin 0.01 - 0.04 units/min = 0.6 - 2.4 units/h; 20 units/ml = 0.03 - 0.12 ml/h
+  const r = calculate({ weight: "", low: 0.01, high: 0.04, doseUnit: "IU", basis: "animal", rate: "min", conc: "20", concUnit: "IU/ml" });
+  assert.strictEqual(r.total, "0.6 – 2.4 IU/h");
+  assert.strictEqual(r.volume, "0.03 – 0.12 ml/h");
+});
+
+test("a dose per cm3 of tumour uses the tumour volume, not the weight", () => {
+  const r = calculate({ weight: "", tumor: "3", low: 0.5, high: 0.5, doseUnit: "ml", basis: "cm3" });
+  assert.strictEqual(r.total, "1.5 ml");
+  assert.strictEqual(r.volume, "1.5 ml");
+  const mg = calculate({ weight: "", tumor: "4", low: 1, high: 1, doseUnit: "mg", basis: "cm3", conc: "3.3", concUnit: "mg/ml" });
+  assert.strictEqual(mg.total, "4 mg");
+  assert.strictEqual(mg.volume, "1.212 ml");
+  assert.deepStrictEqual(calculate({ weight: "20", tumor: "", low: 1, high: 1, doseUnit: "mg", basis: "cm3" }), {});
+  assert.strictEqual(calculate({ tumor: "abc", low: 1, high: 1, doseUnit: "mg", basis: "cm3" }).error, "tumor");
+  assert.strictEqual(calculate({ tumor: "5000", low: 1, high: 1, doseUnit: "mg", basis: "cm3" }).error, "tumor");
+});

@@ -16,8 +16,8 @@ APPROVED = {"yes", "y", "ok", "1", "true", "بله", "بلی", "تایید", "ت
 REJECTED = {"no", "n", "0", "false", "خیر", "نه", "رد"}   # never served, not even as a draft
 UNITS = {"mg": "mg", "g": "g", "µg": "µg", "μg": "µg", "mcg": "µg", "ng": "ng",
          "%": "%", "pump": "pump", "packet": "packet", "drop": "drop", "drops": "drop", "inch": "inch", "puff": "puff", "tablet": "tablet", "patch": "patch",
-         "implant": "implant", "teaspoon": "teaspoon", "syringe": "syringe", "iu": "IU", "units": "IU", "unit": "IU", "u": "IU", "mu": "mU", "ml": "ml"}
-BASES = {"kg", "animal", "m2"}
+         "implant": "implant", "teaspoon": "teaspoon", "syringe": "syringe", "iu": "IU", "units": "IU", "unit": "IU", "u": "IU", "mu": "mU", "ml": "ml", "meq": "mEq"}
+BASES = {"kg", "animal", "m2", "cm3"}   # cm3 = per cm³ of tumour (the vet types the volume)
 BSA_SPECIES = {"DOGS", "CATS"}   # the only surface-area formulas in static/calc.js
 
 
@@ -58,8 +58,8 @@ def load_default_doses(path, drugs, include_drafts=False):
             rate = row.get("rate", "").lower()
             if basis not in BASES or rate not in ("", "min", "hour"):
                 raise ValueError("unknown basis or rate")
-            if rate and basis != "kg" or bool(rate) != (row.get("frequency") == "cri"):
-                raise ValueError("a rate must be per kg with frequency cri")
+            if rate and basis not in ("kg", "animal") or bool(rate) != (row.get("frequency") == "cri"):
+                raise ValueError("a rate must be per kg or per animal with frequency cri")
             if basis == "m2" and key[1] not in BSA_SPECIES:
                 raise ValueError("no surface-area formula for this species")
         except (KeyError, ValueError) as error:
