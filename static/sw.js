@@ -1,5 +1,5 @@
 // VetDose Pro Service Worker
-const CACHE = "vetdose-v17";
+const CACHE = "vetdose-v18";
 const OFFLINE_URLS = ["/", "/api/drugs"];
 
 self.addEventListener("install", e => {
