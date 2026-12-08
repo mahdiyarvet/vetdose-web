@@ -26,7 +26,7 @@ const isExotic = () => mode === "exotics";
 // Switching reference starts clean: nothing of one book may stay on screen under the other
 async function applyMode() {
   const hash = location.hash.slice(1);
-  mode = Object.hasOwn(REFS, hash) ? hash : null;
+  mode = hash === "plumbs" || hash === "exotics" ? hash : null;
   document.body.dataset.ref = mode || "home";
   currentDrug = null;
   DRUG_INDEX = INDEXES[mode] || [];
