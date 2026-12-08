@@ -123,6 +123,13 @@ body:not([data-lang="en"]) .dose-amount { text-align:right; }
 .data-notice { display:block; margin:0 0 14px; white-space:normal; }
 [dir="rtl"] .data-notice { direction:rtl; text-align:right; }
 .book-warning bdi { display:block; direction:ltr; text-align:left; font-family:var(--font-en); }
+/* the exotic warnings are our own words, in the language of the page */
+.book-warning bdi.own { direction:inherit; text-align:start; font-family:inherit; }
+.safety-box { margin:0 0 16px; border:1px solid #7a5b23; border-radius:12px; background:#2b2314; overflow-wrap:anywhere; }
+.safety-box summary { cursor:pointer; padding:12px 14px; font-size:13.5px; font-weight:600; color:#ffd88a; }
+.safety-box > div { padding:0 14px 12px; font-size:13px; line-height:1.9; color:var(--text-soft); }
+.safety-box h4 { margin:10px 0 4px; font-size:13px; color:var(--text); }
+.safety-box ul { margin:0; padding-inline-start:18px; }
 
 /* Results */
 .result-box { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px; }

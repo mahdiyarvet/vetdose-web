@@ -74,6 +74,22 @@ class ExoticTests(unittest.TestCase):
         self.assertTrue(any("Giardiasis" in d["note"]
                             for d in self.doses("Fenbendazole", "Birds")))
 
+    def test_contraindications_and_interactions(self):
+        def both(drug):
+            return self.client.get("/api/exotic/drug/" + drug).get_json()
+
+        for name, drug in EXOTIC.drugs.items():
+            for key in ("contraindications", "interactions"):
+                note = drug[key]
+                if note is not None:
+                    self.assertTrue(note["fa"] and note["en"], (name, key))
+                    # a short summary, not the book's own paragraph
+                    self.assertLessEqual(len(note["en"]), 320, (name, key))
+        self.assertIn("vultures", both("Ketoprofen")["contraindications"]["en"])
+        self.assertIn("chelonians", both("Ivermectin")["contraindications"]["en"])
+        self.assertIn("NSAIDs", both("Dexamethasone")["interactions"]["en"])
+        self.assertIsNone(both("Acetazolamide")["interactions"])
+
     def test_dangers_printed_above_the_doses_are_shown(self):
         def warned(drug):
             return " ".join(w["en"] for w in EXOTIC.drugs[drug]["warnings"])

@@ -56,6 +56,8 @@ class Reference:
             "data_notice": None,
             "general_note": "",
             "species": species,
+            "contraindications": drug["contraindications"],
+            "interactions": drug["interactions"],
             "adverse": None,
             "precautions": None,
         }

@@ -177,6 +177,7 @@ async function selectDrug(name) {
   if (same >= 0) $("speciesSelect").value = String(same);
   else clearWeight();
   renderTabs();
+  $("safetyBox").open = false;
   // A dose or concentration must never carry over from the previous drug
   resetDoseInputs();
 
@@ -484,7 +485,7 @@ function renderDoses() {
     const p = el("p", "dose-warning book-warning");
     const own = typeof w !== "string";   // the exotic reference: our words, in both languages
     p.append(el("strong", "", own ? t("هشدار: ", "Warning: ") : t("هشدار کتاب: ", "Book warning: ")),
-             el("bdi", "", own ? t(w.fa, w.en) : w));
+             el("bdi", own ? "own" : "", own ? t(w.fa, w.en) : w));
     return p;
   }), ...(species?.info || []).map(text => {
     const p = el("p", "dose-hint");
@@ -660,7 +661,25 @@ function setupTabs() {
   });
 }
 
+// Exotic reference only: what the book lists against this drug, in our own words
+function renderSafety() {
+  const part = (title, note) => {
+    const head = el("h4", "", title);
+    if (!note) return [head, el("p", "", t("کتاب موردی ذکر نکرده است؛ این به معنی بی‌خطر بودن نیست.",
+                                            "The book records nothing here; that does not mean it is safe."))];
+    const list = el("ul");
+    // one line per sentence, keeping "e.g." together
+    t(note.fa, note.en).replace(/e\.g\. /g, "e.g.§").split(". ").forEach(line =>
+      list.append(el("li", "", line.replace(/e\.g\.§/g, "e.g. ").replace(/\.$/, ""))));
+    return [head, list];
+  };
+  $("safetyBody").replaceChildren(
+    ...part(t("منع مصرف و احتیاط", "Contraindications"), currentDrug.contraindications),
+    ...part(t("تداخل دارویی", "Drug interactions"), currentDrug.interactions));
+}
+
 function renderTabs() {
+  if (isExotic()) renderSafety();
   // Known error in this entry: said at the top and again above the text itself
   const notice = currentDrug.data_notice ? "⚠️ " + t(currentDrug.data_notice.fa, currentDrug.data_notice.en) : "";
   $("drugNotice").hidden = !notice;

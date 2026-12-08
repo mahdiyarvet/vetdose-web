@@ -764,7 +764,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "کاهش فشار خون (شوک، تروما، بیماری قلبی)، سن زیر ۳ ماه، بیماری کبد، gerbil (تشنج)، پرندگان.",
+    "en": "Hypotension (shock, trauma, heart disease), under 3 months, liver disease, gerbils (seizures), birds."
+   },
+   "interactions": {
+    "fa": "سایر سرکوبگرهای CNS و بیهوشی‌ها: سرکوب افزوده (دوز بیهوشی را کم کنید). Quinidine: سرکوب قلب. Propranolol: سطح هر دو بالا. Adrenaline: اتساع عروق و تاکیکاردی. Kaolin، bismuth، antacid: کاهش جذب خوراکی.",
+    "en": "Other CNS depressants/anaesthetics: additive (reduce their dose). Quinidine: cardiac depression. Propranolol: raised levels of both. Adrenaline: vasodilation, tachycardia. Kaolin, bismuth, antacids: less oral uptake."
+   }
   },
   "Acetazolamide": {
    "page": 2,
@@ -817,7 +825,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Acetic acid": {
    "page": 3,
@@ -864,7 +874,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Acetylcysteine": {
    "page": 3,
@@ -1018,7 +1030,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "در مسمومیت paracetamol، activated charcoal ممکن است جذب acetylcysteine را کم کند.",
+    "en": "In paracetamol poisoning, activated charcoal may reduce acetylcysteine uptake."
+   }
   },
   "Aciclovir": {
    "page": 4,
@@ -1125,7 +1142,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Acriflavine (Acriflavinium chloride)": {
    "page": 5,
@@ -1172,7 +1191,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Adrenaline (Epinephrine)": {
    "page": 6,
@@ -1321,7 +1342,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "قلم تزریق adrenaline انسانی برای آنافیلاکسی توصیه نمی‌شود (دوز معمولاً ناکافی)؛ اگر صاحب حیوان تزریق کرد، حداقل ۶ ساعت پایش شود.",
+    "en": "Human adrenaline pens are not advised for anaphylaxis (usually too little drug); if an owner used one, monitor for at least 6 h."
+   },
+   "interactions": {
+    "fa": "سایر sympathomimetic: سمیت. Antihistamine و thyroxine: تشدید اثر. Propranolol: افزایش فشار. Alpha-blocker و diuretic: کاهش اثر. Digoxin دوز بالا: آریتمی. Oxytocin: فشار خون بالا.",
+    "en": "Other sympathomimetics: toxicity. Antihistamines, thyroxine: stronger effect. Propranolol: pressure rise. Alpha-blockers, diuretics: weaker pressor effect. High-dose digoxin: arrhythmia. Oxytocics: hypertension."
+   }
   },
   "Aglepristone": {
    "page": 7,
@@ -1385,7 +1414,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "در hypoadrenocorticism یا دیابت (تشخیص‌داده‌شده یا مشکوک) از مصرف خودداری شود.",
+    "en": "Consider avoiding with known or suspected hypoadrenocorticism or diabetes mellitus."
+   },
+   "interactions": {
+    "fa": "ممکن است اثر glucocorticoid را مختل کند (اهمیت بالینی نامعلوم).",
+    "en": "May interfere with glucocorticoids (significance unclear)."
+   }
   },
   "Alfaxalone": {
    "page": 8,
@@ -1935,7 +1972,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Alfentanil": {
    "page": 10,
@@ -1969,7 +2008,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "دوز بیهوشی‌ها حداقل ۵۰٪ کم می‌شود. با MAOI ندهید (serotonin toxicity، داده‌ی انسانی).",
+    "en": "Cuts anaesthetic requirement by 50% or more. Avoid with MAOIs (serotonin toxicity, human data)."
+   }
   },
   "Allopurinol": {
    "page": 11,
@@ -2084,7 +2128,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "اثر azathioprine و theophylline را تشدید می‌کند (انسان).",
+    "en": "May enhance azathioprine and theophylline (human data)."
+   }
   },
   "Aluminium antacids": {
    "page": 12,
@@ -2177,7 +2226,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "Digoxin، tetracycline و fluoroquinolone خوراکی تا ۲ ساعت فاصله داشته باشند (کاهش جذب).",
+    "en": "Keep oral digoxin, tetracyclines, fluoroquinolones 2 h apart (poor uptake)."
+   }
   },
   "Amantadine": {
    "page": 13,
@@ -2253,7 +2307,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Amikacin": {
    "page": 13,
@@ -2467,7 +2523,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "حتی‌الامکان در کاهش عملکرد کلیه ندهید. خوراکی در علف‌خواران کوچک (مثل خرگوش) ندهید.",
+    "en": "Avoid if possible with reduced renal function. No oral use in small herbivores (e.g. rabbits)."
+   },
+   "interactions": {
+    "fa": "داروهای nephro/oto/neurotoxic (amphotericin B، furosemide) ندهید. با beta-lactam سینرژی دارد ولی در یک سرنگ نریزید (heparin هم). تقویت بلوک عصبی-عضلانی.",
+    "en": "Avoid other nephro-, oto- or neurotoxic drugs (amphotericin B, furosemide). Synergy with beta-lactams but never same syringe (nor heparin). Enhances neuromuscular blockers."
+   }
   },
   "Amino acid solutions": {
    "page": 15,
@@ -2526,7 +2590,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "دهیدراتاسیون، encephalopathy کبدی، azotaemia شدید، شوک، نارسایی احتقانی قلب، اختلال الکترولیت.",
+    "en": "Dehydration, hepatic encephalopathy, severe azotaemia, shock, congestive heart failure, electrolyte imbalance."
+   },
+   "interactions": {
+    "fa": "برگه‌ی فرآورده‌ی خاص را ببینید.",
+    "en": "See the product data sheet."
+   }
   },
   "Aminophylline": {
    "page": 16,
@@ -2636,7 +2708,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "سابقه‌ی آریتمی یا تشنج.",
+    "en": "History of arrhythmia or seizures."
+   },
+   "interactions": {
+    "fa": "Cimetidine، diltiazem، erythromycin، fluoroquinolone، allopurinol: افزایش سطح. Phenobarbital: کاهش سطح. Beta-blocker: خنثی‌سازی متقابل. Halothane: آریتمی؛ ketamine: تشنج؛ کاهش اثر pancuronium.",
+    "en": "Cimetidine, diltiazem, erythromycin, fluoroquinolones, allopurinol raise levels; phenobarbital lowers them. Mutual antagonism with beta-blockers. Halothane: arrhythmia; ketamine: seizures; less pancuronium effect."
+   }
   },
   "Amitraz": {
    "page": 17,
@@ -2746,7 +2826,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Amitriptyline": {
    "page": 18,
@@ -2788,7 +2870,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "حساسیت به TCA، گلوکوم، سابقه‌ی تشنج یا احتباس ادرار، بیماری شدید کبد.",
+    "en": "TCA hypersensitivity, glaucoma, history of seizures or urine retention, severe liver disease."
+   },
+   "interactions": {
+    "fa": "با MAOI و داروهای CYP2D6 (chlorphenamine، cimetidine) ندهید؛ حداقل ۲ هفته washout.",
+    "en": "Not with MAOIs or CYP2D6 drugs (chlorphenamine, cimetidine); at least 2 weeks washout."
+   }
   },
   "Amoxicillin (Amoxycillin)": {
    "page": 19,
@@ -3117,7 +3207,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "حساسیت به penicillin. هیچ penicillin از هیچ راهی به خوکچه، chinchilla، hamster، gerbil و degu ندهید؛ خوراکی به خرگوش ندهید. در بیمار بدحال خوراکی ندهید.",
+    "en": "Penicillin allergy. No penicillin by any route in guinea pigs, chinchillas, hamsters, gerbils, degus; none orally in rabbits. Avoid oral route in the critically ill."
+   },
+   "interactions": {
+    "fa": "با باکتریواستاتیک (tetracycline، erythromycin، chloramphenicol) ندهید. با aminoglycoside سینرژی دارد ولی در یک سرنگ نریزید.",
+    "en": "Avoid with bacteriostatics (tetracyclines, erythromycin, chloramphenicol). Synergy with aminoglycosides, never same syringe."
+   }
   },
   "Amphotericin B": {
    "page": 20,
@@ -3362,7 +3460,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "نارسایی کلیه یا کبد.",
+    "en": "Renal or hepatic failure."
+   },
+   "interactions": {
+    "fa": "سمیت fluorouracil، doxorubicin و methotrexate را زیاد می‌کند؛ با flucytosine سینرژی دارد.",
+    "en": "Raises toxicity of fluorouracil, doxorubicin, methotrexate; synergy with flucytosine."
+   }
   },
   "Ampicillin": {
    "page": 22,
@@ -3566,7 +3672,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "حساسیت به penicillin. هیچ penicillin از هیچ راهی به خوکچه، chinchilla، hamster، gerbil و degu ندهید؛ خوراکی به خرگوش ندهید. در بیمار بدحال خوراکی ندهید.",
+    "en": "Penicillin allergy. No penicillin by any route in guinea pigs, chinchillas, hamsters, gerbils, degus; none orally in rabbits. Avoid oral route in the critically ill."
+   },
+   "interactions": {
+    "fa": "با باکتریواستاتیک (tetracycline، erythromycin، chloramphenicol) ندهید. با aminoglycoside سینرژی دارد ولی در یک سرنگ نریزید.",
+    "en": "Avoid with bacteriostatics (tetracyclines, erythromycin, chloramphenicol). Synergy with aminoglycosides, never same syringe."
+   }
   },
   "Amprolium": {
    "page": 23,
@@ -3727,7 +3841,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Apomorphine": {
    "page": 24,
@@ -3757,7 +3873,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "القای استفراغ ممنوع است: بلع اسید یا باز قوی، بی‌هوشی، تشنج، ضعف cough reflex، گذشت بیش از ۲ ساعت، مواد نفتی/روغنی/فرار. در خرگوش و جوندگان ممنوع.",
+    "en": "No emesis after strong acid/alkali, if unconscious, fitting or weak cough reflex, >2 h after ingestion, or petroleum/oily/volatile products. Never in rabbits or rodents."
+   },
+   "interactions": {
+    "fa": "با داروی دیگر مخلوط نکنید. ضدتهوع‌ها (phenothiazine) اثرش را کم می‌کنند؛ با opioid سرکوب CNS و تنفس.",
+    "en": "Do not mix. Antiemetics (phenothiazines) blunt it; opioids and other depressants add CNS/respiratory depression."
+   }
   },
   "Aspirin (Acetylsalicyclic acid)": {
    "page": 25,
@@ -3850,7 +3974,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "دهیدراتاسیون، hypovolaemia، فشار پایین، بیماری گوارشی، آبستنی، سن زیر ۶ هفته.",
+    "en": "Dehydration, hypovolaemia, hypotension, GI disease, pregnancy, under 6 weeks."
+   },
+   "interactions": {
+    "fa": "تا ۲۴ ساعت با NSAID دیگر یا glucocorticoid ندهید؛ با داروهای nephrotoxic (aminoglycoside) ندهید.",
+    "en": "Not with or within 24 h of other NSAIDs or glucocorticoids; not with nephrotoxic drugs (aminoglycosides)."
+   }
   },
   "Atenolol": {
    "page": 25,
@@ -3943,7 +4075,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "bradyarrhythmia، نارسایی قلبی حاد یا decompensated؛ در CHF کنترل‌شده هم بد تحمل می‌شود.",
+    "en": "Bradyarrhythmia, acute or decompensated CHF; poorly tolerated even in medically controlled CHF."
+   },
+   "interactions": {
+    "fa": "Alpha-agonist ندهید. بیهوشی، phenothiazine، diuretic، diazepam: افت فشار. Calcium-channel blocker: برادیکاردی و AV block. Digoxin: برادیکاردی. تغییر اثر insulin، theophylline، شل‌کننده‌ها. Phenobarbital و هورمون تیروئید متابولیسم آن را زیاد می‌کنند.",
+    "en": "No alpha-agonists. Anaesthetics, phenothiazines, diuretics, diazepam: hypotension. Calcium-channel blockers: bradycardia, AV block. Digoxin: bradycardia. Alters insulin, theophylline, muscle relaxants. Phenobarbital and thyroid hormones speed its metabolism."
+   }
   },
   "Atipamezole": {
    "page": 27,
@@ -4048,7 +4188,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Atracurium": {
    "page": 28,
@@ -4089,7 +4231,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "فقط در حیوان کاملاً بیهوش و با امکان تهویه‌ی فشار مثبت.",
+    "en": "Only in an adequately anaesthetised animal with positive pressure ventilation available."
+   },
+   "interactions": {
+    "fa": "بیهوشی استنشاقی، aminoglycoside، clindamycin، lincomycin: بلوک طولانی‌تر.",
+    "en": "Volatile anaesthetics, aminoglycosides, clindamycin, lincomycin prolong the block."
+   }
   },
   "Atropine": {
    "page": 29,
@@ -4351,7 +4501,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "گلوکوم، دررفتگی عدسی، خشکی چشم (KCS).",
+    "en": "Glaucoma, lens luxation, keratoconjunctivitis sicca."
+   },
+   "interactions": {
+    "fa": "با bicarbonate، bromide، iodide، قلیاها و noradrenaline مخلوط نکنید. Antihistamine، pethidine، benzodiazepine، phenothiazine: تشدید اثر. با alpha-2 agonist توصیه نمی‌شود. در مسمومیت amitraz ممکن است بدتر کند. Quinidine، thiazide و sympathomimetic هم اثر را زیاد می‌کنند.",
+    "en": "Do not mix with bicarbonate, bromides, iodides, alkalis, noradrenaline. Antihistamines, pethidine, benzodiazepines, phenothiazines enhance it. Not advised with alpha-2 agonists. May worsen amitraz toxicity. Quinidine, thiazides and sympathomimetics also enhance it."
+   }
   },
   "Azathioprine": {
    "page": 30,
@@ -4403,7 +4561,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "سرکوب مغز استخوان، خطر بالای عفونت.",
+    "en": "Bone marrow suppression, high infection risk."
+   },
+   "interactions": {
+    "fa": "Allopurinol: سمیت شدید azathioprine. Aminosalicylate و corticosteroid: خطر سمیت.",
+    "en": "Allopurinol greatly raises toxicity; aminosalicylates and corticosteroids also add risk."
+   }
   },
   "Azithromycin": {
    "page": 31,
@@ -4597,7 +4763,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "نارسایی کلیه یا کبد (همه‌ی گونه‌ها).",
+    "en": "Renal or hepatic failure (all species)."
+   },
+   "interactions": {
+    "fa": "سطح methylprednisolone، theophylline، terfenadine و جذب digoxin را بالا می‌برد.",
+    "en": "Raises methylprednisolone, theophylline, terfenadine levels and digoxin uptake."
+   }
   },
   "Aztreonam": {
    "page": 33,
@@ -4622,7 +4796,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Benazepril": {
    "page": 34,
@@ -4720,7 +4896,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "نارسایی برون‌ده قلب.",
+    "en": "Cardiac output failure."
+   },
+   "interactions": {
+    "fa": "مکمل پتاسیم و diuretic نگهدارنده‌ی K: hyperkalaemia. NSAID: nephrotoxicity و کاهش اثر. Diuretic، وازودیلاتور، beta-blocker، بیهوشی: افت فشار.",
+    "en": "Potassium supplements or K-sparing diuretics: hyperkalaemia. NSAIDs: nephrotoxicity, less effect. Diuretics, vasodilators, beta-blockers, anaesthetics: hypotension."
+   }
   },
   "Benzalkonium chloride": {
    "page": 35,
@@ -4784,7 +4968,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Benzocaine": {
    "page": 36,
@@ -4820,7 +5006,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Betamethasone": {
    "page": 37,
@@ -4878,7 +5066,15 @@
       "Skin: apply cream q8-12h"
      ]
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "آبستنی. کورتون سیستمیک معمولاً در بیماری کلیه و دیابت ممنوع؛ موضعی چشم در زخم قرنیه ممنوع.",
+    "en": "Pregnancy. Systemic steroids generally not in renal disease or diabetes; topical not with corneal ulcer."
+   },
+   "interactions": {
+    "fa": "NSAID: زخم گوارشی. اثر insulin را خنثی می‌کند. Phenobarbital متابولیسم را زیاد و itraconazole کم می‌کند. Diuretic، amphotericin، acetazolamide: hypokalaemia.",
+    "en": "NSAIDs: GI ulcers. Antagonises insulin. Phenobarbital speeds, itraconazole slows metabolism. Diuretics, amphotericin, acetazolamide: hypokalaemia."
+   }
   },
   "Bethanecol": {
    "page": 38,
@@ -4903,7 +5099,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "اگر مقاومت پیشابراه بالا است، فقط همراه داروی کاهنده‌ی فشار خروجی پیشابراه.",
+    "en": "With raised urethral resistance, only together with a drug that lowers outflow pressure."
+   },
+   "interactions": null
   },
   "Bismuth salts": {
    "page": 39,
@@ -4956,7 +5157,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "همراه پادزهر خوراکی اختصاصی؛ بی‌هوشی، تشنج، ضعف cough reflex؛ انسداد روده یا قبل از جراحی روده.",
+    "en": "With specific oral antidotes; if unconscious, fitting or weak cough reflex; intestinal obstruction or planned gut surgery."
+   },
+   "interactions": {
+    "fa": "جذب tetracycline و برخی پادزهرها را کم می‌کند.",
+    "en": "Reduces uptake of tetracyclines and possibly antidotes."
+   }
   },
   "Bromhexine": {
    "page": 39,
@@ -5026,7 +5235,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Bronopol": {
    "page": 40,
@@ -5062,7 +5273,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Budesonide": {
    "page": 41,
@@ -5092,7 +5305,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "سوراخ‌شدگی روده، نارسایی شدید کبد.",
+    "en": "Intestinal perforation, severe hepatic impairment."
+   },
+   "interactions": {
+    "fa": "با سایر کورتون‌ها اثر جمعی. Antacid، erythromycin، cimetidine، itraconazole و مهارکننده‌های آنزیم کبد ندهید.",
+    "en": "Additive with other steroids. Avoid antacids, erythromycin, cimetidine, itraconazole and other liver enzyme inhibitors."
+   }
   },
   "Bupivacaine": {
    "page": 42,
@@ -5270,7 +5491,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "IV و بی‌حسی ناحیه‌ای وریدی ممنوع. فرم دارای adrenaline در محل‌های انتهایی عروق یا جذب سیستمیک زیاد توصیه نمی‌شود.",
+    "en": "Never IV or IV regional. Adrenaline-containing form not for end-artery sites or where systemic uptake is likely."
+   },
+   "interactions": {
+    "fa": "همراه بی‌حس‌کننده‌ی موضعی دیگر، دوز را کم کنید.",
+    "en": "Reduce dose when combined with other local anaesthetics."
+   }
   },
   "Buprenorphine": {
    "page": 43,
@@ -5551,7 +5780,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "همراه full mu agonist توصیه نمی‌شود؛ اگر حین جراحی opioid قوی لازم است، premed با آن ندهید.",
+    "en": "Not with full mu agonists; do not premedicate with it if potent opioids are expected during surgery."
+   },
+   "interactions": {
+    "fa": "دوز داروهای القا و نگهداری بیهوشی کمتر لازم است.",
+    "en": "Lowers induction and maintenance anaesthetic requirement."
+   }
   },
   "Buserelin": {
    "page": 45,
@@ -5649,7 +5886,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Butorphanol": {
    "page": 46,
@@ -5973,7 +6212,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "بیماری تنفسی تحتانی با ترشح زیاد؛ premed وقتی opioid قوی در جراحی لازم است. در koi کاهش تنفس و اختلال شناوری دیده شده.",
+    "en": "Lower airway disease with heavy mucus; premed when potent opioids are expected. Slower ventilation and buoyancy problems in koi."
+   },
+   "interactions": {
+    "fa": "دوز بیهوشی کمتر لازم است. با full mu agonist ندهید (بی‌دردی را کم می‌کند).",
+    "en": "Lowers anaesthetic requirement. Not with full mu agonists (reduces their analgesia)."
+   }
   },
   "Butylscopolamine (Hyoscine)": {
    "page": 47,
@@ -6003,7 +6250,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "انسداد روده. برای ileus در خرگوش ممنوع.",
+    "en": "Intestinal obstruction. Not for ileus in rabbits."
+   },
+   "interactions": {
+    "fa": "Metamizole همراه phenothiazine ندهید (hypothermia). سایر anticholinergic و مسکن‌ها اثر را تشدید می‌کنند.",
+    "en": "No metamizole after a phenothiazine (hypothermia). Other anticholinergics or analgesics potentiate it."
+   }
   },
   "Cabergoline": {
    "page": 49,
@@ -6056,7 +6311,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "همراه داروهای کاهنده‌ی فشار یا در حیوان با فشار پایین.",
+    "en": "Not with hypotensive drugs or in hypotensive animals."
+   },
+   "interactions": {
+    "fa": "Metoclopramide اثر آن بر prolactin را خنثی می‌کند.",
+    "en": "Metoclopramide opposes its effect on prolactin."
+   }
   },
   "Calcium salts": {
    "page": 50,
@@ -6271,7 +6534,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "فیبریلاسیون بطنی، hypercalcaemia؛ در آبستنی فقط در صورت کمبود؛ در hyperkalaemia ناشی از hypoadrenocorticism کلسیم اضافه ندهید.",
+    "en": "Ventricular fibrillation, hypercalcaemia; in pregnancy only if deficient; not for hyperkalaemia of hypoadrenocorticism."
+   },
+   "interactions": {
+    "fa": "در بیمار digitalis، کلسیم IV آریتمی می‌دهد. اثر calcium-channel blocker را خنثی می‌کند. ناسازگاری‌های اختلاط زیاد (gluconate با propofol، lipid و…): برگه‌ی فرآورده را ببینید.",
+    "en": "IV calcium with digitalis: arrhythmia. Opposes calcium-channel blockers. Many mixing incompatibilities (gluconate with propofol, lipids, etc.): check the data sheet."
+   }
   },
   "Carbimazole": {
    "page": 52,
@@ -6296,7 +6567,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "پیش از iodine-131 قطع شود؛ با رژیم کم‌ید ندهید.",
+    "en": "Stop before iodine-131; not with low-iodine diets."
+   }
   },
   "Carbomer 980": {
    "page": 52,
@@ -6321,7 +6597,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Carboplatin": {
    "page": 53,
@@ -6362,7 +6640,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "Aminoglycoside و داروهای nephrotoxic: آسیب کلیه. اختلال در اثر واکسن.",
+    "en": "Aminoglycosides and nephrotoxics: kidney injury. May impair vaccination."
+   }
   },
   "Carnidazole": {
    "page": 54,
@@ -6443,7 +6726,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "پرندگانی که مصرف خوراکی انسان دارند.",
+    "en": "Birds intended for human consumption."
+   },
+   "interactions": null
   },
   "Carprofen": {
    "page": 54,
@@ -6608,7 +6896,15 @@
       "Book prints \"1-5 mg IM\" without /kg: check before use"
      ]
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "دهیدراتاسیون، hypovolaemia، فشار پایین، بیماری گوارشی یا انعقادی، آبستنی، زیر ۶ هفته. در بیماری کلیه با احتیاط (حوالی جراحی نه). احتیاط در کرکس.",
+    "en": "Dehydration, hypovolaemia, hypotension, GI or clotting disease, pregnancy, under 6 weeks. Weigh renal disease (not perioperatively). Care in vultures."
+   },
+   "interactions": {
+    "fa": "تا ۲۴ ساعت با NSAID دیگر یا glucocorticoid ندهید (زخم). با nephrotoxic (aminoglycoside) خطر آسیب کلیه.",
+    "en": "Not within 24 h of other NSAIDs or glucocorticoids (ulcers). Nephrotoxics (aminoglycosides) greatly raise kidney risk."
+   }
   },
   "Carvedilol": {
    "page": 56,
@@ -6667,7 +6963,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "bradyarrhythmia، نارسایی قلبی حاد یا decompensated، بیماری برونش. همراه alpha-agonist (مثل adrenaline) ندهید.",
+    "en": "Bradyarrhythmia, acute or decompensated heart failure, bronchial disease. Not with alpha-agonists such as adrenaline."
+   },
+   "interactions": {
+    "fa": "بیهوشی، phenothiazine، diuretic، diazepam: افت فشار. Calcium-channel blocker و digoxin: برادیکاردی. NSAID اثر را کم می‌کند. سطح ciclosporin بالا؛ rifampin سطح را کم؛ تشدید insulin.",
+    "en": "Anaesthetics, phenothiazines, diuretics, diazepam: hypotension. Calcium-channel blockers, digoxin: bradycardia. NSAIDs blunt it. Raises ciclosporin; rifampin lowers it; enhances insulin."
+   }
   },
   "Cefalexin (Cephalexin)": {
    "page": 57,
@@ -6833,7 +7137,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "حساسیت به beta-lactam (احتمال حساسیت متقاطع با penicillin). خوراکی در علف‌خواران کوچک (مثل خرگوش) ندهید.",
+    "en": "Beta-lactam allergy (cross-reaction with penicillins). No oral use in small herbivores such as rabbits."
+   },
+   "interactions": {
+    "fa": "باکتریواستاتیک (erythromycin، oxytetracycline) اثر را کم می‌کند. Amphotericin و furosemide: سمیت کلیه. با aminoglycoside در یک سرنگ نریزید.",
+    "en": "Bacteriostatics may reduce effect. Amphotericin, loop diuretics: kidney risk. Never same syringe as aminoglycosides."
+   }
   },
   "Cefotaxime": {
    "page": 58,
@@ -6914,7 +7226,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "حساسیت به beta-lactam (احتمال حساسیت متقاطع با penicillin). خوراکی در علف‌خواران کوچک (مثل خرگوش) ندهید.",
+    "en": "Beta-lactam allergy (cross-reaction with penicillins). No oral use in small herbivores such as rabbits."
+   },
+   "interactions": {
+    "fa": "باکتریواستاتیک اثر را کم می‌کند. Amphotericin و furosemide: سمیت کلیه. با aminoglycoside سینرژی، ولی در یک سرنگ نه.",
+    "en": "Bacteriostatics may reduce effect. Amphotericin, loop diuretics: kidney risk. Synergy with aminoglycosides, never same syringe."
+   }
   },
   "Cefovecin": {
    "page": 59,
@@ -7009,7 +7329,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "حساسیت به beta-lactam. در خرگوش، خوکچه و علف‌خواران کوچک ندهید. آبستنی و شیردهی.",
+    "en": "Beta-lactam allergy. Not in rabbits, guinea pigs or other small herbivores. Not in pregnancy or lactation."
+   },
+   "interactions": {
+    "fa": "اتصال بالا به پروتئین: احتیاط با furosemide و NSAID.",
+    "en": "Highly protein-bound: care with furosemide and NSAIDs."
+   }
   },
   "Ceftazidime": {
    "page": 61,
@@ -7124,7 +7452,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "حساسیت به beta-lactam (احتمال حساسیت متقاطع با penicillin). خوراکی در علف‌خواران کوچک (مثل خرگوش) ندهید.",
+    "en": "Beta-lactam allergy (cross-reaction with penicillins). No oral use in small herbivores such as rabbits."
+   },
+   "interactions": {
+    "fa": "باکتریواستاتیک اثر را کم می‌کند. Amphotericin و furosemide: سمیت کلیه. با aminoglycoside سینرژی، ولی در یک سرنگ نه.",
+    "en": "Bacteriostatics may reduce effect. Amphotericin, loop diuretics: kidney risk. Synergy with aminoglycosides, never same syringe."
+   }
   },
   "Ceftiofur": {
    "page": 62,
@@ -7280,7 +7616,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "حساسیت به beta-lactam (احتمال حساسیت متقاطع با penicillin). خوراکی در علف‌خواران کوچک (مثل خرگوش) ندهید.",
+    "en": "Beta-lactam allergy (cross-reaction with penicillins). No oral use in small herbivores such as rabbits."
+   },
+   "interactions": {
+    "fa": "باکتریواستاتیک اثر را کم می‌کند. با aminoglycoside سینرژی، ولی در یک سرنگ نه.",
+    "en": "Bacteriostatics may reduce effect. Synergy with aminoglycosides, never same syringe."
+   }
   },
   "Cefuroxime": {
    "page": 64,
@@ -7327,7 +7671,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "حساسیت به beta-lactam (احتمال حساسیت متقاطع با penicillin). خوراکی در علف‌خواران کوچک (مثل خرگوش) ندهید.",
+    "en": "Beta-lactam allergy (cross-reaction with penicillins). No oral use in small herbivores such as rabbits."
+   },
+   "interactions": {
+    "fa": "باکتریواستاتیک اثر را کم می‌کند. Amphotericin و furosemide: سمیت کلیه. با aminoglycoside سینرژی، ولی در یک سرنگ نه.",
+    "en": "Bacteriostatics may reduce effect. Amphotericin, loop diuretics: kidney risk. Synergy with aminoglycosides, never same syringe."
+   }
   },
   "Celecoxib": {
    "page": 65,
@@ -7369,7 +7721,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "دهیدراتاسیون، hypovolaemia، فشار پایین، بیماری گوارشی یا انعقادی، زیر ۶ هفته. در بیماری کلیه با احتیاط (حوالی جراحی نه).",
+    "en": "Dehydration, hypovolaemia, hypotension, GI or clotting disease, under 6 weeks. Weigh renal disease (not perioperatively)."
+   },
+   "interactions": null
   },
   "Charcoal (Activated charcoal)": {
    "page": 65,
@@ -7428,7 +7785,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "پیش از داروی استفراغ‌آور ندهید.",
+    "en": "Do not give before an emetic."
+   },
+   "interactions": {
+    "fa": "جذب و اثر داروهای خوراکی را کم می‌کند.",
+    "en": "Reduces uptake of oral drugs."
+   }
   },
   "Chitosan": {
    "page": 66,
@@ -7486,7 +7851,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "در خرگوش توصیه نمی‌شود (خطر hypercalciuria).",
+    "en": "Not advised in rabbits (hypercalciuria)."
+   },
+   "interactions": null
   },
   "Chlorambucil": {
    "page": 67,
@@ -7531,7 +7901,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "سرکوب مغز استخوان، عوامل مستعدکننده‌ی عفونت.",
+    "en": "Bone marrow suppression, predisposition to infection."
+   },
+   "interactions": {
+    "fa": "القاکننده‌های P450 سمیت را زیاد می‌کنند؛ prednisolone در نئوپلازی لنفوئید سینرژی دارد.",
+    "en": "P450 inducers raise cytotoxicity; prednisolone is synergistic for lymphoid tumours."
+   }
   },
   "Chloramine-T": {
    "page": 68,
@@ -7556,7 +7934,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "با مواد دیگر (جز نمک)، به‌ویژه formalin، استفاده نشود.",
+    "en": "Not with other chemicals except salt, especially formalin."
+   }
   },
   "Chloramphenicol": {
    "page": 69,
@@ -7936,7 +8319,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "در دوزیستان وقتی ضدقارچ استفاده شود، ممکن است میکروبیوم محافظ پوست را به‌شدت تغییر دهد.",
+    "en": "As an antifungal in amphibians it may badly disrupt the protective skin microbiome."
+   },
+   "interactions": {
+    "fa": "مهار آنزیم کبد: سطح pentobarbital، phenobarbital و ضددیابت خوراکی بالا (تا ۳ هفته). Rifampin سطح را کم می‌کند. با aminoglycoside، beta-lactam، macrolide، lincosamide آنتاگونیسم.",
+    "en": "Liver enzyme inhibitor: raises pentobarbital, phenobarbital, oral hypoglycaemics (up to 3 weeks). Rifampin lowers it. Antagonises aminoglycosides, beta-lactams, macrolides, lincosamides."
+   }
   },
   "Chlorhexidine": {
    "page": 70,
@@ -8031,7 +8422,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "داخل گوش با پرده‌ی نامعلوم و روی چشم ممنوع. در دوزیستان (آسیب پوست) توصیه نمی‌شود.",
+    "en": "Not in ears with unknown eardrum status or on eyes. Not in amphibians (skin damage)."
+   },
+   "interactions": null
   },
   "Chloroquine": {
    "page": 72,
@@ -8125,7 +8521,12 @@
       "No relapse after 21 days: remove the drug with activated carbon"
      ]
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "برای جلبک‌ها و بی‌مهرگان (مرجان، صدف، خارپوست) بسیار سمی؛ در آکواریوم reef استفاده نشود.",
+    "en": "Very toxic to algae and invertebrates (corals, clams, echinoderms). Not in reef tanks."
+   },
+   "interactions": null
   },
   "Chlorphenamine (Chlorpheniramine)": {
    "page": 72,
@@ -8201,7 +8602,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Chorionic gonadotrophin (hCG)": {
    "page": 73,
@@ -8311,7 +8714,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Ciclosporin (Cyclosporin(e))": {
    "page": 74,
@@ -8411,7 +8816,15 @@
       "Harris' hawk: parrot doses were toxic; about 5 mg/kg kept levels without toxicity"
      ]
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "بدخیمی پیشرونده؛ واکسن زنده حین درمان و ۲ هفته قبل و بعد ندهید؛ سازنده در دیابت توصیه نمی‌کند.",
+    "en": "Progressive malignancy; no live vaccines during or within 2 weeks of treatment; not advised in diabetics by the maker."
+   },
+   "interactions": {
+    "fa": "Diltiazem، doxycycline، azole: سطح بالا. Aminoglycoside، NSAID، quinolone، TMP/sulpha: سمیت کلیه. ACE inhibitor: hyperkalaemia. Ivermectin/milbemycin: سمیت عصبی. کاهش اثر insulin.",
+    "en": "Diltiazem, doxycycline, azoles raise levels. Aminoglycosides, NSAIDs, quinolones, TMP/sulpha: nephrotoxicity. ACE inhibitors: hyperkalaemia. Ivermectin/milbemycin: neurotoxicity. Opposes insulin."
+   }
   },
   "Cimetidine": {
    "page": 75,
@@ -8538,7 +8951,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "مهار P450: سطح propranolol، verapamil، diazepam، lidocaine، metronidazole، pethidine، theophylline بالا. با sucralfate، antacid، digoxin، itraconazole، maropitant دو ساعت فاصله.",
+    "en": "P450 inhibitor: raises propranolol, verapamil, diazepam, lidocaine, metronidazole, pethidine, theophylline. Space 2 h from sucralfate, antacids, digoxin, itraconazole, maropitant."
+   }
   },
   "Ciprofloxacin": {
    "page": 77,
@@ -8817,7 +9235,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Cisapride": {
    "page": 78,
@@ -8910,7 +9330,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "همراه ranitidine ممکن است تهوع بدهد (در انسان)؛ در خرگوش اگر بی‌اشتهایی دیده شد، حداقل ۲ ساعت فاصله دهید.",
+    "en": "With ranitidine may cause nausea (humans); in rabbits showing inappetence, give at least 2 h apart."
+   },
+   "interactions": {
+    "fa": "Opioid و atropine اثر را خنثی می‌کنند. با clarithromycin، erythromycin، itraconazole آریتمی کشنده (انسان).",
+    "en": "Opioids and antimuscarinics oppose it. Clarithromycin, erythromycin, itraconazole: fatal arrhythmias (humans)."
+   }
   },
   "Clarithromycin": {
    "page": 79,
@@ -9048,7 +9476,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "سطح methylprednisolone، theophylline، omeprazole، itraconazole و جذب digoxin بالا می‌رود.",
+    "en": "Raises methylprednisolone, theophylline, omeprazole, itraconazole and digoxin uptake."
+   }
   },
   "Clazuril": {
    "page": 80,
@@ -9112,7 +9545,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "پرندگانی که مصرف خوراکی انسان دارند.",
+    "en": "Birds intended for human consumption."
+   },
+   "interactions": {
+    "fa": "با داروهای استفراغ‌آور ندهید.",
+    "en": "Not with drugs that may cause vomiting."
+   }
   },
   "Clindamycin": {
    "page": 81,
@@ -9294,7 +9735,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "lincosamide به خرگوش، سایر علف‌خواران کوچک و hamster ندهید.",
+    "en": "No lincosamides in rabbits, other small herbivores or hamsters."
+   },
+   "interactions": {
+    "fa": "تقویت شل‌کننده‌ها، خنثی‌سازی neostigmine. با macrolide، chloramphenicol، lincosamide دیگر ندهید (آنتاگونیسم).",
+    "en": "Enhances muscle relaxants, opposes neostigmine. Not with macrolides, chloramphenicol, other lincosamides (antagonism)."
+   }
   },
   "Clomipramine": {
    "page": 82,
@@ -9347,7 +9796,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "حساسیت به TCA؛ همراه یا تا ۲ هفته پس از MAOI (مثل selegiline)؛ در نر مولد (هیپوپلازی بیضه).",
+    "en": "TCA sensitivity; not with or within 2 weeks of MAOIs (e.g. selegiline); not in breeding males (testicular hypoplasia)."
+   },
+   "interactions": {
+    "fa": "تشدید quinidine، atropine، داروهای CNS و بیهوشی، adrenaline، کومارین‌ها. Cimetidine سطح را بالا می‌برد؛ سطح برخی ضدتشنج‌ها بالا.",
+    "en": "Potentiates quinidine, atropine, CNS drugs and anaesthetics, adrenaline, coumarins. Cimetidine raises it; some antiepileptics rise."
+   }
   },
   "Clotrimazole": {
    "page": 83,
@@ -9453,7 +9910,9 @@
       "Apply topically to lesion q12h"
      ]
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Cloxacillin": {
    "page": 83,
@@ -9473,7 +9932,15 @@
       "Apply 1/10 of a tube (0.3 g) q24h"
      ]
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "حساسیت به beta-lactam. در خرگوش، علف‌خواران کوچک، hamster و gerbil از penicillin (به‌ویژه خوردن آن) پرهیز شود.",
+    "en": "Beta-lactam allergy. Avoid penicillins in rabbits, small herbivores, hamsters and gerbils, especially if swallowed."
+   },
+   "interactions": {
+    "fa": "با باکتریواستاتیک (chloramphenicol، erythromycin، tetracycline) ندهید.",
+    "en": "Avoid bacteriostatics (chloramphenicol, erythromycin, tetracyclines)."
+   }
   },
   "Co-amoxiclav (Amoxicillin/Clavulanate)": {
    "page": 84,
@@ -9620,7 +10087,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "حساسیت به beta-lactam. در خرگوش، علف‌خواران کوچک، hamster و gerbil ندهید (به‌ویژه خوراکی). در بیمار بدحال خوراکی ندهید.",
+    "en": "Beta-lactam allergy. Avoid in rabbits, small herbivores, hamsters, gerbils, especially orally. No oral route in the critically ill."
+   },
+   "interactions": {
+    "fa": "با باکتریواستاتیک ندهید؛ با aminoglycoside در یک سرنگ نه؛ در پرندگان با allopurinol ندهید.",
+    "en": "Avoid bacteriostatics; never same syringe as aminoglycosides; not with allopurinol in birds."
+   }
   },
   "Colchicine": {
    "page": 85,
@@ -9650,7 +10125,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "آبستنی.",
+    "en": "Pregnancy."
+   },
+   "interactions": {
+    "fa": "Ciclosporin: سمیت کلیه و عضله. NSAID و شیمی‌درمانی: سرکوب مغز استخوان.",
+    "en": "Ciclosporin: kidney and muscle toxicity. NSAIDs and chemotherapy: marrow suppression."
+   }
   },
   "Colestyramine (Cholestyramine)": {
    "page": 86,
@@ -9692,7 +10175,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "جذب digoxin، ضدانعقادها، diuretic و thyroxine را کم می‌کند.",
+    "en": "Reduces uptake of digoxin, anticoagulants, diuretics, thyroxine."
+   }
   },
   "Copper sulphate (Cupric sulphate)": {
    "page": 86,
@@ -9728,7 +10216,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "در حضور بی‌مهرگان استفاده نشود.",
+    "en": "Not in the presence of invertebrates."
+   },
+   "interactions": null
   },
   "Crisantaspase (Asparaginase)": {
    "page": 87,
@@ -9779,7 +10272,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "پانکراتیت فعال یا سابقه‌ی آن؛ سابقه‌ی آنافیلاکسی با این دارو.",
+    "en": "Current or past pancreatitis; previous anaphylaxis to it."
+   },
+   "interactions": {
+    "fa": "سمیت vincristine را زیاد می‌کند؛ vincristine را ۱۲–۲۴ ساعت زودتر بدهید.",
+    "en": "Raises vincristine toxicity; give vincristine 12–24 h before."
+   }
   },
   "Cyclophosphamide": {
    "page": 88,
@@ -9847,7 +10348,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "Thiazide: سرکوب مغز استخوان. Barbiturate: سمیت. Phenothiazine و chloramphenicol: کاهش اثر. Doxorubicin: سمیت قلبی. تغییر نیاز insulin و جذب digoxin.",
+    "en": "Thiazides: myelosuppression. Barbiturates: more toxicity. Phenothiazines, chloramphenicol: less effect. Doxorubicin: cardiotoxicity. Alters insulin need and digoxin uptake."
+   }
   },
   "Cypermethrin": {
    "page": 89,
@@ -9867,7 +10373,12 @@
       "Apply to the wound; may repeat weekly"
      ]
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "برای ماهی و سایر آبزیان استفاده نشود.",
+    "en": "Not for fish or other aquatic life."
+   },
+   "interactions": null
   },
   "Cyproheptadine": {
    "page": 90,
@@ -9896,7 +10407,9 @@
       "Book prints \"0.5 mg PO q12h\" without /kg: check before use"
      ]
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Cyromazine": {
    "page": 90,
@@ -9916,7 +10429,12 @@
       "Apply to fur from mid-back to tail and between hind legs every 6-10 weeks"
      ]
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "خرگوش زیر ۱۰ هفته، ماده‌ی آبستن یا مولد؛ روی پوست آسیب‌دیده نزنید.",
+    "en": "Rabbits under 10 weeks, pregnant or breeding does; not on broken skin."
+   },
+   "interactions": null
   },
   "Cytarabine (Cytosine arabinoside, Ara-C)": {
    "page": 91,
@@ -9950,7 +10468,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "سرکوب مغز استخوان یا نارسایی قابل‌توجه کبد.",
+    "en": "Bone marrow suppression or marked hepatic impairment."
+   },
+   "interactions": {
+    "fa": "جذب digoxin کم، اثر gentamicin کم؛ methotrexate اثر را زیاد می‌کند.",
+    "en": "Less digoxin uptake, may antagonise gentamicin; methotrexate increases its effect."
+   }
   },
   "Deferoxamine (Desferrioxamine)": {
    "page": 92,
@@ -9997,7 +10523,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "بیماری شدید کلیه.",
+    "en": "Severe renal disease."
+   },
+   "interactions": null
   },
   "Delmadinone": {
    "page": 92,
@@ -10039,7 +10570,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "حتی یک دوز پاسخ cortisol به ACTH را سرکوب می‌کند.",
+    "en": "One dose suppresses the cortisol response to ACTH."
+   }
   },
   "Deslorelin": {
    "page": 93,
@@ -10154,7 +10690,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Dexamethasone": {
    "page": 95,
@@ -10387,7 +10925,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "آبستنی. کورتون سیستمیک معمولاً در بیماری کلیه و دیابت ممنوع؛ تأخیر ترمیم زخم و بهبود عفونت؛ موضعی چشم در زخم قرنیه ممنوع.",
+    "en": "Pregnancy. Systemic steroids generally not in renal disease or diabetes; delay healing and recovery from infection; topical not with corneal ulcer."
+   },
+   "interactions": {
+    "fa": "NSAID: زخم گوارشی. Amphotericin B و diuretic: hypokalaemia. اثر insulin را خنثی می‌کند. Phenobarbital متابولیسم را زیاد و itraconazole کم می‌کند. Phenytoin هم مثل phenobarbital عمل می‌کند.",
+    "en": "NSAIDs: GI ulcers. Amphotericin B, diuretics: hypokalaemia. Antagonises insulin. Phenobarbital speeds, itraconazole slows metabolism. Phenytoin acts like phenobarbital."
+   }
   },
   "Dexmedetomidine": {
    "page": 96,
@@ -10513,7 +11059,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "بیماری قلبی-عروقی یا سیستمیک، آبستنی، دریافت یا نیاز احتمالی به sympathomimetic؛ در پیر توصیه نمی‌شود.",
+    "en": "Cardiovascular or systemic disease, pregnancy, sympathomimetic use or need; not advised in the old."
+   },
+   "interactions": null
   },
   "Diazepam": {
    "page": 98,
@@ -10779,7 +11330,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "سرکوب CNS یا تنفس، ضعف شدید عضلانی، نارسایی کبد؛ درمان طولانی اختلالات رفتاری.",
+    "en": "CNS or respiratory depression, severe weakness, hepatic impairment; long-term behavioural treatment."
+   },
+   "interactions": {
+    "fa": "رقیق یا مخلوط نکنید. Cimetidine و omeprazole دفع را طولانی و phenobarbital کوتاه می‌کند. Opioid و antihistamine: آرام‌بخشی بیشتر. کاهش دوز بیهوشی؛ تشدید digoxin.",
+    "en": "Do not dilute or mix. Cimetidine, omeprazole prolong it; phenobarbital shortens it. Opioids, antihistamines add sedation. Lowers anaesthetic need; may enhance digoxin."
+   }
   },
   "Diazoxide": {
    "page": 100,
@@ -10804,7 +11363,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "Phenothiazine و thiazide قند را بیشتر بالا می‌برند؛ alpha-blocker اثر را خنثی می‌کند.",
+    "en": "Phenothiazines and thiazides add hyperglycaemia; alpha-blockers oppose it."
+   }
   },
   "Diclofenac": {
    "page": 100,
@@ -10845,7 +11409,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "داروی آسیب‌رسان به قرنیه (gentamicin) نفوذ را زیاد می‌کند؛ با کورتون موضعی خطر مشکل قرنیه.",
+    "en": "Corneal-damaging drugs (gentamicin) increase penetration; topical steroids raise corneal risk."
+   }
   },
   "Diflubenzuron (Dimilin)": {
    "page": 101,
@@ -10881,7 +11450,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "در حضور بی‌مهرگان آبزی استفاده نشود.",
+    "en": "Not in the presence of aquatic invertebrates."
+   },
+   "interactions": null
   },
   "Digoxin": {
    "page": 102,
@@ -11036,7 +11610,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "آریتمی بطنی مکرر یا AV block.",
+    "en": "Frequent ventricular arrhythmia or AV block."
+   },
+   "interactions": {
+    "fa": "Antacid، شیمی‌درمانی، cimetidine، metoclopramide: کاهش جذب. Amiodarone، diazepam، erythromycin، diuretic (hypokalaemia)، oxytetracycline، quinidine، verapamil: سمیت. Spironolactone: اثر متغیر. Antimuscarinic هم سمیت را زیاد می‌کند.",
+    "en": "Antacids, chemotherapy, cimetidine, metoclopramide cut uptake. Amiodarone, diazepam, erythromycin, diuretics (hypokalaemia), oxytetracycline, quinidine, verapamil raise toxicity. Spironolactone either way. Antimuscarinics also raise toxicity."
+   }
   },
   "Diltiazem": {
    "page": 103,
@@ -11078,7 +11660,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "AV block درجه ۲ یا ۳، فشار بسیار پایین، sick sinus؛ احتیاط در اختلال سیستولی یا CHF حاد.",
+    "en": "2nd/3rd degree AV block, marked hypotension, sick sinus; caution with systolic dysfunction or acute CHF."
+   },
+   "interactions": {
+    "fa": "با beta-blocker توصیه نمی‌شود. Calcium و vitamin D اثر را کم می‌کنند. Cimetidine سطح را بالا می‌برد. تشدید theophylline؛ digoxin را پایش کنید؛ تغییر ciclosporin، quinidine، vincristine.",
+    "en": "Not with beta-blockers. Calcium, vitamin D weaken it. Cimetidine raises it. Enhances theophylline; monitor digoxin; alters ciclosporin, quinidine, vincristine."
+   }
   },
   "Dimercaprol (British anti-lewisite)": {
    "page": 104,
@@ -11103,7 +11693,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "نارسایی شدید کبد.",
+    "en": "Severe hepatic failure."
+   },
+   "interactions": {
+    "fa": "حین درمان آهن ندهید.",
+    "en": "No iron salts during treatment."
+   }
   },
   "Dimethylsulfoxide (DMSO)": {
    "page": 105,
@@ -11118,7 +11716,12 @@
       "Topically on lesions (e.g. bumblefoot); can be a carrier for other drugs"
      ]
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "روی پوست با مواد سمی مخلوط نکنید (جذب سیستمیک شدید).",
+    "en": "Never mix with toxic substances on skin (greatly increases absorption)."
+   }
   },
   "Dinoprost tromethamine": {
    "page": 106,
@@ -11169,7 +11772,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "در pyometra بسته (خطر پارگی رحم)؛ در پرنده اگر اسفنکتر ureterovaginal باز نیست.",
+    "en": "Closed pyometra (uterine rupture); birds whose uterovaginal sphincter is not open."
+   },
+   "interactions": {
+    "fa": "اثر oxytocin را تقویت می‌کند؛ progestogen آن را مهار می‌کند.",
+    "en": "Potentiates oxytocin; progestogens inhibit it."
+   }
   },
   "Dinoprostone (Prostaglandin E2)": {
    "page": 107,
@@ -11189,7 +11800,9 @@
       "Thin layer of gel on the cloacal mucosa, once"
      ]
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Diphenhydramine": {
    "page": 107,
@@ -11350,7 +11963,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "احتباس ادرار، گلوکوم، پرکاری تیروئید.",
+    "en": "Urine retention, glaucoma, hyperthyroidism."
+   },
+   "interactions": {
+    "fa": "با benzodiazepine و آرام‌بخش‌ها ندهید. تشدید adrenaline؛ تا حدی خنثی‌سازی heparin.",
+    "en": "Avoid other sedatives (e.g. benzodiazepines). Enhances adrenaline; partly opposes heparin."
+   }
   },
   "Domperidone": {
    "page": 108,
@@ -11375,7 +11996,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "انسداد یا سوراخ‌شدگی گوارشی.",
+    "en": "GI obstruction or perforation."
+   },
+   "interactions": null
   },
   "Dopamine": {
    "page": 108,
@@ -11422,7 +12048,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "با بروز آریتمی دوز را کم یا قطع کنید.",
+    "en": "Reduce or stop if arrhythmia appears."
+   },
+   "interactions": {
+    "fa": "MAOI، doxapram، oxytocin: فشار خون شدید. Halothane: حساسیت قلب. با beta-blocker آنتاگونیست.",
+    "en": "MAOIs, doxapram, oxytocin: severe hypertension. Halothane: myocardial sensitisation. Antagonised by beta-blockers."
+   }
   },
   "Dorzolamide": {
    "page": 110,
@@ -11481,7 +12115,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "نارسایی شدید کبد یا کلیه؛ ترکیب dorzolamide/timolol در uveitis یا دررفتگی قدامی عدسی انتخاب مناسبی نیست.",
+    "en": "Severe hepatic or renal impairment; dorzolamide/timolol not first choice in uveitis or anterior lens luxation."
+   },
+   "interactions": null
   },
   "Doxapram": {
    "page": 110,
@@ -11727,7 +12366,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "حیوانی که راه هوایی باز ندارد.",
+    "en": "No patent airway."
+   },
+   "interactions": {
+    "fa": "Sympathomimetic: فشار بالا. Theophylline: تحریک CNS. Halothane: آریتمی (تا ۱۰ دقیقه ندهید). با bicarbonate و thiopental ناسازگار. بعد از morphine با احتیاط شدید (تشنج).",
+    "en": "Sympathomimetics: hypertension. Theophylline: CNS stimulation. Halothane: arrhythmias (wait 10 min). Incompatible with bicarbonate, thiopental. Extreme care after morphine (seizures)."
+   }
   },
   "Doxepin": {
    "page": 112,
@@ -11763,7 +12410,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "حساسیت به TCA، گلوکوم، سابقه‌ی تشنج یا احتباس ادرار، بیماری شدید کبد.",
+    "en": "TCA hypersensitivity, glaucoma, history of seizures or urine retention, severe liver disease."
+   },
+   "interactions": {
+    "fa": "با MAOI و داروهای CYP2D6 (chlorphenamine، cimetidine) ندهید.",
+    "en": "Not with MAOIs or CYP2D6 drugs (chlorphenamine, cimetidine)."
+   }
   },
   "Doxorubicin (Adriamycin)": {
    "page": 113,
@@ -11846,7 +12501,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "بیماری قلبی یا کلیوی.",
+    "en": "Existing heart or kidney disease."
+   },
+   "interactions": {
+    "fa": "مخلوط نکنید (با dexamethasone، 5-FU، heparin رسوب). Barbiturate دفع را زیاد؛ سطح digoxin کم می‌شود.",
+    "en": "Do not mix (precipitates with dexamethasone, 5-FU, heparin). Barbiturates speed clearance; lowers digoxin."
+   }
   },
   "Doxycycline": {
    "page": 114,
@@ -12135,7 +12798,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "آبستنی؛ esophagitis یا اختلال بلع.",
+    "en": "Pregnancy; oesophagitis or difficulty swallowing."
+   },
+   "interactions": {
+    "fa": "Antacid، کلسیم، منیزیم، آهن: کاهش جذب. Phenobarbital: کاهش سطح. با باکتریسیدال ندهید. Phenytoin هم سطح را کم می‌کند.",
+    "en": "Antacids, calcium, magnesium, iron reduce uptake. Phenobarbital lowers levels. Not with bactericidal antimicrobials. Phenytoin lowers levels too."
+   }
   },
   "Edetate calcium disodium (CaEDTA)": {
    "page": 116,
@@ -12239,7 +12910,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "احتیاط در اختلال عملکرد کلیه.",
+    "en": "Caution with impaired renal function."
+   },
+   "interactions": null
   },
   "Emamectin benzoate": {
    "page": 116,
@@ -12303,7 +12979,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "هم‌زمان با درمان دیگر ماهی/برکه؛ برکه‌ی دارای orfe یا terrapin.",
+    "en": "Not alongside other fish or pond treatments; not in ponds with orfe or terrapins."
+   },
+   "interactions": null
   },
   "Emodepside": {
    "page": 117,
@@ -12350,7 +13031,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "پستاندار آبستن (احتمال اختلال رشد جنین).",
+    "en": "Pregnant mammals (may affect fetal development)."
+   },
+   "interactions": {
+    "fa": "تداخل احتمالی با داروهای P-glycoprotein.",
+    "en": "Possible interaction with P-glycoprotein substrates or inhibitors."
+   }
   },
   "Enalapril": {
    "page": 118,
@@ -12499,7 +13188,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "نارسایی برون‌ده قلب.",
+    "en": "Cardiac output failure."
+   },
+   "interactions": {
+    "fa": "مکمل پتاسیم و diuretic نگهدارنده‌ی K: hyperkalaemia. NSAID: nephrotoxicity و کاهش اثر. Diuretic، وازودیلاتور، beta-blocker، بیهوشی: افت فشار.",
+    "en": "Potassium supplements or K-sparing diuretics: hyperkalaemia. NSAIDs: nephrotoxicity, less effect. Diuretics, vasodilators, beta-blockers, anaesthetics: hypotension."
+   }
   },
   "Enilconazole": {
    "page": 119,
@@ -12565,7 +13262,9 @@
       "Dilute 1:50 and apply to lesions every 2-3 days"
      ]
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Enrofloxacin": {
    "page": 120,
@@ -13001,7 +13700,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "احتیاط جدی در پستانداران کوچک در حال رشد (آسیب غضروف در خرگوش، خوکچه، rat و mouse جوان).",
+    "en": "Relatively contraindicated in growing small mammals (cartilage damage in young rabbits, guinea pigs, rats, mice)."
+   },
+   "interactions": {
+    "fa": "Antacid (Mg، Al)، sucralfate، zinc: کاهش جذب (۲ ساعت فاصله). سطح theophylline بالا؛ احتیاط با cimetidine. حمام ماهی در آب سخت اثر کمتر دارد.",
+    "en": "Mg/Al antacids, sucralfate, zinc cut uptake (2 h apart). Raises theophylline; care with cimetidine. Fish baths weaker in hard water."
+   }
   },
   "Erythromycin": {
    "page": 122,
@@ -13227,7 +13934,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "نمک estolate در نارسایی کبد استفاده نشود. خوراکی در علف‌خواران کوچک (مثل خرگوش) ندهید.",
+    "en": "Avoid the estolate salt with liver dysfunction. No oral use in small herbivores such as rabbits."
+   },
+   "interactions": {
+    "fa": "سطح cisapride و terfenadine (آریتمی کشنده)، theophylline، methylprednisolone و جذب digoxin بالا. با macrolide، lincosamide، chloramphenicol ندهید.",
+    "en": "Raises cisapride and terfenadine (fatal arrhythmias), theophylline, methylprednisolone, digoxin. Not with macrolides, lincosamides, chloramphenicol."
+   }
   },
   "Erythropoietin (Epoetin)": {
    "page": 123,
@@ -13286,7 +14001,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "وقتی erythropoietin سرم از قبل بالا است.",
+    "en": "Serum erythropoietin already high."
+   },
+   "interactions": null
   },
   "Eugenol (Isoeugenol, Oil of clove)": {
    "page": 124,
@@ -13380,7 +14100,9 @@
       "Book prints euthanasia \"500-1000 mg/ml\" by immersion: check before use"
      ]
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Famciclovir": {
    "page": 126,
@@ -13422,7 +14144,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Famotidine": {
    "page": 126,
@@ -13515,7 +14239,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "بیشتر تداخل‌های cimetidine را ندارد.",
+    "en": "Lacks most of cimetidine's interactions."
+   }
   },
   "Fenbendazole": {
    "page": 127,
@@ -13796,7 +14525,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Fentanyl": {
    "page": 129,
@@ -13924,7 +14655,12 @@
       "12 µg/h patch reached analgesic plasma levels in ball pythons and skinks; efficacy not established"
      ]
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "دوز سایر داروهای بیهوشی را کم می‌کند.",
+    "en": "Reduces the requirement for other anaesthetics."
+   }
   },
   "Fentanyl/Fluanisone": {
    "page": 131,
@@ -14022,7 +14758,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "مشکل تنفسی زمینه‌ای.",
+    "en": "Pre-existing respiratory compromise."
+   },
+   "interactions": null
   },
   "Finasteride": {
    "page": 132,
@@ -14056,7 +14797,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "ferret مولد.",
+    "en": "Breeding ferrets."
+   },
+   "interactions": null
   },
   "Fipronil": {
    "page": 132,
@@ -14136,7 +14882,15 @@
       "Spray onto a cloth and wipe over the reptile every 7-14 days until negative"
      ]
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "در خرگوش ممنوع. احتیاط در خزنده‌ی ناتوان یا تازه پوست‌انداخته و گونه‌های کوچک؛ برای آبزیان مضر.",
+    "en": "Never in rabbits. Care in debilitated or freshly shed reptiles and small species; harmful to aquatic life."
+   },
+   "interactions": {
+    "fa": "دوز کم amitraz سرعت کشتن کنه را زیاد می‌کند.",
+    "en": "Low-dose amitraz speeds tick kill."
+   }
   },
   "Florfenicol": {
    "page": 133,
@@ -14172,7 +14926,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Flubendazole": {
    "page": 134,
@@ -14197,7 +14953,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Flucloxacillin": {
    "page": 135,
@@ -14227,7 +14985,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "سابقه‌ی حساسیت به beta-lactam. در خرگوش، علف‌خواران کوچک، hamster و gerbil پرهیز شود (به‌ویژه خوراکی).",
+    "en": "Beta-lactam allergy. Avoid in rabbits, small herbivores, hamsters, gerbils, especially orally."
+   },
+   "interactions": {
+    "fa": "با باکتریواستاتیک ندهید. Aminoglycoside در محلول تزریقی آن را غیرفعال می‌کند (مخلوط نکنید)؛ در بدن سینرژی دارند.",
+    "en": "Avoid bacteriostatics. Aminoglycosides inactivate it if mixed; synergistic in the body."
+   }
   },
   "Fluconazole": {
    "page": 136,
@@ -14336,7 +15102,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "آبستنی و شیردهی.",
+    "en": "Pregnancy and lactation."
+   },
+   "interactions": {
+    "fa": "سطح theophylline و ciclosporin را بالا می‌برد؛ سمیت terfenadine (انسان).",
+    "en": "Raises theophylline and ciclosporin; terfenadine toxicity (humans)."
+   }
   },
   "Fludrocortisone": {
    "page": 137,
@@ -14361,7 +15135,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "Amphotericin B و diuretic دفع‌کننده‌ی K: hypokalaemia.",
+    "en": "Amphotericin B, K-losing diuretics: hypokalaemia."
+   }
   },
   "Flumazenil": {
    "page": 137,
@@ -14522,7 +15301,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Fluoxetine": {
    "page": 138,
@@ -14598,7 +15379,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "حساسیت به SSRI، سابقه‌ی تشنج.",
+    "en": "SSRI sensitivity, history of seizures."
+   },
+   "interactions": {
+    "fa": "فاصله با MAOI: ۲ هفته قبل و ۶ هفته بعد. در صرع و با داروهای کاهنده‌ی آستانه‌ی تشنج ندهید. با aspirin و ضدانعقاد خطر خونریزی.",
+    "en": "MAOIs: not within 2 weeks before or 6 weeks after. Not in epileptics or with seizure-threshold lowering drugs. Aspirin/anticoagulants: bleeding."
+   }
   },
   "Flurbiprofen": {
    "page": 139,
@@ -14690,7 +15479,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "داروی آسیب‌رسان به قرنیه (gentamicin) نفوذ را زیاد می‌کند؛ با کورتون موضعی خطر مشکل قرنیه.",
+    "en": "Corneal-damaging drugs (gentamicin) increase penetration; topical steroids raise corneal risk."
+   }
   },
   "Fluticasone": {
    "page": 140,
@@ -14715,7 +15509,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Formaldehyde (Formalin)": {
    "page": 140,
@@ -14751,7 +15547,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "با potassium permanganate مخلوط نشود.",
+    "en": "Do not mix with potassium permanganate."
+   },
+   "interactions": null
   },
   "Framycetin": {
    "page": 141,
@@ -14781,7 +15582,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "پرده‌ی گوش پاره؛ همراه سایر داروهای ototoxic. در آبستن و خرگوش فرآورده‌ی بدون کورتون ترجیح دارد.",
+    "en": "Perforated eardrum; with other ototoxic products. Prefer steroid-free forms in pregnancy and rabbits."
+   },
+   "interactions": null
   },
   "Fresh water (dechlorinated)": {
    "page": 142,
@@ -14796,7 +15602,12 @@
       "Immersion for 3-15 min, repeat weekly if needed"
      ]
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "ماهی با آلودگی شدید ممکن است استرس اسمزی را تحمل نکند؛ hyposalinity بهتر است.",
+    "en": "Heavily infested sick fish may not stand the osmotic stress; hyposalinity may suit better."
+   },
+   "interactions": null
   },
   "Furosemide (Frusemide)": {
    "page": 143,
@@ -14967,7 +15778,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "دهیدراتاسیون، anuria؛ پرنده‌ی دهیدراته یا hyperuricaemic.",
+    "en": "Dehydration, anuria; dehydrated or hyperuricaemic birds."
+   },
+   "interactions": {
+    "fa": "Aminoglycoside: سمیت کلیه و گوش. Hypokalaemia: سمیت digoxin؛ بیشتر با کورتون، thiazide، theophylline. NSAID: کاهش اثر و آسیب کلیه. اثر شل‌کننده‌های عضلانی را تغییر می‌دهد (suxamethonium بیشتر، tubocurarine کمتر).",
+    "en": "Aminoglycosides: kidney/ear toxicity. Hypokalaemia raises digoxin toxicity; worse with steroids, thiazides, theophylline. NSAIDs: less effect, kidney injury. Alters muscle relaxants (more suxamethonium, less tubocurarine effect)."
+   }
   },
   "Fusidic acid": {
    "page": 144,
@@ -15033,7 +15852,12 @@
       "Skin: thin layer q24h"
      ]
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "در آبستن، پرنده و خرگوش فرآورده‌ی بدون کورتون ترجیح دارد.",
+    "en": "Prefer steroid-free forms in pregnancy, birds and rabbits."
+   },
+   "interactions": null
   },
   "Gabapentin (Gabapentinum)": {
    "page": 146,
@@ -15143,7 +15967,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "Antacid آلومینیوم/منیزیم جذب را کم می‌کند (۲ ساعت فاصله). Cimetidine دفع کلیوی را کمی کم می‌کند.",
+    "en": "Al/Mg antacids cut uptake (give 2 h later). Cimetidine slightly slows renal clearance."
+   }
   },
   "Gentamicin": {
    "page": 147,
@@ -15520,7 +16349,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "فرم گوشی در پارگی پرده ممنوع؛ همراه داروهای nephrotoxic ندهید؛ خوراکی در علف‌خواران کوچک (مثل خرگوش) ندهید.",
+    "en": "No ear form with perforated eardrum; not with nephrotoxic drugs; no oral use in small herbivores such as rabbits."
+   },
+   "interactions": {
+    "fa": "داروهای nephro/oto/neurotoxic (amphotericin B، furosemide) ندهید. با beta-lactam سینرژی دارد ولی مخلوط نکنید (heparin هم). تقویت atracurium و vecuronium؛ باکتریواستاتیک اثر را کم می‌کند.",
+    "en": "Avoid nephro-, oto-, neurotoxics (amphotericin B, furosemide). Synergy with beta-lactams but do not mix (nor heparin). Enhances atracurium, vecuronium; bacteriostatics weaken it."
+   }
   },
   "Glucose (Dextrose)": {
    "page": 149,
@@ -15590,7 +16427,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Glutamine": {
    "page": 150,
@@ -15615,7 +16454,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "encephalopathy کبدی حاد.",
+    "en": "Acute hepatic encephalopathy."
+   },
+   "interactions": {
+    "fa": "اثر lactulose را خنثی و احتمالاً ضدتشنج‌ها را تغییر می‌دهد.",
+    "en": "May oppose lactulose and affect antiseizure drugs."
+   }
   },
   "Glyceryl trinitrate (Nitroglycerin(e))": {
    "page": 151,
@@ -15637,7 +16484,15 @@
       "3 mm of ointment topically q6-12h"
      ]
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "فشار پایین، hypovolaemia، خونریزی مغزی، ضربه به سر.",
+    "en": "Hypotension, hypovolaemia, cerebral haemorrhage, head trauma."
+   },
+   "interactions": {
+    "fa": "ACE inhibitor، بیهوشی، beta-blocker، calcium-channel blocker، کورتون، diuretic: افت فشار بیشتر. NSAID اثر را کم می‌کند.",
+    "en": "ACE inhibitors, anaesthetics, beta- and calcium-channel blockers, steroids, diuretics add hypotension. NSAIDs oppose it."
+   }
   },
   "Glycopyrronium (Glycopyrrolate)": {
    "page": 151,
@@ -15764,7 +16619,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "با داروهای قلیایی (barbiturate) رسوب می‌دهد. Antihistamine، pethidine، benzodiazepine، phenothiazine: تشدید اثر. با alpha-2 agonist توصیه نمی‌شود. Quinidine هم اثر را زیاد می‌کند؛ اثر sympathomimetic و thiazide را تشدید می‌کند.",
+    "en": "Precipitates with alkaline drugs (barbiturates). Antihistamines, pethidine, benzodiazepines, phenothiazines enhance it. Not advised with alpha-2 agonists. Quinidine also enhances it; it enhances sympathomimetics and thiazides."
+   }
   },
   "Haemoglobin glutamer": {
    "page": 153,
@@ -15834,7 +16694,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "overhydration یا خطر CHF؛ حیوانی که قبلاً این فرآورده را گرفته.",
+    "en": "Fluid overload or risk of CHF; previous treatment with it."
+   },
+   "interactions": {
+    "fa": "با سایر plasma expanderها ندهید و چیزی به خط انفوزیون اضافه نکنید.",
+    "en": "No other volume expanders; add nothing to the infusion line."
+   }
   },
   "Haloperidol": {
    "page": 154,
@@ -15921,7 +16789,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "حساسیت به butyrophenone، hypokalaemia، بیماری قلبی، سابقه‌ی تشنج.",
+    "en": "Butyrophenone sensitivity, hypokalaemia, heart disease, history of seizures."
+   },
+   "interactions": {
+    "fa": "با MAOI، tramadol، beta-blocker و داروهای طولانی‌کننده‌ی QT ندهید؛ با itraconazole شاید کاهش دوز لازم باشد.",
+    "en": "Not with MAOIs, tramadol, beta-blockers or QT-prolonging drugs; itraconazole may require dose reduction."
+   }
   },
   "Heparin (low molecular weight)": {
    "page": 154,
@@ -15946,7 +16822,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "اختلال انعقادی یا نارسایی شدید کلیه.",
+    "en": "Bleeding disorder or severe renal dysfunction."
+   },
+   "interactions": {
+    "fa": "احتیاط با aspirin و NSAID (خونریزی). با ACTH، کورتون، insulin آنتاگونیسم؛ سطح diazepam بالا. در سرنگ مخلوط نکنید. Antihistamine، digoxin و tetracycline اثر heparin را تا حدی خنثی می‌کنند.",
+    "en": "Care with aspirin and NSAIDs (bleeding). May antagonise ACTH, steroids, insulin; raises diazepam. Do not mix in syringe. Antihistamines, digoxin and tetracyclines partly counteract heparin."
+   }
   },
   "Heparin (unfractionated) (UFH)": {
    "page": 155,
@@ -15971,7 +16855,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "اختلال انعقادی مهم، خطر خونریزی، thrombocytopenia.",
+    "en": "Major bleeding disorder, haemorrhage risk, thrombocytopenia."
+   },
+   "interactions": {
+    "fa": "احتیاط با aspirin و NSAID (خونریزی). با ACTH، کورتون، insulin آنتاگونیسم؛ سطح diazepam بالا. در سرنگ مخلوط نکنید. Antihistamine، digoxin و tetracycline اثر heparin را تا حدی خنثی می‌کنند.",
+    "en": "Care with aspirin and NSAIDs (bleeding). May antagonise ACTH, steroids, insulin; raises diazepam. Do not mix in syringe. Antihistamines, digoxin and tetracyclines partly counteract heparin."
+   }
   },
   "Hyaluronate": {
    "page": 156,
@@ -15996,7 +16888,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Hydralazine": {
    "page": 157,
@@ -16021,7 +16915,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "hypovolaemia، فشار پایین، اختلال کلیه، خونریزی مغزی.",
+    "en": "Hypovolaemia, hypotension, renal impairment, cerebral bleeding."
+   },
+   "interactions": {
+    "fa": "ACE inhibitor، بیهوشی، beta- و calcium-channel blocker، کورتون، diuretic، NSAID: تشدید افت فشار. Sympathomimetic: تاکیکاردی؛ پاسخ adrenaline کم می‌شود.",
+    "en": "ACE inhibitors, anaesthetics, beta- and calcium-channel blockers, steroids, diuretics, NSAIDs add hypotension. Sympathomimetics: tachycardia; blunts adrenaline."
+   }
   },
   "Hydrochlorothiazide": {
    "page": 158,
@@ -16046,7 +16948,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "اختلال کلیه (GFR را کم می‌کند).",
+    "en": "Renal impairment (lowers GFR)."
+   },
+   "interactions": {
+    "fa": "کورتون و furosemide: hypokalaemia (خطر سمیت digoxin)؛ در مصرف طولانی شاید مکمل K لازم باشد. Vitamin D و کلسیم: hypercalcaemia.",
+    "en": "Steroids, furosemide: hypokalaemia (digoxin toxicity); long use may need potassium support. Vitamin D, calcium: hypercalcaemia."
+   }
   },
   "Hydrocortisone": {
    "page": 158,
@@ -16076,7 +16986,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "آبستنی؛ کورتون سیستمیک معمولاً در بیماری کلیه و دیابت ممنوع.",
+    "en": "Pregnancy; systemic steroids generally not in renal disease or diabetes."
+   },
+   "interactions": {
+    "fa": "NSAID: زخم گوارشی. اثر insulin را خنثی می‌کند. Phenobarbital متابولیسم را زیاد و itraconazole کم می‌کند. Diuretic، amphotericin، acetazolamide: hypokalaemia.",
+    "en": "NSAIDs: GI ulcers. Antagonises insulin. Phenobarbital speeds, itraconazole slows metabolism. Diuretics, amphotericin, acetazolamide: hypokalaemia."
+   }
   },
   "Hydroxyzine": {
    "page": 159,
@@ -16135,7 +17053,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Hypromellose": {
    "page": 160,
@@ -16160,7 +17080,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Imepitoin": {
    "page": 161,
@@ -16185,7 +17107,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "اختلال شدید کبد، کلیه یا قلب.",
+    "en": "Severely impaired liver, kidney or heart function."
+   },
+   "interactions": {
+    "fa": "با phenobarbital (موارد محدود) تداخل زیان‌باری گزارش نشده.",
+    "en": "No harmful interaction seen with phenobarbital (few cases)."
+   }
   },
   "Imidacloprid": {
    "page": 161,
@@ -16328,7 +17258,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Imidapril": {
    "page": 162,
@@ -16353,7 +17285,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "نارسایی حاد کلیه، بیماری مادرزادی قلب، تنگی‌های مهم (مثل aortic stenosis)، HOCM، hypovolaemia.",
+    "en": "Acute renal failure, congenital heart disease, significant stenosis (e.g. aortic), obstructive HCM, hypovolaemia."
+   },
+   "interactions": {
+    "fa": "مکمل پتاسیم و diuretic نگهدارنده‌ی K: hyperkalaemia. NSAID: nephrotoxicity و کاهش اثر. Diuretic، وازودیلاتور، beta-blocker، بیهوشی: افت فشار.",
+    "en": "Potassium supplements or K-sparing diuretics: hyperkalaemia. NSAIDs: nephrotoxicity, less effect. Diuretics, vasodilators, beta-blockers, anaesthetics: hypotension."
+   }
   },
   "Insulin": {
    "page": 163,
@@ -16542,7 +17482,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "hypoglycaemia.",
+    "en": "Hypoglycaemia."
+   },
+   "interactions": {
+    "fa": "کورتون، ciclosporin، thiazide، thyroid: کاهش اثر. Anabolic، beta-blocker، salicylate، tetracycline: تشدید اثر. با digoxin پایش.",
+    "en": "Steroids, ciclosporin, thiazides, thyroid hormone oppose it. Anabolics, beta-blockers, salicylates, tetracycline enhance it. Monitor with digoxin."
+   }
   },
   "Iron salts": {
    "page": 164,
@@ -16584,7 +17532,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "عفونت یا التهاب شدید، عدم تحمل خوراکی، کم‌خونی غیر از فقر آهن، زخم گوارشی، بیماری کبد/کلیه/قلب، UTI درمان‌نشده.",
+    "en": "Severe infection or inflammation, oral intolerance, non-iron-deficiency anaemia, GI ulcers, liver, kidney or heart disease, untreated UTI."
+   },
+   "interactions": {
+    "fa": "Chloramphenicol پاسخ را به تأخیر می‌اندازد. خوراکی با tetracycline و penicillamine پیوند می‌شود؛ antacid، شیر و تخم‌مرغ جذب را کم می‌کنند.",
+    "en": "Chloramphenicol delays response. Oral iron binds tetracyclines and penicillamine; antacids, milk, eggs cut uptake."
+   }
   },
   "Isoflurane": {
    "page": 166,
@@ -16942,7 +17898,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "القای استنشاقی در خرگوش و لاک‌پشت‌ها ندهید (حبس نفس و عوارض جدی).",
+    "en": "Avoid gas induction in rabbits and chelonians (breath-holding, serious complications)."
+   },
+   "interactions": {
+    "fa": "Opioid، benzodiazepine و N2O غلظت لازم را کم می‌کنند.",
+    "en": "Opioids, benzodiazepines, N2O lower the concentration needed."
+   }
   },
   "Itraconazole": {
    "page": 168,
@@ -17227,7 +18191,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "آبستنی؛ بیماری کبد.",
+    "en": "Pregnancy; liver disease."
+   },
+   "interactions": {
+    "fa": "متابولیسم antihistamine، ضددیابت، ضدتشنج و کورتون را مهار می‌کند. سطح ciclosporin، digoxin، benzodiazepine، vincristine بالا. Antacid، omeprazole، H2 blocker جذب را کم می‌کنند.",
+    "en": "Slows antihistamines, hypoglycaemics, antiepileptics, steroids. Raises ciclosporin, digoxin, benzodiazepines, vincristine. Antacids, omeprazole, H2 blockers cut uptake."
+   }
   },
   "Ivermectin": {
    "page": 169,
@@ -17574,7 +18546,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "برای بسیاری از ماهی‌ها و آبزیان بسیار سمی. در لاک‌پشت‌ها ممنوع (نوروتوکسیسیتی و مرگ). در indigo snake و skink توصیه نمی‌شود.",
+    "en": "Very toxic to many fish and aquatic life. Never in chelonians (neurotoxicity, death). Not advised in indigo snakes or skinks."
+   },
+   "interactions": {
+    "fa": "با داروهای P-glycoprotein ممکن است تنظیم دوز لازم باشد.",
+    "en": "Dose adjustment may be needed with P-glycoprotein drugs."
+   }
   },
   "Kaolin": {
    "page": 171,
@@ -17655,7 +18635,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "انسداد یا سوراخ‌شدگی روده.",
+    "en": "Intestinal obstruction or perforation."
+   },
+   "interactions": {
+    "fa": "جذب lincomycin، trimethoprim و sulphonamide را کم می‌کند.",
+    "en": "Reduces uptake of lincomycin, trimethoprim, sulphonamides."
+   }
   },
   "Ketamine": {
    "page": 171,
@@ -17976,7 +18964,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "چشم در خطر سوراخ‌شدن یا فشار داخل چشم بالا.",
+    "en": "Eye at risk of perforation or raised intraocular pressure."
+   },
+   "interactions": null
   },
   "Ketoprofen": {
    "page": 173,
@@ -18163,7 +19156,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "دهیدراتاسیون، hypovolaemia، فشار پایین، بیماری گوارشی یا انعقادی، آبستنی، زیر ۶ هفته. در کرکس ممنوع.",
+    "en": "Dehydration, hypovolaemia, hypotension, GI or clotting disease, pregnancy, under 6 weeks. Never in vultures."
+   },
+   "interactions": {
+    "fa": "تا ۲۴ ساعت با NSAID دیگر یا glucocorticoid ندهید؛ با داروهای nephrotoxic (aminoglycoside) ندهید.",
+    "en": "Not with or within 24 h of other NSAIDs or glucocorticoids; not with nephrotoxic drugs (aminoglycosides)."
+   }
   },
   "Ketorolac": {
    "page": 175,
@@ -18205,7 +19206,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "داروی آسیب‌رسان به قرنیه (gentamicin) نفوذ را زیاد می‌کند؛ با کورتون موضعی خطر مشکل قرنیه.",
+    "en": "Corneal-damaging drugs (gentamicin) increase penetration; topical steroids raise corneal risk."
+   }
   },
   "Lactulose": {
    "page": 176,
@@ -18281,7 +19287,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "خوراکی به حیوان با encephalopathy شدید و خطر آسپیراسیون ندهید.",
+    "en": "Not orally in severe encephalopathy with aspiration risk."
+   },
+   "interactions": {
+    "fa": "با ملین دیگر ندهید. آنتی‌بیوتیک خوراکی ممکن است سینرژی دهد؛ antacid اثر را کم می‌کند؛ نیاز insulin ممکن است تغییر کند.",
+    "en": "No other laxatives. Possible synergy with oral antibiotics; antacids weaken it; may alter insulin need."
+   }
   },
   "Latanoprost": {
    "page": 176,
@@ -18306,7 +19320,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "uveitis و دررفتگی قدامی عدسی.",
+    "en": "Uveitis, anterior lens luxation."
+   },
+   "interactions": {
+    "fa": "با فرآورده‌های دارای thiomersal استفاده نشود.",
+    "en": "Not with thiomersal-containing products."
+   }
   },
   "Levamisole": {
    "page": 177,
@@ -18409,7 +19431,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Levetiracetam": {
    "page": 178,
@@ -18462,7 +19486,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "تداخل ناچیز (phenobarbital کمی سطح را کم می‌کند، بدون اهمیت بالینی).",
+    "en": "Minimal (phenobarbital slightly lowers levels, not clinically relevant)."
+   }
   },
   "Levothyroxine (T4, l-Thyroxine)": {
    "page": 179,
@@ -18521,7 +19550,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "نارسایی آدرنال اصلاح‌نشده.",
+    "en": "Uncorrected adrenal insufficiency."
+   },
+   "interactions": {
+    "fa": "تشدید catecholamine؛ تغییر نیاز insulin؛ کاهش اثر ciclosporin و digoxin؛ با ketamine تاکیکاردی و فشار بالا؛ oestrogen نیاز را زیاد می‌کند.",
+    "en": "Enhances catecholamines; alters insulin need; less ciclosporin/digoxin effect; ketamine causes tachycardia and hypertension; oestrogens raise requirement."
+   }
   },
   "Lidocaine (Lignocaine)": {
    "page": 180,
@@ -18722,7 +19759,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "محلول دارای adrenaline را IV ندهید، برای ring block کامل اندام (نکروز) و در پرندگان استفاده نکنید. در ماهی کوچک با احتیاط: جمعاً بیش از ۱–۲ mg/kg ندهید.",
+    "en": "Adrenaline-containing solutions: never IV, not as full ring block of a limb (necrosis), not in birds. Care in small fish: do not exceed 1–2 mg/kg total."
+   },
+   "interactions": {
+    "fa": "Cimetidine و propranolol دفع را کند می‌کنند؛ سایر ضدآریتمی‌ها سرکوب قلب را زیاد می‌کنند.",
+    "en": "Cimetidine, propranolol slow clearance; other antiarrhythmics add cardiac depression."
+   }
   },
   "Lincomycin": {
    "page": 182,
@@ -18841,7 +19886,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "تزریق سریع IV ممنوع (collapse). در خرگوش، علف‌خواران کوچک و hamster ندهید.",
+    "en": "No rapid IV (collapse). No lincosamides in rabbits, small herbivores or hamsters."
+   },
+   "interactions": {
+    "fa": "تقویت شل‌کننده‌های عصبی-عضلانی؛ kaolin جذب را کم می‌کند؛ با chloramphenicol و macrolide ندهید.",
+    "en": "Enhances neuromuscular blockers; kaolin cuts uptake; not with chloramphenicol or macrolides."
+   }
   },
   "Lomustine (CCNU)": {
    "page": 183,
@@ -18875,7 +19928,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "سرکوب مغز استخوان، بیماری کبد.",
+    "en": "Bone marrow suppression, liver disease."
+   },
+   "interactions": {
+    "fa": "با داروی سرکوبگر مغز استخوان ندهید؛ cimetidine سمیت را زیاد می‌کند (انسان).",
+    "en": "No other myelosuppressives; cimetidine raises toxicity (humans)."
+   }
   },
   "Loperamide": {
    "page": 184,
@@ -18956,7 +20017,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "انسداد روده.",
+    "en": "Intestinal obstruction."
+   },
+   "interactions": null
   },
   "Lufenuron": {
    "page": 184,
@@ -19015,7 +20081,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Malachite green": {
    "page": 186,
@@ -19078,7 +20146,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "در tetra، ماهی استوایی کوچک و گونه‌های بدون فلس استفاده نشود.",
+    "en": "Not in tetras, small tropical or scaleless fish."
+   },
+   "interactions": {
+    "fa": "با formalin علیه تک‌یاخته‌های خارجی سینرژی دارد.",
+    "en": "Synergistic with formalin against protozoan ectoparasites."
+   }
   },
   "Mannitol (Cordycepic acid)": {
    "page": 186,
@@ -19127,7 +20203,15 @@
       "Book prints \"0.2-2 mg/kg slow IV\"; mannitol is normally dosed in g/kg: check before use"
      ]
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "مصرف طولانی ادم مغزی را بدتر می‌کند. احتیاط در خونریزی داخل جمجمه و خطر overload (CHF، ادم ریه، نارسایی anuric کلیه پیش از rehydration).",
+    "en": "Prolonged use can worsen cerebral oedema. Care with intracranial haemorrhage and volume overload (CHF, pulmonary oedema, anuric renal failure before rehydration)."
+   },
+   "interactions": {
+    "fa": "با ciclosporin سمیت کلیه (انسان). هرگز به خون transfusion اضافه یا از همان set داده نشود. به محلول غلیظ KCl یا NaCl اضافه نکنید. احتیاط با diuretic، ACE inhibitor، beta-blocker. دوز بالا تا ۳۰ دقیقه سد خونی-مغزی را مختل می‌کند.",
+    "en": "Ciclosporin: nephrotoxicity (humans). Never add to blood or give through the same set. No KCl/NaCl in concentrated solutions. Care with diuretics, ACE inhibitors, beta-blockers. High doses impair the blood-brain barrier for up to 30 min."
+   }
   },
   "Marbofloxacin": {
    "page": 188,
@@ -19220,7 +20304,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "Antacid (Mg، Al)، sucralfate، zinc: کاهش جذب (۲ ساعت فاصله). Theophylline: در نارسایی کلیه احتیاط. Cimetidine دفع را کم می‌کند.",
+    "en": "Mg/Al antacids, sucralfate, zinc cut uptake (2 h apart). Theophylline matters mainly in renal insufficiency. Cimetidine slows clearance."
+   }
   },
   "Maropitant": {
    "page": 189,
@@ -19262,7 +20351,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "در احتمال انسداد یا سوراخ‌شدگی گوارشی، یا بیش از ۴۸ ساعت بدون تشخیص، ندهید؛ احتیاط در بیماری کبد.",
+    "en": "Avoid with possible GI obstruction or perforation, or beyond 48 h without a diagnosis; caution in liver disease."
+   },
+   "interactions": {
+    "fa": "با داروی دیگر مخلوط نکنید؛ با calcium-channel blocker ندهید؛ رقابت پروتئینی با داروهای پرپیوند.",
+    "en": "Do not mix; not with calcium-channel antagonists; competes with highly protein-bound drugs."
+   }
   },
   "Mebendazole/Closantel": {
    "page": 190,
@@ -19292,7 +20389,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "به ماهی مولد ندهید (جنین‌سمی، تراتوژن)؛ برای بسیاری گونه‌ها سمی.",
+    "en": "Not for brood fish (embryotoxic, teratogenic); toxic to many species."
+   },
+   "interactions": null
   },
   "Medetomidine": {
    "page": 191,
@@ -19486,7 +20588,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "بیماری قلبی-عروقی یا سیستمیک، آبستنی، دیابت، وقتی استفراغ ممنوع است؛ در پیر توصیه نمی‌شود.",
+    "en": "Cardiovascular or systemic disease, pregnancy, diabetes, when vomiting is unsafe; not advised in the old."
+   },
+   "interactions": {
+    "fa": "دوز بیهوشی‌ها را بسیار کم می‌کند (استنشاقی تا ۷۰٪)؛ القا آهسته و to effect. با sympathomimetic ندهید.",
+    "en": "Greatly lowers anaesthetic need (volatiles up to 70%); induce slowly to effect. Not with sympathomimetics."
+   }
   },
   "Medroxyprogesterone": {
    "page": 193,
@@ -19561,7 +20671,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "آبستنی یا دیابت.",
+    "en": "Pregnancy or diabetes mellitus."
+   },
+   "interactions": null
   },
   "Melatonin": {
    "page": 193,
@@ -19586,7 +20701,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Meloxicam": {
    "page": 194,
@@ -19859,7 +20976,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "دهیدراتاسیون، hypovolaemia، فشار پایین، بیماری گوارشی یا انعقادی، آبستنی، زیر ۶ هفته. در بیماری کلیه با احتیاط (حوالی جراحی نه).",
+    "en": "Dehydration, hypovolaemia, hypotension, GI or clotting disease, pregnancy, under 6 weeks. Weigh renal disease (not perioperatively)."
+   },
+   "interactions": {
+    "fa": "تا ۲۴ ساعت با NSAID دیگر یا glucocorticoid ندهید؛ با داروهای nephrotoxic (aminoglycoside) ندهید.",
+    "en": "Not with or within 24 h of other NSAIDs or glucocorticoids; not with nephrotoxic drugs (aminoglycosides)."
+   }
   },
   "Mepivacaine": {
    "page": 195,
@@ -19879,7 +21004,12 @@
       "No dose given: use the smallest volume that works; toxic dose not established"
      ]
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "IV تزریق نشود.",
+    "en": "Never inject IV."
+   },
+   "interactions": null
   },
   "Methadone": {
    "page": 196,
@@ -19904,7 +21034,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "سایر سرکوبگرهای CNS (بیهوشی، phenothiazine، آرام‌بخش): سرکوب تنفس و CNS بیشتر. Antihistamine و barbiturate هم همین اثر را دارند.",
+    "en": "Other CNS depressants (anaesthetics, phenothiazines, tranquillisers) add CNS and respiratory depression. Antihistamines and barbiturates do the same."
+   }
   },
   "Methimazole (Thiamazole)": {
    "page": 197,
@@ -19946,7 +21081,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "آبستنی یا شیردهی.",
+    "en": "Pregnancy or lactation."
+   },
+   "interactions": {
+    "fa": "Phenobarbital اثر را کم و benzimidazole سطح را زیاد می‌کند؛ پیش از iodine-131 قطع شود.",
+    "en": "Phenobarbital weakens it, benzimidazoles raise levels; stop before iodine-131."
+   }
   },
   "Methoprene (S-Methoprene)": {
    "page": 198,
@@ -19976,7 +21119,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "ferret زیر ۶ ماه.",
+    "en": "Ferrets under 6 months."
+   },
+   "interactions": null
   },
   "Methotrexate": {
    "page": 199,
@@ -20010,7 +21158,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "سرکوب مغز استخوان، نارسایی شدید کبد یا کلیه، حساسیت به دارو.",
+    "en": "Myelosuppression, severe hepatic or renal insufficiency, hypersensitivity."
+   },
+   "interactions": {
+    "fa": "NSAID: سمیت خون، کلیه و کبد. Salicylate، sulphonamide، tetracycline، phenytoin: سمیت. Folic acid پاسخ را کم می‌کند؛ تشدید cytarabine. Hydrocortisone و penicillin ورود به سلول را کم و vincristine زیاد می‌کند.",
+    "en": "NSAIDs: blood, kidney, liver toxicity. Salicylates, sulphonamides, tetracycline, phenytoin raise toxicity. Folic acid blunts it; enhances cytarabine. Hydrocortisone and penicillins lower cell uptake; vincristine raises it."
+   }
   },
   "Methylthioninium chloride": {
    "page": 200,
@@ -20040,7 +21196,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "فقط وقتی عملکرد کافی کلیه اثبات شده باشد.",
+    "en": "Only once adequate renal function is shown."
+   },
+   "interactions": null
   },
   "Metoclopramide": {
    "page": 200,
@@ -20184,7 +21345,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "انسداد یا سوراخ‌شدگی گوارشی (یا شک قوی)؛ بیش از ۷۲ ساعت بدون تشخیص؛ احتیاط جدی در صرع.",
+    "en": "GI obstruction or perforation (or strong suspicion); beyond 72 h without a diagnosis; relatively not in epileptics."
+   },
+   "interactions": {
+    "fa": "Atropine و opioid اثر را مهار می‌کنند. جذب برخی داروها (و نیاز insulin) تغییر می‌کند. Phenothiazine: عوارض extrapyramidal؛ آرام‌بخش‌ها اثر CNS را زیاد می‌کنند. جذب digoxin و cimetidine کمتر و oxytetracycline بیشتر می‌شود.",
+    "en": "Antimuscarinics and opioids oppose it. Changes drug uptake and insulin need. Phenothiazines: extrapyramidal signs; sedatives add CNS effects. Less digoxin and cimetidine uptake, more oxytetracycline."
+   }
   },
   "Metronidazole": {
    "page": 202,
@@ -20669,7 +21838,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "در indigo snake و king snake و پرندگان خیلی کوچک (مثل zebra finch) سمی است؛ ندهید.",
+    "en": "Toxic: not in indigo or king snakes, or very small birds such as zebra finches."
+   },
+   "interactions": {
+    "fa": "Phenobarbital متابولیسم را زیاد و cimetidine کم می‌کند (عوارض). Spiramycin با macrolide دیگر ندهید. پیش از افزودن به آکواریوم خوب حل کنید. Phenytoin هم متابولیسم را زیاد می‌کند.",
+    "en": "Phenobarbital speeds, cimetidine slows metabolism (more adverse effects). No spiramycin with other macrolides. Mix very well before adding to tanks. Phenytoin speeds metabolism too."
+   }
   },
   "Miconazole": {
    "page": 203,
@@ -20725,7 +21902,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Midazolam": {
    "page": 204,
@@ -20963,7 +22142,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "myasthenia gravis و نوزادان.",
+    "en": "Myasthenia gravis, neonates."
+   },
+   "interactions": {
+    "fa": "کاهش دوز propofol و بیهوشی استنشاقی. Opioid، NSAID (diclofenac)، antihistamine، barbiturate: آرام‌بخشی و افت فشار بیشتر. Erythromycin متابولیسم را مهار می‌کند.",
+    "en": "Lowers propofol/volatile need. Opioids, NSAIDs (diclofenac), antihistamines, barbiturates add sedation/hypotension. Erythromycin slows metabolism."
+   }
   },
   "Milbemycin": {
    "page": 206,
@@ -20988,7 +22175,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "شک به heartworm؛ حیوان زیر ۰٫۵ kg.",
+    "en": "Suspected heartworm disease; any animal under 0.5 kg."
+   },
+   "interactions": null
   },
   "Mirtazapine": {
    "page": 206,
@@ -21013,7 +22205,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "بیماری خونی زمینه‌ای.",
+    "en": "Pre-existing haematological disease."
+   },
+   "interactions": {
+    "fa": "تداخل‌هایی در انسان شناخته شده، عمدتاً با داروهای رفتاری.",
+    "en": "Several known in humans, mainly with behaviour-modifying drugs."
+   }
   },
   "Misoprostol": {
    "page": 207,
@@ -21043,7 +22243,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "آبستنی.",
+    "en": "Pregnancy."
+   },
+   "interactions": {
+    "fa": "با gentamicin ممکن است اختلال کلیه را بدتر کند.",
+    "en": "With gentamicin may worsen renal dysfunction."
+   }
   },
   "Mitotane (o,p’-DDD)": {
    "page": 208,
@@ -21068,7 +22276,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "Barbiturate و کورتون متابولیسم را زیاد می‌کنند؛ spironolactone اثر را مسدود می‌کند؛ سرکوب CNS افزوده؛ تغییر سریع نیاز insulin.",
+    "en": "Barbiturates, steroids speed metabolism; spironolactone blocks it; additive CNS depression; insulin need may change fast."
+   }
   },
   "Morphine": {
    "page": 209,
@@ -21313,7 +22526,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "سایر سرکوبگرهای CNS (بیهوشی، phenothiazine، آرام‌بخش): سرکوب تنفس و CNS بیشتر. Antihistamine و barbiturate هم همین اثر را دارند.",
+    "en": "Other CNS depressants (anaesthetics, phenothiazines, tranquillisers) add CNS and respiratory depression. Antihistamines and barbiturates do the same."
+   }
   },
   "Moxidectin": {
    "page": 210,
@@ -21428,7 +22646,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "در ferret اندازه‌های بزرگ‌تر pipette را استفاده نکنید.",
+    "en": "Do not use the larger pipette sizes in ferrets."
+   },
+   "interactions": null
   },
   "Moxifloxacin": {
    "page": 211,
@@ -21487,7 +22710,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Naloxone": {
    "page": 212,
@@ -21631,7 +22856,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Nandrolone": {
    "page": 213,
@@ -21690,7 +22917,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "حیوان مولد، آبستن یا دیابتی.",
+    "en": "Breeding, pregnant or diabetic animals."
+   },
+   "interactions": {
+    "fa": "با کورتیکواستروئید خطر ادم.",
+    "en": "With adrenal steroids: oedema."
+   }
   },
   "Neomycin": {
    "page": 213,
@@ -21906,7 +23141,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "سیستمیک در بیماری کلیه ممنوع؛ فرم گوشی در پارگی پرده ممنوع.",
+    "en": "No systemic use with renal disease; no ear form with ruptured eardrum."
+   },
+   "interactions": {
+    "fa": "جذب digoxin، methotrexate، K و vitamin K کم می‌شود؛ احتیاط با داروهای oto/nephrotoxic (furosemide).",
+    "en": "Cuts uptake of digoxin, methotrexate, potassium, vitamin K; care with oto/nephrotoxics (furosemide)."
+   }
   },
   "Nitenpyram": {
    "page": 214,
@@ -21931,7 +23174,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Nitrous oxide": {
    "page": 215,
@@ -21973,7 +23218,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "وجود فضای پر از گاز (pneumothorax، اتساع معده) یا مشکل تنفسی مهم (hypoxia).",
+    "en": "Gas-filled spaces (pneumothorax, gastric dilatation) or marked respiratory compromise (hypoxia)."
+   },
+   "interactions": null
   },
   "Nystatin": {
    "page": 216,
@@ -22107,7 +23357,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Octreotide": {
    "page": 217,
@@ -22132,7 +23384,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Ofloxacin": {
    "page": 217,
@@ -22191,7 +23445,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Omeprazole": {
    "page": 218,
@@ -22233,7 +23489,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "تشدید phenytoin؛ تداخل با tacrolimus، mycophenolate، clopidogrel، digoxin، itraconazole.",
+    "en": "Enhances phenytoin; interacts with tacrolimus, mycophenolate, clopidogrel, digoxin, itraconazole."
+   }
   },
   "Ondansetron": {
    "page": 219,
@@ -22258,7 +23519,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "انسداد روده.",
+    "en": "Intestinal obstruction."
+   },
+   "interactions": {
+    "fa": "اثر tramadol را کم می‌کند (شاید دوز بیشتر لازم شود).",
+    "en": "May weaken tramadol (a higher tramadol dose may be needed)."
+   }
   },
   "Oxfendazole": {
    "page": 219,
@@ -22334,7 +23603,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Oxytetracycline": {
    "page": 220,
@@ -22761,7 +24032,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "فرم depot غلیظ گاو و گوسفند هرگز به حیوان کوچک یا ماهی ندهید. در پرنده جز پیشگیری خوراکی ندهید (جذب کم، ناپایدار در آب، امتناع از آب).",
+    "en": "Never give cattle/sheep depot forms to small animals or fish. In birds avoid oral use except prophylaxis (poor uptake, unstable in water, puts them off drinking)."
+   },
+   "interactions": {
+    "fa": "اثر penicillin را مهار می‌کند. Antacid، غذا، لبنیات جذب را کم می‌کنند. Methoxyflurane: سمیت کلیه؛ theophylline: عوارض گوارشی. حمام ماهی در آب سخت ضعیف‌تر؛ آب قهوه‌ای شد فوراً ۵۰٪ تعویض.",
+    "en": "Can inhibit penicillins. Antacids, food, dairy cut uptake. Methoxyflurane: nephrotoxicity; theophylline: GI effects. Fish baths weaker in hard water; if water turns dark brown change 50% at once."
+   }
   },
   "Oxytocin": {
    "page": 222,
@@ -22893,7 +24172,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "برای احتباس تخم در پرندگان توصیه نمی‌شود.",
+    "en": "Not advised for egg retention in birds."
+   },
+   "interactions": {
+    "fa": "با sympathomimetic فشار خون شدید.",
+    "en": "With pressor amines: severe hypertension."
+   }
   },
   "Pancreatic enzyme supplements": {
    "page": 224,
@@ -22918,7 +24205,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "Antacid (منیزیم، کلسیم) اثر را کم می‌کند.",
+    "en": "Magnesium/calcium antacids reduce effect."
+   }
   },
   "Paracetamol (Acetaminophen)": {
    "page": 225,
@@ -22989,7 +24281,15 @@
       "Do NOT use paracetamol in snakes"
      ]
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "در مار استفاده نشود.",
+    "en": "Not in snakes."
+   },
+   "interactions": {
+    "fa": "Metoclopramide جذب و اثر را زیاد می‌کند.",
+    "en": "Metoclopramide increases its uptake and effect."
+   }
   },
   "Paraffin (Liquid paraffin, Mineral oil)": {
    "page": 226,
@@ -23011,7 +24311,15 @@
       "Eye: apply at night or q6-12h"
      ]
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "خوراکی در حیوان با gag reflex ضعیف ندهید.",
+    "en": "Not orally with a reduced gag reflex."
+   },
+   "interactions": {
+    "fa": "مصرف طولانی جذب ویتامین‌های محلول در چربی را کم می‌کند.",
+    "en": "Long use reduces fat-soluble vitamin uptake."
+   }
   },
   "Paroxetine": {
    "page": 226,
@@ -23036,7 +24344,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "حساسیت به SSRI، سابقه‌ی تشنج.",
+    "en": "SSRI sensitivity, history of seizures."
+   },
+   "interactions": {
+    "fa": "فاصله با MAOI: ۲ هفته قبل و ۶ هفته بعد. در صرع و با داروهای کاهنده‌ی آستانه‌ی تشنج ندهید. با aspirin و ضدانعقاد خطر خونریزی.",
+    "en": "MAOIs: not within 2 weeks before or 6 weeks after. Not in epileptics or with seizure-threshold lowering drugs. Aspirin/anticoagulants: bleeding."
+   }
   },
   "Penicillamine": {
    "page": 227,
@@ -23100,7 +24416,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "اختلال متوسط تا شدید کلیه، سابقه‌ی dyscrasia با همین دارو؛ مصرف طولانی کمبود مواد معدنی می‌دهد.",
+    "en": "Moderate to marked renal impairment, past blood dyscrasia from it; long use causes mineral deficiencies."
+   },
+   "interactions": {
+    "fa": "Antacid، غذا، آهن و zinc جذب را کم می‌کنند؛ با cytotoxic عوارض کلیه و خون (انسان).",
+    "en": "Antacids, food, iron, zinc cut uptake; cytotoxics add kidney/blood toxicity (humans)."
+   }
   },
   "Penicillin G (Benzyl penicillin)": {
    "page": 228,
@@ -23230,7 +24554,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "در خرگوش با احتیاط و هرگز خوراکی. حساسیت به beta-lactam. به hamster، gerbil، خوکچه، chinchilla و degu ندهید. procaine penicillin به rat و mouse ندهید.",
+    "en": "Rabbits: caution, never oral. Beta-lactam allergy. No penicillins in hamsters, gerbils, guinea pigs, chinchillas, degus. No procaine penicillin in rats or mice."
+   },
+   "interactions": {
+    "fa": "با باکتریواستاتیک ندهید. با aminoglycoside مخلوط نکنید (در بدن سینرژی). Procaine penicillin را با sulphonamide ندهید.",
+    "en": "Avoid bacteriostatics. Do not mix with aminoglycosides (synergistic in vivo). No procaine penicillin with sulphonamides."
+   }
   },
   "Pentamidine isethionate": {
    "page": 229,
@@ -23260,7 +24592,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "اختلال کبد یا کلیه؛ تزریق سریع IV ممنوع.",
+    "en": "Liver or kidney impairment; never rapid IV."
+   },
+   "interactions": null
   },
   "Pentobarbital (Pentobarbitone)": {
    "page": 230,
@@ -23353,7 +24690,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "IM ندهید (دردناک و کند). محلول euthanasia را برای کنترل تشنج استفاده نکنید.",
+    "en": "Not IM (painful, slow). Never use euthanasia solutions to control seizures."
+   },
+   "interactions": {
+    "fa": "Antihistamine و opioid اثر را زیاد می‌کنند.",
+    "en": "Antihistamines and opioids increase its effect."
+   }
   },
   "Pentosan polysulphate": {
    "page": 231,
@@ -23395,7 +24740,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "آرتریت سپتیک، اختلال کلیه یا کبد، اختلال انعقادی.",
+    "en": "Septic arthritis, renal or hepatic impairment, bleeding disorders."
+   },
+   "interactions": {
+    "fa": "سازنده: با کورتون، NSAID (و aspirin)، heparin و کومارین ندهید. خطر خونریزی با NSAIDهای COX-2 احتمالاً کم است اگر سابقه‌ی انعقادی نباشد.",
+    "en": "Maker: not with steroids, NSAIDs/aspirin, heparin, coumarins. Bleeding risk with COX-2 NSAIDs is probably low without clotting history."
+   }
   },
   "Pethidine (Meperidine)": {
    "page": 232,
@@ -23493,7 +24846,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "IV ندهید. در خطر آزادشدن histamine (آلرژی پوستی، آسم، mast cell tumour) توصیه نمی‌شود.",
+    "en": "Not IV. Not advised with histamine-release risk (skin allergy, asthma, mast cell tumour)."
+   },
+   "interactions": {
+    "fa": "سرکوبگرهای CNS: سرکوب بیشتر. با MAOI تداخل خطرناک (کما، تشنج، تب شدید). Antihistamine، barbiturate و phenothiazine از همین دسته‌اند.",
+    "en": "CNS depressants add depression. MAOIs: serious interaction (coma, convulsions, hyperpyrexia). These include antihistamines, barbiturates and phenothiazines."
+   }
   },
   "Phenobarbital (Phenobarbitone)": {
    "page": 233,
@@ -23608,7 +24969,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "اختلال کبد؛ آبستنی و شیردهی (مگر خطر تشنج بیشتر باشد)؛ تشنج ناشی از بیماری کبد، hypoglycaemia یا مسمومیت ivermectin/moxidectin؛ دوز بالا تزریقی در سرکوب تنفس.",
+    "en": "Liver impairment; pregnancy/nursing (unless seizures are the greater risk); seizures from liver disease, hypoglycaemia or ivermectin/moxidectin toxicity; high injected doses with respiratory depression."
+   },
+   "interactions": {
+    "fa": "سرکوبگرهای CNS اثر را زیاد می‌کنند. اثر کورتون، beta-blocker، metronidazole، theophylline کم می‌شود. Cimetidine، itraconazole، chloramphenicol سطح را بالا می‌برند. اثر سایر ضدتشنج‌ها را زیاد می‌کند.",
+    "en": "CNS depressants add effect. Weakens steroids, beta-blockers, metronidazole, theophylline. Cimetidine, itraconazole, chloramphenicol raise its level. Enhances other antiepileptics."
+   }
   },
   "Phenoxybenzamine": {
    "page": 235,
@@ -23633,7 +25002,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "با beta-blocker و diuretic افت فشار دوز اول؛ alpha-sympathomimetic را خنثی می‌کند.",
+    "en": "Beta-blockers, diuretics: first-dose hypotension; antagonises alpha-sympathomimetics."
+   }
   },
   "Phenoxyethanol": {
    "page": 236,
@@ -23669,7 +25043,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Phenylephrine": {
    "page": 236,
@@ -23744,7 +25120,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "Digoxin و بیهوشی استنشاقی: آریتمی. Oxytocin: فشار خون شدید.",
+    "en": "Digoxin, volatile anaesthetics: arrhythmia. Oxytocics: severe hypertension."
+   }
   },
   "Phenylpropanolamine": {
    "page": 237,
@@ -23769,7 +25150,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Phenytoin (Diphenylhydantoin)": {
    "page": 238,
@@ -23794,7 +25177,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "Cimetidine، diazepam، metronidazole، sulphonamide، trimethoprim سطح را زیاد؛ antacid، barbiturate، کلسیم کم می‌کنند. متابولیسم کورتون، doxycycline، theophylline، thyroxine زیاد. سمیت pethidine بیشتر. دو ضدتشنج با هم: سمیت بیشتر بدون اثر ضدتشنج بیشتر.",
+    "en": "Cimetidine, diazepam, metronidazole, sulphonamides, trimethoprim raise levels; antacids, barbiturates, calcium lower them. Speeds steroids, doxycycline, theophylline, thyroxine. More pethidine toxicity. Two antiepileptics together: more toxicity without more seizure control."
+   }
   },
   "Pimobendan": {
    "page": 239,
@@ -23932,7 +25320,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "HCM و مواردی که افزایش برون‌ده ممکن نیست (مثل aortic stenosis).",
+    "en": "HCM and where output cannot be raised (e.g. aortic stenosis)."
+   },
+   "interactions": {
+    "fa": "Beta-blocker و calcium-channel blocker (verapamil) اثر inotrope را کم می‌کنند.",
+    "en": "Beta- and calcium-channel blockers (verapamil) blunt the inotropic effect."
+   }
   },
   "Piperacillin": {
    "page": 240,
@@ -24086,7 +25482,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "حساسیت به penicillin. به خرگوش، خوکچه، chinchilla، hamster، gerbil و degu ندهید.",
+    "en": "Penicillin allergy. Not in rabbits, guinea pigs, chinchillas, hamsters, gerbils, degus."
+   },
+   "interactions": {
+    "fa": "تقویت شل‌کننده‌های غیردپولاریزان؛ با gentamicin در یک سرنگ نه (در بدن سینرژی).",
+    "en": "Enhances non-depolarising relaxants; never same syringe as gentamicin (synergistic in vivo)."
+   }
   },
   "Piperazine": {
    "page": 241,
@@ -24326,7 +25730,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "با pyrantel ندهید (آنتاگونیسم).",
+    "en": "Not with pyrantel (antagonism)."
+   }
   },
   "Piroxicam": {
    "page": 242,
@@ -24390,7 +25799,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "زخم معده، بیماری کلیه، مصرف هم‌زمان کورتون.",
+    "en": "Gastric ulcer, renal disease, concurrent corticosteroids."
+   },
+   "interactions": {
+    "fa": "با کورتون و NSAID دیگر ندهید (زخم معده). Diuretic و aminoglycoside: سمیت کلیه.",
+    "en": "Not with steroids or other NSAIDs (gastric ulcers). Diuretics, aminoglycosides: nephrotoxicity."
+   }
   },
   "Polysulphated glycosaminoglycan": {
    "page": 243,
@@ -24432,7 +25849,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "اگر arthrotomy در پیش است (خونریزی) یا عفونت وجود دارد یا مشکوک است.",
+    "en": "Planned arthrotomy (bleeding) or known or suspected infection."
+   },
+   "interactions": null
   },
   "Polyvinyl alcohol": {
    "page": 243,
@@ -24457,7 +25879,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Potassium bromide": {
    "page": 244,
@@ -24493,7 +25917,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "نمک غذا، مایعات کلریددار و furosemide دفع bromide را زیاد و سطح را کم می‌کنند.",
+    "en": "Dietary salt, chloride-containing fluids and furosemide speed bromide loss."
+   }
   },
   "Potassium citrate": {
    "page": 245,
@@ -24535,7 +25964,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "اختلال کلیه یا بیماری قلبی.",
+    "en": "Renal impairment or heart disease."
+   },
+   "interactions": null
   },
   "Potassium permanganate": {
    "page": 245,
@@ -24589,7 +26023,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "در آب شور استفاده نشود؛ برای آکواریوم توصیه نمی‌شود (حساسیت گونه‌ها).",
+    "en": "Not in sea water; not advised in aquaria (many species sensitive)."
+   },
+   "interactions": {
+    "fa": "با formalin استفاده نشود.",
+    "en": "Not with formalin."
+   }
   },
   "Povidone-iodine": {
    "page": 246,
@@ -24604,7 +26046,12 @@
       "Apply undiluted with a swab to the wet surface, then rinse with fresh water"
      ]
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "احتیاط در حساسیت به ید؛ جذب ید ممکن است (در axolotl دگردیسی می‌دهد).",
+    "en": "Care with iodine sensitivity; iodine can be absorbed (may trigger metamorphosis in axolotls)."
+   },
+   "interactions": null
   },
   "Pralidoxime": {
    "page": 247,
@@ -24629,7 +26076,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "برای مسمومیت با carbamate یا OP بدون اثر anticholinesterase استفاده نشود.",
+    "en": "Not for carbamates or OPs lacking anticholinesterase activity."
+   },
+   "interactions": {
+    "fa": "Aminophylline، theophylline، morphine و phenothiazine ندهید.",
+    "en": "Avoid aminophylline, theophylline, morphine, phenothiazines."
+   }
   },
   "Praziquantel": {
    "page": 248,
@@ -24873,7 +26328,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "هم‌زمان با درمان دیگر ماهی/برکه استفاده نشود؛ UV و فیلتر carbon تا ۲۴ ساعت خاموش.",
+    "en": "Not with other fish or pond treatments; UV and carbon filters off for 24 h."
+   },
+   "interactions": null
   },
   "Prazosin": {
    "page": 249,
@@ -24898,7 +26358,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "فشار پایین، نارسایی کلیه.",
+    "en": "Hypotension, renal failure."
+   },
+   "interactions": {
+    "fa": "Beta-blocker و diuretic: افت فشار دوز اول؛ calcium-channel blocker: افت فشار؛ رقابت پروتئینی.",
+    "en": "Beta-blockers, diuretics: first-dose hypotension; calcium-channel blockers add to it; protein-binding competition."
+   }
   },
   "Prednisolone": {
    "page": 250,
@@ -25112,7 +26580,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "آبستنی. کورتون سیستمیک معمولاً در بیماری کلیه و دیابت ممنوع؛ موضعی چشم در زخم قرنیه ممنوع.",
+    "en": "Pregnancy. Systemic steroids generally not in renal disease or diabetes; topical not with corneal ulcer."
+   },
+   "interactions": {
+    "fa": "NSAID: زخم گوارشی. Diuretic، amphotericin، acetazolamide: hypokalaemia. اثر insulin را خنثی می‌کند. Phenobarbital متابولیسم را زیاد و itraconazole کم می‌کند. Phenytoin هم مثل phenobarbital عمل می‌کند.",
+    "en": "NSAIDs: GI ulcers. Diuretics, amphotericin, acetazolamide: hypokalaemia. Antagonises insulin. Phenobarbital speeds, itraconazole slows metabolism. Phenytoin acts like phenobarbital."
+   }
   },
   "Prochlorperazine": {
    "page": 252,
@@ -25137,7 +26613,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "سرکوبگرهای CNS: اثر جمعی. Antacid، kaolin، bismuth جذب را کم می‌کنند. Propranolol: سطح هر دو بالا. Adrenaline: اتساع عروق و تاکیکاردی.",
+    "en": "CNS depressants: additive. Antacids, kaolin, bismuth cut uptake. Propranolol: both levels rise. Adrenaline: vasodilation, tachycardia."
+   }
   },
   "Progesterone": {
    "page": 252,
@@ -25162,7 +26643,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Proligestone": {
    "page": 253,
@@ -25209,7 +26692,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "در دیابتی بهتر است ندهید؛ در پرنده استفاده نشود.",
+    "en": "Best avoided in diabetics; not in birds."
+   },
+   "interactions": null
   },
   "Propentofylline": {
    "page": 253,
@@ -25234,7 +26722,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Propofol": {
    "page": 254,
@@ -25546,7 +27036,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Propranolol": {
    "page": 255,
@@ -25588,7 +27080,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "bradyarrhythmia، CHF حاد یا decompensated (در CHF کنترل‌شده هم بد تحمل می‌شود)؛ همراه alpha-agonist مثل adrenaline ندهید.",
+    "en": "Bradyarrhythmia, acute or decompensated CHF (poorly tolerated even when controlled); not with alpha-agonists such as adrenaline."
+   },
+   "interactions": {
+    "fa": "بیهوشی، phenothiazine، diuretic، diazepam: افت فشار. Calcium-channel blocker و digoxin: برادیکاردی/AV block. Lidocaine: سمیت. Cimetidine سطح را بالا، phenobarbital پایین. تغییر اثر insulin و theophylline. اثر شل‌کننده‌های عضلانی را زیاد می‌کند؛ aluminium hydroxide جذب را کم می‌کند.",
+    "en": "Anaesthetics, phenothiazines, diuretics, diazepam: hypotension. Calcium-channel blockers, digoxin: bradycardia/AV block. Raises lidocaine toxicity. Cimetidine raises, phenobarbital lowers it. Alters insulin and theophylline. Enhances muscle relaxants; aluminium hydroxide cuts uptake."
+   }
   },
   "Proxymetacaine (Proparacaine)": {
    "page": 257,
@@ -25613,7 +27113,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "برای مصرف درمانی استفاده نشود (فقط بی‌حسی تشخیصی/اقدامی).",
+    "en": "Not for therapeutic use."
+   },
+   "interactions": null
   },
   "Pyrantel": {
    "page": 258,
@@ -25723,7 +27228,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "ایمنی در آبستنی و شیردهی ثابت نشده؛ توصیه نمی‌شود.",
+    "en": "Safety unproven in pregnancy and lactation; not advised."
+   },
+   "interactions": {
+    "fa": "با levamisole، piperazine و مهارکننده‌های cholinesterase ندهید؛ با febantel/oxantel سینرژی.",
+    "en": "Not with levamisole, piperazine, cholinesterase inhibitors; synergy with febantel/oxantel."
+   }
   },
   "Pyrimethamine": {
    "page": 259,
@@ -25817,7 +27330,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "Phenytoin و sulphonamide اثر antifolate را زیاد می‌کنند؛ مکمل folate را چند ساعت زودتر بدهید.",
+    "en": "Phenytoin, sulphonamides add antifolate effect; give folate supplements a few hours earlier."
+   }
   },
   "Pyriproxyfen": {
    "page": 259,
@@ -25832,7 +27350,12 @@
       "Environmental product: use as directed by the manufacturer"
      ]
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "مستقیم روی حیوان استفاده نشود.",
+    "en": "Not to be applied directly to animals."
+   },
+   "interactions": null
   },
   "Ranitidine": {
    "page": 261,
@@ -25925,7 +27448,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "Sucralfate بهتر است ۲ ساعت قبل؛ با antacid، digoxin، metoclopramide دو ساعت فاصله.",
+    "en": "Sucralfate preferably 2 h before; space 2 h from antacids, digoxin, metoclopramide."
+   }
   },
   "Rifampin (Rifampicin)": {
    "page": 262,
@@ -26000,7 +27528,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "آبستنی (احتمال تراتوژن)؛ بیماری کبد.",
+    "en": "Pregnancy (possibly teratogenic); liver disease."
+   },
+   "interactions": {
+    "fa": "القاکننده‌ی قوی آنزیم کبد: متابولیسم barbiturate، theophylline، itraconazole زیاد (دوز بیشتر لازم).",
+    "en": "Potent enzyme inducer: speeds barbiturates, theophylline, itraconazole (may need more)."
+   }
   },
   "Rocuronium": {
    "page": 263,
@@ -26051,7 +27587,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "فقط در حیوان کاملاً بیهوش و با امکان تهویه‌ی فشار مثبت.",
+    "en": "Only in an adequately anaesthetised animal with positive pressure ventilation available."
+   },
+   "interactions": {
+    "fa": "بیهوشی استنشاقی، aminoglycoside، clindamycin، lincomycin: بلوک طولانی‌تر.",
+    "en": "Volatile anaesthetics, aminoglycosides, clindamycin, lincomycin prolong the block."
+   }
   },
   "S-Adenosylmethionine (SAMe)": {
    "page": 264,
@@ -26110,7 +27654,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "Tramadol، pethidine، MAOI، SSRI، amitriptyline: اثر serotonergic. دفع paracetamol، diazepam، morphine را زیاد می‌کند.",
+    "en": "Tramadol, pethidine, MAOIs, SSRIs, amitriptyline: serotonergic effects. Speeds paracetamol, diazepam, morphine clearance."
+   }
   },
   "Salbutamol": {
    "page": 264,
@@ -26152,7 +27701,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "با diuretic، digoxin، theophylline و کورتون عوارض بیشتر (انسان).",
+    "en": "More side effects with diuretics, digoxin, theophylline, steroids (humans)."
+   }
   },
   "Selamectin": {
    "page": 265,
@@ -26291,7 +27845,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Serum gonadotrophin (PMSG)": {
    "page": 266,
@@ -26340,7 +27896,9 @@
       "PMSG 50 IU and 25 IU (6 and 4 days before) then two doses of hCG 100 IU, 24 h apart"
      ]
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Sevoflurane": {
    "page": 266,
@@ -26468,7 +28026,12 @@
       "Gas chamber, cane toads: 1.75% caused loss of righting reflex within 15 min in half of them"
      ]
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "Opioid، benzodiazepine، N2O غلظت لازم را کم می‌کنند؛ تقویت شل‌کننده‌های غیردپولاریزان.",
+    "en": "Opioids, benzodiazepines, N2O lower the concentration needed; potentiates non-depolarising relaxants."
+   }
   },
   "Silver sulfadiazine": {
    "page": 268,
@@ -26511,7 +28074,12 @@
       "Apply to wounds keeping the site out of water for 30-60 s"
      ]
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "نوزاد و حیوان آبستن.",
+    "en": "Neonates and pregnant animals."
+   },
+   "interactions": null
   },
   "Silybin (Milk thistle)": {
    "page": 269,
@@ -26553,7 +28121,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "مهار CYP: ممکن است سطح propranolol، verapamil، diazepam، lidocaine، metronidazole، pethidine، theophylline بالا رود.",
+    "en": "CYP inhibitor: may raise propranolol, verapamil, diazepam, lidocaine, metronidazole, pethidine, theophylline."
+   }
   },
   "Sodium bicarbonate": {
    "page": 270,
@@ -26621,7 +28194,15 @@
       "Add powder to aquarium water as needed, monitoring pH"
      ]
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "وقتی دفع CO2 مؤثر نیست (hypoventilation، hypercapnia).",
+    "en": "When CO2 cannot be blown off (hypoventilation, hypercapnia)."
+   },
+   "interactions": {
+    "fa": "با داروها و کلسیم زیادی ناسازگار است؛ مخلوط نکنید. دفع quinidine و sympathomimetic کم و دفع aspirin، phenobarbital، doxycycline زیاد می‌شود.",
+    "en": "Incompatible with many drugs and calcium: do not mix. Slows quinidine and sympathomimetic excretion; speeds aspirin, phenobarbital, doxycycline."
+   }
   },
   "Sodium chloride": {
    "page": 271,
@@ -26710,7 +28291,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "اگر در فیلتر zeolite هست استفاده نکنید (آزادشدن ammonia).",
+    "en": "Not with zeolite filtration (releases ammonia)."
+   },
+   "interactions": null
   },
   "Streptomycin": {
    "page": 273,
@@ -26783,7 +28369,15 @@
       "Do NOT use streptomycin in this species"
      ]
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "در خوکچه، hamster، gerbil، rat، mouse و پرندگان شکاری ممنوع؛ احتیاط در سایر پرندگان.",
+    "en": "Not in guinea pigs, hamsters, gerbils, rats, mice or raptors; caution in other birds."
+   },
+   "interactions": {
+    "fa": "Cephalosporin و cytotoxic: سمیت کلیه؛ furosemide: سمیت گوش. تقویت شل‌کننده‌ها؛ با penicillin سینرژی ولی مخلوط نکنید. اثر neostigmine و pyridostigmine را خنثی می‌کند؛ heparin در سرنگ آن را غیرفعال می‌کند.",
+    "en": "Cephalosporins, cytotoxics: nephrotoxicity; loop diuretics: ototoxicity. Enhances relaxants; synergy with penicillin but do not mix. Opposes neostigmine and pyridostigmine; heparin inactivates it if mixed."
+   }
   },
   "Sucralfate": {
    "page": 274,
@@ -26910,7 +28504,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "زخم سوراخ‌شده.",
+    "en": "Perforated ulcer."
+   },
+   "interactions": {
+    "fa": "جذب H2 blocker، phenytoin، tetracycline (۲ ساعت زودتر بدهید) و به‌ویژه fluoroquinolone و digoxin را کم می‌کند.",
+    "en": "Cuts uptake of H2 blockers, phenytoin, tetracycline (give 2 h before) and markedly fluoroquinolones and digoxin."
+   }
   },
   "Sulfadimethoxine": {
    "page": 275,
@@ -27120,7 +28722,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Sulfasalazine": {
    "page": 275,
@@ -27145,7 +28749,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "جذب digoxin کم؛ ممکن است thyroxine سرم را پایین بیاورد.",
+    "en": "Reduces digoxin uptake; may lower serum thyroxine."
+   }
   },
   "Telmisartan": {
    "page": 277,
@@ -27192,7 +28801,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "ایمنی در مولد، آبستن، شیرده یا نابالغ ثابت نشده.",
+    "en": "Safety unproven in breeding, pregnant, lactating or growing animals."
+   },
+   "interactions": {
+    "fa": "با ACE inhibitor ندهید.",
+    "en": "Not with ACE inhibitors."
+   }
   },
   "Terbinafine": {
    "page": 278,
@@ -27273,7 +28890,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Terbutaline": {
    "page": 278,
@@ -27332,7 +28951,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "Theophylline و کورتون دوز بالا: hypokalaemia. Digitalis و بیهوشی استنشاقی: آریتمی. Beta-blocker اثر را خنثی می‌کند.",
+    "en": "Theophylline, high-dose steroids: hypokalaemia. Digitalis, volatile agents: arrhythmia. Beta-blockers oppose it."
+   }
   },
   "Tetracaine (Amethocaine)": {
    "page": 279,
@@ -27374,7 +28998,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "برای مصرف درمانی استفاده نشود (فقط بی‌حسی تشخیصی/اقدامی).",
+    "en": "Not for therapeutic use."
+   },
+   "interactions": null
   },
   "Tetracosactide (Tetracosactrin, ACTH)": {
    "page": 280,
@@ -27399,7 +29028,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Theophylline": {
    "page": 280,
@@ -27475,7 +29106,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "سابقه‌ی آریتمی یا تشنج.",
+    "en": "History of arrhythmia or seizures."
+   },
+   "interactions": {
+    "fa": "Cimetidine، diltiazem، erythromycin، fluoroquinolone، allopurinol: افزایش سطح. Phenobarbital: کاهش سطح. Beta-blocker: خنثی‌سازی متقابل. Halothane: آریتمی؛ ketamine: تشنج؛ کاهش اثر pancuronium.",
+    "en": "Cimetidine, diltiazem, erythromycin, fluoroquinolones, allopurinol raise levels; phenobarbital lowers them. Mutual antagonism with beta-blockers. Halothane: arrhythmia; ketamine: seizures; less pancuronium effect."
+   }
   },
   "Ticarcillin": {
    "page": 281,
@@ -27557,7 +29196,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "حساسیت به penicillin. به خرگوش، خوکچه، chinchilla، hamster، gerbil و degu ندهید.",
+    "en": "Penicillin allergy. Not in rabbits, guinea pigs, chinchillas, hamsters, gerbils, degus."
+   },
+   "interactions": {
+    "fa": "با aminoglycoside در یک سرنگ نه (غیرفعال‌سازی)؛ در بدن سینرژی دارند.",
+    "en": "Never same syringe as aminoglycosides (inactivation); synergistic in vivo."
+   }
   },
   "Timolol maleate": {
    "page": 282,
@@ -27582,7 +29229,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "نارسایی قلبی کنترل‌نشده و آسم.",
+    "en": "Uncontrolled heart failure, asthma."
+   },
+   "interactions": {
+    "fa": "Beta-blocker خوراکی: عوارض جمعی. Verapamil: برادیکاردی و asystole؛ calcium antagonist و digoxin: AV conduction طولانی.",
+    "en": "Oral beta-blockers: additive. Verapamil: bradycardia, asystole; calcium antagonists, digoxin: slow AV conduction."
+   }
   },
   "Tobramycin": {
    "page": 283,
@@ -27629,7 +29284,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "فرم چشمی در زخم قرنیه ندهید؛ aminoglycoside ممکن است در علف‌خواران کوچک ممنوع باشد.",
+    "en": "No eye product with corneal ulcer; aminoglycosides may be contraindicated in small herbivores."
+   },
+   "interactions": {
+    "fa": "داروهای nephro/oto/neurotoxic (amphotericin B، furosemide) ندهید. با beta-lactam و heparin مخلوط نکنید. تقویت شل‌کننده‌ها.",
+    "en": "Avoid nephro-, oto-, neurotoxics (amphotericin B, furosemide). Do not mix with beta-lactams or heparin. Enhances relaxants."
+   }
   },
   "Tolfenamic acid": {
    "page": 284,
@@ -27659,7 +29322,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "دهیدراتاسیون، hypovolaemia، فشار پایین، بیماری گوارشی یا انعقادی، آبستنی، زیر ۶ هفته.",
+    "en": "Dehydration, hypovolaemia, hypotension, GI or clotting disease, pregnancy, under 6 weeks."
+   },
+   "interactions": {
+    "fa": "تا ۲۴ ساعت با NSAID دیگر یا glucocorticoid ندهید؛ با داروهای nephrotoxic (aminoglycoside) ندهید.",
+    "en": "Not with or within 24 h of other NSAIDs or glucocorticoids; not with nephrotoxic drugs (aminoglycosides)."
+   }
   },
   "Toltrazuril (Triazinone)": {
    "page": 285,
@@ -27735,7 +29406,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Tramadol": {
    "page": 286,
@@ -27941,7 +29614,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "TCA، MAOI، SSRI و برخی opioidها (fentanyl، pethidine، buprenorphine): serotonin syndrome (تشنج و مرگ).",
+    "en": "TCAs, MAOIs, SSRIs and some opioids (fentanyl, pethidine, buprenorphine): serotonin syndrome (seizures, death)."
+   }
   },
   "Travoprost": {
    "page": 287,
@@ -27966,7 +29644,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "uveitis و دررفتگی قدامی عدسی.",
+    "en": "Uveitis, anterior lens luxation."
+   },
+   "interactions": {
+    "fa": "با فرآورده‌های دارای thiomersal استفاده نشود.",
+    "en": "Not with thiomersal-containing products."
+   }
   },
   "Tricaine mesilate (MS-222)": {
    "page": 288,
@@ -28007,7 +29693,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "در این ماهی‌های استوایی استفاده نشود: Mikrogeophagus ramirezi، Balantiocheilos melanopterus، Etroplus suratensis، Melanotaenia maccullochi، Monodactylus argenteus، Phenacogrammus interruptus، Scatophagus argus.",
+    "en": "Not in these tropical fish: Mikrogeophagus ramirezi, Balantiocheilos melanopterus, Etroplus suratensis, Melanotaenia maccullochi, Monodactylus argenteus, Phenacogrammus interruptus, Scatophagus argus."
+   },
+   "interactions": null
   },
   "Trilostane": {
    "page": 289,
@@ -28032,7 +29723,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "نارسایی کلیه یا کبد.",
+    "en": "Renal or hepatic insufficiency."
+   },
+   "interactions": {
+    "fa": "با داروهای سرکوبگر آدرنال (mitotane، itraconazole) ندهید.",
+    "en": "Not with other adrenal suppressants (mitotane, itraconazole)."
+   }
   },
   "Trimethoprim/Sulphonamide": {
    "page": 290,
@@ -28384,7 +30083,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "خشکی چشم (KCS) یا سابقه‌ی واکنش به sulphonamide؛ احتیاط در خزنده‌ی مشکوک به بیماری کلیه.",
+    "en": "KCS or past sulphonamide reaction; care in reptiles with suspected renal disease."
+   },
+   "interactions": {
+    "fa": "Antacid جذب را کم می‌کند؛ اسیدی‌کننده‌ی ادرار: کریستال؛ داروهای دارای procaine اثر را مهار می‌کنند.",
+    "en": "Antacids cut uptake; urinary acidifiers favour crystals; procaine-containing drugs inhibit it."
+   }
   },
   "Tropicamide": {
    "page": 292,
@@ -28474,7 +30181,12 @@
       "Ineffective in birds and reptiles"
      ]
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "گلوکوم.",
+    "en": "Glaucoma."
+   },
+   "interactions": null
   },
   "Tylosin": {
    "page": 292,
@@ -28674,7 +30386,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "در خرگوش، خوکچه، chinchilla، hamster و degu فقط نبولایزر.",
+    "en": "Rabbits, guinea pigs, chinchillas, hamsters, degus: nebulisation only."
+   },
+   "interactions": {
+    "fa": "مستندات کم؛ ظاهراً آنزیم‌های کبدی erythromycin را مهار نمی‌کند.",
+    "en": "Poorly documented; does not seem to inhibit the enzymes erythromycin does."
+   }
   },
   "Ursodeoxycholic acid (UDCA)": {
    "page": 294,
@@ -28704,7 +30424,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "Antacid آلومینیوم‌دار اثر را کم می‌کند.",
+    "en": "Aluminium antacids reduce efficacy."
+   }
   },
   "Vecuronium": {
    "page": 295,
@@ -28734,7 +30459,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "سیستمیک فقط در حیوان کاملاً بیهوش و با امکان تهویه‌ی فشار مثبت.",
+    "en": "Systemically only if adequately anaesthetised with positive pressure ventilation available."
+   },
+   "interactions": {
+    "fa": "بیهوشی استنشاقی، aminoglycoside، clindamycin، lincomycin: بلوک طولانی‌تر.",
+    "en": "Volatile anaesthetics, aminoglycosides, clindamycin, lincomycin prolong the block."
+   }
   },
   "Verapamil": {
    "page": 296,
@@ -28792,7 +30525,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "AV block درجه ۲ یا ۳، فشار پایین، sick sinus، اختلال بطن چپ یا نارسایی قلب.",
+    "en": "2nd/3rd degree AV block, hypotension, sick sinus, LV dysfunction or heart failure."
+   },
+   "interactions": {
+    "fa": "با beta-blocker ندهید. Sodium channel blocker: افت فشار. Vitamin D و کلسیم اثر را کم، cimetidine زیاد می‌کند. سطح digoxin و theophylline بالا؛ تقویت شل‌کننده‌ها.",
+    "en": "Never with beta-blockers. Sodium channel blockers: hypotension. Vitamin D, calcium weaken, cimetidine increases it. Raises digoxin, theophylline; enhances relaxants."
+   }
   },
   "Vincristine": {
    "page": 297,
@@ -28860,7 +30601,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": {
+    "fa": "مهارکننده‌های CYP3A سمیت را زیاد می‌کنند؛ vincristine را ۱۲–۲۴ ساعت پیش از crisantaspase بدهید.",
+    "en": "CYP3A inhibitors raise toxicity; give 12–24 h before crisantaspase."
+   }
   },
   "Virkon S": {
    "page": 298,
@@ -28896,7 +30642,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Vitamin A (Retinol)": {
    "page": 298,
@@ -29075,7 +30823,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "آبستنی.",
+    "en": "Pregnancy."
+   },
+   "interactions": {
+    "fa": "تداخل‌ها زیاد و وابسته به فرآورده؛ سطح ciclosporin را پایش کنید.",
+    "en": "Many, depending on product and route; monitor ciclosporin levels."
+   }
   },
   "Vitamin B complex": {
    "page": 299,
@@ -29190,7 +30946,9 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": null,
+   "interactions": null
   },
   "Vitamin B1 (Thiamine)": {
    "page": 300,
@@ -29283,7 +31041,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "در آبستنی فقط در صورت ضرورت کامل.",
+    "en": "In pregnancy only if essential."
+   },
+   "interactions": {
+    "fa": "ممکن است اثر شل‌کننده‌های عصبی-عضلانی را زیاد کند.",
+    "en": "May enhance neuromuscular blockers."
+   }
   },
   "Vitamin B12 (Cyanocobalamin)": {
    "page": 301,
@@ -29347,7 +31113,12 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "IV ندهید.",
+    "en": "Not IV."
+   },
+   "interactions": null
   },
   "Vitamin C (Ascorbic acid)": {
    "page": 302,
@@ -29473,7 +31244,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "بیماری کبد.",
+    "en": "Liver disease."
+   },
+   "interactions": {
+    "fa": "دوز بالا ادرار را اسیدی می‌کند: دفع برخی داروها بیشتر و اثر aminoglycoside در ادرار کمتر.",
+    "en": "High doses acidify urine: faster loss of some drugs, weaker urinary aminoglycoside effect."
+   }
   },
   "Vitamin D": {
    "page": 303,
@@ -29560,7 +31339,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "hyperphosphataemia، سوءجذب، آبستنی.",
+    "en": "Hyperphosphataemia, malabsorption, pregnancy."
+   },
+   "interactions": {
+    "fa": "کورتون اثر را خنثی، sucralfate جذب را کم، barbiturate متابولیسم را زیاد می‌کند. Antacid Mg/Ca و thiazide: hypercalcaemia (خطر با digoxin و verapamil).",
+    "en": "Steroids oppose it, sucralfate cuts uptake, barbiturates speed metabolism. Mg/Ca antacids, thiazides: hypercalcaemia (risk with digoxin, verapamil)."
+   }
   },
   "Vitamin E (Alpha tocopheryl acetate)": {
    "page": 304,
@@ -29675,7 +31462,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "خطر بالای ترومبوز؛ نوزادان.",
+    "en": "High thrombosis risk; neonates."
+   },
+   "interactions": {
+    "fa": "جذب vitamin A را زیاد می‌کند؛ سطح ciclosporin را پایش کنید.",
+    "en": "Increases vitamin A uptake; monitor ciclosporin levels."
+   }
   },
   "Vitamin K1 (Phytomenadione)": {
    "page": 305,
@@ -29860,7 +31655,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "حتی‌الامکان IV ندهید.",
+    "en": "Avoid IV if possible."
+   },
+   "interactions": {
+    "fa": "Aspirin، chloramphenicol، allopurinol، cimetidine، metronidazole، erythromycin، itraconazole، propranolol و کومارین‌ها اثر را کم می‌کنند؛ روغن معدنی جذب خوراکی را کم می‌کند. Diazoxide و داروهای تیروئید هم اثر را کم می‌کنند.",
+    "en": "Aspirin, chloramphenicol, allopurinol, cimetidine, metronidazole, erythromycin, itraconazole, propranolol, coumarins oppose it; mineral oil cuts oral uptake. Diazoxide and thyroid drugs also oppose it."
+   }
   },
   "Voriconazole": {
    "page": 306,
@@ -29970,7 +31773,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "آبستنی؛ بیماری کبد.",
+    "en": "Pregnancy; liver disease."
+   },
+   "interactions": {
+    "fa": "متابولیسم antihistamine، ضددیابت، ضدتشنج و کورتون را مهار می‌کند؛ سطح ciclosporin، benzodiazepine، vincristine بالا.",
+    "en": "Slows antihistamines, hypoglycaemics, antiepileptics, steroids; raises ciclosporin, benzodiazepines, vincristine."
+   }
   },
   "Xylazine": {
    "page": 308,
@@ -30066,7 +31877,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "بیماری قلبی-عروقی یا سیستمیک، آبستنی (انقباض رحم)، دیابت، نیاز یا دریافت sympathomimetic، وقتی استفراغ ممنوع است؛ در پیر توصیه نمی‌شود.",
+    "en": "Cardiovascular or systemic disease, pregnancy (uterine contraction), diabetes, sympathomimetic use or need, when vomiting is unsafe; not advised in the old."
+   },
+   "interactions": {
+    "fa": "دوز سایر داروهای بیهوشی را بسیار کم می‌کند.",
+    "en": "Greatly lowers the requirement for other anaesthetics."
+   }
   },
   "Zinc salts": {
    "page": 310,
@@ -30091,7 +31910,15 @@
      ],
      "info": []
     }
-   ]
+   ],
+   "contraindications": {
+    "fa": "کمبود مس.",
+    "en": "Copper deficiency."
+   },
+   "interactions": {
+    "fa": "تداخل با آهن و مس (کمبود در مصرف طولانی). جذب tetracycline (۲ ساعت فاصله) و fluoroquinolone کم می‌شود.",
+    "en": "Competes with iron and copper (deficiency with long use). Cuts uptake of tetracycline (2 h apart) and fluoroquinolones."
+   }
   }
  }
 }
