@@ -6,7 +6,7 @@
   <title>VetDose Pro — محاسبه‌گر دوز داروهای دامپزشکی</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='fonts.css') }}"/>
   <link rel="stylesheet" href="{{ url_for('static', filename='tabler-icons.css') }}"/>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=12) }}"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=13) }}"/>
   <!-- PWA -->
   <link rel="manifest" href="/manifest.json"/>
   <meta name="theme-color" content="#2dd4a7"/>
@@ -18,7 +18,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/static/icon_192.png"/>
   <link rel="icon" type="image/png" sizes="512x512" href="/static/icon_512.png"/>
 </head>
-<body data-lang="fa">
+<body data-lang="fa" data-ref="home">
 
 <header class="topbar">
   <div class="brand">
@@ -28,10 +28,30 @@
       <p data-fa="محاسبه‌گر دوز داروهای دامپزشکی" data-en="Veterinary Drug Dosage Calculator">محاسبه‌گر دوز داروهای دامپزشکی</p>
     </div>
   </div>
-  <button id="langToggle" class="lang-toggle">EN / فا</button>
+  <div class="top-actions">
+    <a id="backHome" class="lang-toggle" href="#" data-fa="مرجع‌ها" data-en="References">مرجع‌ها</a>
+    <button id="langToggle" class="lang-toggle">EN / فا</button>
+  </div>
 </header>
 
 <main class="container">
+
+  <!-- ── Home: choose the reference ── -->
+  <section id="refChooser" class="ref-chooser">
+    <h2 data-fa="مرجع را انتخاب کنید" data-en="Choose a reference">مرجع را انتخاب کنید</h2>
+    <a class="card ref-card" href="#plumbs">
+      <span class="ref-icon">🐕🐎</span>
+      <span class="ref-title">Plumb's</span>
+      <span class="ref-sub" data-fa="سگ، گربه، اسب، دام و… — Veterinary Drug Handbook ویرایش دهم" data-en="Dogs, cats, horses, farm animals… — Veterinary Drug Handbook, 10th ed.">سگ، گربه، اسب، دام و… — Veterinary Drug Handbook ویرایش دهم</span>
+    </a>
+    <a class="card ref-card exotic" href="#exotics">
+      <span class="ref-icon">🐇🦜🦎</span>
+      <span class="ref-title">BSAVA Exotic Pets</span>
+      <span class="ref-sub" data-fa="فقط حیوانات اگزوتیک: پستانداران کوچک، پرنده، خزنده، دوزیست، ماهی — ویرایش دهم" data-en="Exotics only: small mammals, birds, reptiles, amphibians, fish — 10th ed.">فقط حیوانات اگزوتیک: پستانداران کوچک، پرنده، خزنده، دوزیست، ماهی — ویرایش دهم</span>
+    </a>
+  </section>
+
+  <p class="dose-warning only-exotics" data-fa="نسخه‌ی آزمایشی: دوزهای این بخش هنوز توسط دامپزشک تأیید نشده‌اند. پیش از تجویز با صفحه‌ی کتاب تطبیق دهید." data-en="Trial version: these doses have not yet been checked by a veterinarian. Verify against the book page before use.">نسخه‌ی آزمایشی: دوزهای این بخش هنوز توسط دامپزشک تأیید نشده‌اند. پیش از تجویز با صفحه‌ی کتاب تطبیق دهید.</p>
 
   <!-- ── Search ── -->
   <section class="card search-card">
@@ -45,7 +65,10 @@
       <button id="clearSearch" class="clear-btn" hidden>&times;</button>
     </div>
     <div id="suggestions" class="suggestions" hidden></div>
-    <p class="hint" data-fa="۵۲۹ داروی مرجع — Plumb's Veterinary Drug Handbook ویرایش دهم"
+    <p class="hint only-exotics" data-fa="۳۰۹ دارو — BSAVA Small Animal Formulary, Part B: Exotic Pets (نام دارو یا نام تجاری)"
+       data-en="309 drugs — BSAVA Small Animal Formulary, Part B: Exotic Pets (drug or trade name)">
+       ۳۰۹ دارو — BSAVA Small Animal Formulary, Part B: Exotic Pets (نام دارو یا نام تجاری)</p>
+    <p class="hint only-plumbs" data-fa="۵۲۹ داروی مرجع — Plumb's Veterinary Drug Handbook ویرایش دهم"
        data-en="529 drugs — Plumb's Veterinary Drug Handbook 10th Edition">
        ۵۲۹ داروی مرجع — Plumb's Veterinary Drug Handbook ویرایش دهم</p>
   </section>
@@ -75,11 +98,17 @@
           <select id="speciesSelect"></select>
         </div>
         <div class="calc-field step">
-          <label for="weightInput" data-fa="وزن (کیلوگرم)" data-en="Weight (kg)">وزن (کیلوگرم)</label>
-          <input type="text" inputmode="decimal" id="weightInput" autocomplete="off" placeholder="0.0"/>
+          <label for="weightInput">
+            <span class="only-plumbs" data-fa="وزن (کیلوگرم)" data-en="Weight (kg)">وزن (کیلوگرم)</span>
+            <span class="only-exotics" data-fa="وزن" data-en="Weight">وزن</span>
+          </label>
+          <div class="input-unit">
+            <input type="text" inputmode="decimal" id="weightInput" autocomplete="off" placeholder="0.0"/>
+            <select id="weightUnit" class="only-exotics" aria-label="weight unit"><option value="kg">kg</option><option value="g">g</option></select>
+          </div>
         </div>
         <div class="calc-field step" id="tumorField" hidden>
-          <label for="tumorInput" data-fa="حجم تومور (سانتی‌متر مکعب)" data-en="Tumour volume (cm³)">حجم تومور (سانتی‌متر مکعب)</label>
+          <label for="tumorInput" id="tumorLabel"></label>
           <input type="text" inputmode="decimal" id="tumorInput" autocomplete="off" placeholder="0.0"/>
         </div>
       </div>
@@ -126,6 +155,7 @@
         </div>
       </div>
       <p class="calc-note" id="formula" hidden></p>
+      <p class="dose-warning" id="smallVolume" hidden data-fa="حجم کمتر از ۰٫۰۱ ml است و دقیق کشیده نمی‌شود؛ دارو را رقیق کنید و غلظت جدید را وارد کنید." data-en="Under 0.01 ml cannot be measured accurately: dilute the drug and enter the new concentration.">حجم کمتر از ۰٫۰۱ ml است و دقیق کشیده نمی‌شود؛ دارو را رقیق کنید و غلظت جدید را وارد کنید.</p>
 
     </div>
 
@@ -157,14 +187,18 @@
     <span data-fa="ساخته و طراحی شده توسط" data-en="Designed & developed by">ساخته و طراحی شده توسط</span>
     <strong data-fa="دکتر مهدیار رمزگویان" data-en="Dr. Mahdiyar Ramzgooyan">دکتر مهدیار رمزگویان</strong>
   </div>
-  <p class="footer-source"
+  <p class="footer-source only-exotics"
+     data-fa="بر اساس BSAVA Small Animal Formulary, Part B: Exotic Pets — ویرایش دهم"
+     data-en="Based on BSAVA Small Animal Formulary, Part B: Exotic Pets — 10th Edition">
+     بر اساس BSAVA Small Animal Formulary, Part B: Exotic Pets — ویرایش دهم</p>
+  <p class="footer-source only-plumbs"
      data-fa="بر اساس مرجع Plumb's Veterinary Drug Handbook — ویرایش دهم"
      data-en="Based on Plumb's Veterinary Drug Handbook — 10th Edition">
      بر اساس مرجع Plumb's Veterinary Drug Handbook — ویرایش دهم</p>
 </footer>
 
-<script src="{{ url_for('static', filename='calc.js', v=11) }}"></script>
-<script src="{{ url_for('static', filename='app.js', v=19) }}"></script>
+<script src="{{ url_for('static', filename='calc.js', v=12) }}"></script>
+<script src="{{ url_for('static', filename='app.js', v=20) }}"></script>
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/sw.js', {scope: '/'});

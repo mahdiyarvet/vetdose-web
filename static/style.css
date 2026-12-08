@@ -275,3 +275,21 @@ body[data-lang="en"] .calc-field.step > label::before, body[data-lang="en"] .cal
 }
 @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
 @media (min-width:561px) { #routeButtons { grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); } }
+
+/* Home: choice of reference, and what belongs to only one of them */
+body:not([data-ref="plumbs"]) .only-plumbs, body:not([data-ref="exotics"]) .only-exotics { display:none !important; }
+body[data-ref="home"] .search-card, body[data-ref="home"] #backHome { display:none; }
+body:not([data-ref="home"]) .ref-chooser { display:none; }
+.top-actions { display:flex; gap:8px; }
+#backHome { text-decoration:none; font-family:inherit; }
+.ref-chooser h2 { text-align:center; font-size:19px; margin:18px 0 18px; }
+.ref-card { display:grid; justify-items:center; text-align:center; gap:6px; padding:28px 20px; text-decoration:none; color:var(--text); transition:.18s; }
+.ref-card:hover, .ref-card:focus-visible { border-color:var(--accent); transform:translateY(-2px); outline:none; }
+.ref-card.exotic:hover, .ref-card.exotic:focus-visible { border-color:var(--blue); }
+.ref-icon { font-size:34px; line-height:1.2; }
+.ref-title { font-size:22px; font-weight:700; font-family:var(--font-en); color:var(--accent-text); }
+.ref-card.exotic .ref-title { color:#8fbcff; }
+.ref-sub { font-size:13px; color:var(--text-soft); }
+.container > .dose-warning { margin:0 0 16px; }
+#weightUnit { width:84px; }
+.calc-field .input-unit #weightUnit { width:84px; }

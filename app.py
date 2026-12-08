@@ -12,6 +12,7 @@ import re
 from flask import Flask, render_template, jsonify
 
 from default_doses import load_default_doses
+from exotic import Reference
 
 app = Flask(__name__)
 
@@ -25,6 +26,9 @@ DOSE_FILES = [os.path.join(BASE_DIR, "data", name)
 
 with open(DATA_PATH, encoding="utf-8") as f:
     DRUGS = json.load(f)
+
+# Second reference (exotic pets), see exotic.py
+EXOTIC = Reference(os.path.join(BASE_DIR, "data", "exotic.json"))
 
 # Persian labels for species
 SPECIES_FA = {
@@ -152,6 +156,19 @@ def api_drug(name):
         "adverse": d.get("adverse"),
         "precautions": d.get("precautions"),
     })
+
+
+@app.route("/api/exotic/drugs")
+def api_exotic_drugs():
+    return jsonify(EXOTIC.index)
+
+
+@app.route("/api/exotic/drug/<path:name>")
+def api_exotic_drug(name):
+    drug = EXOTIC.drug(name)
+    if drug is None:
+        return jsonify({"error": "not found"}), 404
+    return jsonify(drug)
 
 
 if __name__ == "__main__":

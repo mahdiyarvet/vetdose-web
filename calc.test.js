@@ -129,3 +129,25 @@ test("a dose per cm3 of tumour uses the tumour volume, not the weight", () => {
   assert.strictEqual(calculate({ tumor: "abc", low: 1, high: 1, doseUnit: "mg", basis: "cm3" }).error, "tumor");
   assert.strictEqual(calculate({ tumor: "5000", low: 1, high: 1, doseUnit: "mg", basis: "cm3" }).error, "tumor");
 });
+
+test("exotic bases: water, solution, food, surface area", () => {
+  const per = (basis, quantity, extra = {}) => calc({ basis, quantity, low: 20, high: 20, ...extra });
+  assert.strictEqual(per("litre", "4", { conc: "10", concUnit: "mg/ml" }).total, "80 mg");
+  assert.strictEqual(per("litre", "4", { conc: "10", concUnit: "mg/ml" }).volume, "8 ml");
+  assert.strictEqual(per("ml", "10").total, "200 mg");
+  assert.strictEqual(per("food", "0.5").total, "10 mg");
+  assert.strictEqual(per("bsa", "0.1", { species: "Ferrets" }).total, "2 mg");
+  assert.deepStrictEqual(per("litre", ""), {});
+  assert.strictEqual(per("litre", "abc").error, "quantity");
+  assert.deepStrictEqual(calc({ basis: "prep" }), {});
+});
+
+test("mmol only with mmol/ml", () => {
+  assert.strictEqual(calc({ low: 1, high: 1, doseUnit: "mmol", conc: "2", concUnit: "mmol/ml" }).volume, "10 ml");
+  assert.strictEqual(calc({ doseUnit: "mmol", concUnit: "mg/ml" }).error, "conc_unit");
+  assert.strictEqual(calc({ concUnit: "mmol/ml" }).error, "conc_unit");
+});
+
+test("a very small volume is reported for the warning", () => {
+  assert.ok(calc({ weight: "0.03", low: 0.5, high: 0.5, conc: "5", concUnit: "mg/ml" }).smallest < 0.01);
+});
