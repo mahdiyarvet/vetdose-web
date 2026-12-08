@@ -198,7 +198,7 @@ body:not([data-lang="en"]) .dose-amount { text-align:right; }
 
 /* Drug header */
 .drug-header-card { border-inline-start:4px solid var(--accent); }
-#drugName { font-size:28px; letter-spacing:.2px; }
+#drugName { font-size:28px; letter-spacing:.2px; overflow-wrap:anywhere; }
 .drug-class { display:inline-block; margin-top:8px; padding:3px 12px; border-radius:999px; background:var(--accent-soft); font-size:12.5px; }
 
 /* Calculator steps: round numbered badges */
@@ -221,7 +221,7 @@ body[data-lang="en"] .calc-field.step > label::before, body[data-lang="en"] .cal
 #weightInput { font-size:20px; font-weight:600; }
 
 /* Routes: tinted tiles with an icon medallion */
-#routeButtons { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+#routeButtons { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
 .route-btn { --rc:154,167,180; display:grid; grid-template-columns:auto 1fr; grid-template-rows:auto auto; column-gap:11px; align-items:center; text-align:start;
   padding:11px 13px; border-radius:14px; border:1.5px solid rgba(var(--rc),.28); background:rgba(var(--rc),.07); color:var(--text); transition:.16s; }
 .route-btn:hover { background:rgba(var(--rc),.14); transform:translateY(-1px); }
@@ -270,8 +270,12 @@ body[data-lang="en"] .calc-field.step > label::before, body[data-lang="en"] .cal
 .empty-state .ti { display:grid; margin-inline:auto; place-items:center; width:84px; height:84px; border-radius:50%; background:radial-gradient(circle,#123d33,#0f2a24); box-shadow:0 0 0 8px rgba(45,212,167,.07); margin-bottom:18px; }
 
 @media (max-width:560px) {
-  #routeButtons { grid-template-columns:1fr 1fr; }
+  #routeButtons { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .route-btn { column-gap:8px; padding:10px 9px; min-width:0; }
+  .route-btn .ti { width:30px; height:30px; font-size:17px; }
+  .route-btn .route-name { overflow-wrap:anywhere; }
   .result-item.blue .result-value { font-size:40px; }
+  #drugName { font-size:22px; }
 }
 @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
 @media (min-width:561px) { #routeButtons { grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); } }

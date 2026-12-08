@@ -74,6 +74,22 @@ class ExoticTests(unittest.TestCase):
         self.assertTrue(any("Giardiasis" in d["note"]
                             for d in self.doses("Fenbendazole", "Birds")))
 
+    def test_dangers_printed_above_the_doses_are_shown(self):
+        def warned(drug):
+            return " ".join(w["en"] for w in EXOTIC.drugs[drug]["warnings"])
+
+        self.assertIn("mortality", warned("Fenbendazole"))
+        self.assertIn("ventilation", warned("Alfentanil"))
+        self.assertIn("Never give IV", warned("Bupivacaine"))
+        self.assertIn("corticosteroids", warned("Meloxicam"))
+        self.assertIn("furosemide", warned("Gentamicin"))
+        self.assertIn("rabbits", warned("Dexamethasone"))
+        pigeon = self.doses("Fenbendazole", "Pigeons")[1]
+        self.assertIn("mortality", pigeon["note"])
+        self.assertEqual(pigeon["tag"], "warning")
+        for name, drug in EXOTIC.drugs.items():
+            self.assertTrue(all(w["fa"] and w["en"] for w in drug["warnings"]), name)
+
     def test_safety_warnings_are_served_in_both_languages(self):
         data = self.client.get("/api/exotic/drug/Fipronil").get_json()
         warning = data["species"][0]["warnings"][0]

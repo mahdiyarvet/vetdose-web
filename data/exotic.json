@@ -822,7 +822,12 @@
   "Acetic acid": {
    "page": 3,
    "aka": "",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "ممکن است برای ماهی‌های گرمسیری کوچک سمی باشد.",
+     "en": "May be toxic to small tropical fish."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -1321,7 +1326,12 @@
   "Aglepristone": {
    "page": 7,
    "aka": "Alizin",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "خطر برای زنان باردار یا در آستانه‌ی بارداری (تماس یا تزریق اتفاقی).",
+     "en": "Hazard to women who are or may become pregnant."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -1930,7 +1940,16 @@
   "Alfentanil": {
    "page": 10,
    "aka": "Rapifen",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "فقط وقتی امکان تهویه با فشار مثبت دارید (آپنه محتمل است). تزریق سریع IV: برادی‌کاردی شدید یا آسیستول.",
+     "en": "Only with positive-pressure ventilation available (apnoea likely). Rapid IV: severe bradycardia or asystole."
+    },
+    {
+     "fa": "خرگوش: همراه با midazolam و medetomidine تشنج گزارش شده.",
+     "en": "Rabbits: seizures reported with midazolam + medetomidine + alfentanil."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -1955,7 +1974,12 @@
   "Allopurinol": {
    "page": 11,
    "aka": "Zyloric",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "Red-tailed hawk: دوزهای 50 و 100 mg/kg سمی بوده و نارسایی کلیه داده.",
+     "en": "Red-tailed hawks: 50 and 100 mg/kg were toxic (renal failure)."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -2238,6 +2262,10 @@
     {
      "fa": "در خرگوش و گیاه‌خواران کوچک خوراکی ندهید (انتروتوکسمی).",
      "en": "Do not give orally to rabbits or small herbivores (enterotoxaemia)."
+    },
+    {
+     "fa": "آمینوگلیکوزید: نفروتوکسیک و اتوتوکسیک؛ در نارسایی کلیه پرهیز، با فوروزماید یا آمفوتریسین ندهید، در پرندگان با احتیاط.",
+     "en": "Aminoglycoside: nephro- and ototoxic; avoid in renal impairment, not with furosemide or amphotericin, care in birds."
     }
    ],
    "info": [],
@@ -3094,7 +3122,12 @@
   "Amphotericin B": {
    "page": 20,
    "aka": "Abelcet, AmBisome, Amphocil, Fungizone",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "پرندگان: مصرف سیستمیک سمی است (مایعات و پایش). در نارسایی کلیه یا کبد ندهید. برای نوزاد Alytes muletensis در 8 µg/ml سمی است.",
+     "en": "Toxic to birds systemically (fluids, monitor). Not in renal or hepatic failure. Acutely toxic to Alytes muletensis tadpoles at 8 µg/ml."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -3323,8 +3356,8 @@
        "rate": "",
        "route": "In water",
        "frequency": "unstated",
-       "note": "Batrachochytrium dendrobatidis sporangia and zoospores; for 48 h",
-       "tag": ""
+       "note": "Batrachochytrium dendrobatidis sporangia and zoospores; for 48 h; toxic to Alytes muletensis tadpoles at 8 µg/ml",
+       "tag": "warning"
       }
      ],
      "info": []
@@ -4020,7 +4053,12 @@
   "Atracurium": {
    "page": 28,
    "aka": "Tracrium",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "فقط در حیوان کاملاً بیهوش و با امکان تهویه با فشار مثبت (مصرف سیستمیک).",
+     "en": "Systemic use only in an adequately anaesthetised animal with positive-pressure ventilation available."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -4318,7 +4356,12 @@
   "Azathioprine": {
    "page": 30,
    "aka": "Azathioprine, Imuran",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "داروی سیتوتوکسیک: خطر برای انسان؛ آماده‌سازی و تزریق فقط با حفاظت کامل.",
+     "en": "Cytotoxic: human hazard; prepare and give only with full protection."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -4584,7 +4627,12 @@
   "Benazepril": {
    "page": 34,
    "aka": "Benefortin, Cardalis, Fortekor, Nelio, Prilben, Vetpril",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "خرگوش: ممکن است ازوتمی و افت فشار بدهد؛ از دوز پایین شروع کنید.",
+     "en": "Rabbits: may cause azotaemia and hypotension; start low."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -4781,6 +4829,10 @@
     {
      "fa": "در پرندگان توصیه نمی‌شود.",
      "en": "Not recommended in birds."
+    },
+    {
+     "fa": "کورتیکواستروئید: خرگوش حتی با یک دوز کم ممکن است عارضه‌ی شدید بدهد؛ فرت مستعد زخم گوارشی؛ در پرندگان سرکوب ایمنی و آسیب کبد. با NSAID ندهید.",
+     "en": "Corticosteroid: severe reactions in rabbits even from one small dose; ferrets prone to GI ulcers; immunosuppression and liver damage in birds. Not with NSAIDs."
     }
    ],
    "info": [],
@@ -5015,7 +5067,12 @@
   "Budesonide": {
    "page": 41,
    "aka": "Budenofalk, Budenofalk Rectal Foam, Entocort, Pulmicort",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "خرگوش: می‌تواند سرکوب شدید ایمنی بدهد.",
+     "en": "Rabbits: can cause severe immunosuppression."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -5040,7 +5097,12 @@
   "Bupivacaine": {
    "page": 42,
    "aka": "Marcain, Sensorcaine",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "هرگز IV تزریق نکنید.",
+     "en": "Never give IV."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -5494,7 +5556,12 @@
   "Buserelin": {
    "page": 45,
    "aka": "Receptal",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "زنان باردار این دارو را تزریق نکنند.",
+     "en": "Pregnant women must not administer it."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -5994,7 +6061,12 @@
   "Calcium salts": {
    "page": 50,
    "aka": "Zolcal D, Many cattle preparations, e.g. Calcibor. Minor component of Aqupharm No. 9 and No. 11. Several generic formulations",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "تزریق سریع: آریتمی و ایست قلبی. IV در خزنده یا پرنده‌ی دهیدراته با احتیاط (نقرس).",
+     "en": "Rapid injection: arrhythmia and cardiac arrest. Care with IV in dehydrated reptiles and birds (gout)."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -6254,7 +6326,12 @@
   "Carboplatin": {
    "page": 53,
    "aka": "Carboplatin, Paraplatin",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "داروی سیتوتوکسیک: خطر برای انسان؛ آماده‌سازی و تزریق فقط با حفاظت کامل.",
+     "en": "Cytotoxic: human hazard; prepare and give only with full protection."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -6375,6 +6452,10 @@
     {
      "fa": "در کرکس‌ها با احتیاط.",
      "en": "Caution in vultures."
+    },
+    {
+     "fa": "NSAID: هم‌زمان (یا با فاصله‌ی کمتر از ۲۴ ساعت) با کورتیکواستروئید یا NSAID دیگر ندهید. در دهیدراتاسیون، هیپوتانسیون، بیماری کلیه یا گوارش و آبستنی پرهیز.",
+     "en": "NSAID: not with, or within 24 h of, corticosteroids or another NSAID. Avoid in dehydration, hypotension, renal or GI disease and pregnancy."
     }
    ],
    "info": [],
@@ -7414,6 +7495,10 @@
     {
      "fa": "پروتکل شیمی‌درمانی فرت در Appendix کتاب است (هنوز در برنامه نیست).",
      "en": "Ferret chemotherapy protocols are in the book appendix (not yet in the app)."
+    },
+    {
+     "fa": "داروی سیتوتوکسیک: خطر برای انسان؛ آماده‌سازی و تزریق فقط با حفاظت کامل.",
+     "en": "Cytotoxic: human hazard; prepare and give only with full protection."
     }
    ],
    "info": [],
@@ -8318,6 +8403,13 @@
       }
      ],
      "info": []
+    },
+    {
+     "key": "Raptors",
+     "doses": [],
+     "info": [
+      "Harris' hawk: parrot doses were toxic; about 5 mg/kg kept levels without toxicity"
+     ]
     }
    ]
   },
@@ -9390,6 +9482,10 @@
     {
      "fa": "در خرگوش، گیاه‌خواران کوچک، همستر و جربیل پرهیز کنید.",
      "en": "Avoid in rabbits, small herbivores, hamsters and gerbils."
+    },
+    {
+     "fa": "پرندگان: هم‌زمان با allopurinol ندهید.",
+     "en": "Birds: do not give with allopurinol."
     }
    ],
    "info": [],
@@ -9529,7 +9625,12 @@
   "Colchicine": {
    "page": 85,
    "aka": "Colchicine",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "overdose می‌تواند کشنده باشد.",
+     "en": "Overdose can be fatal."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -9636,6 +9737,10 @@
     {
      "fa": "پروتکل شیمی‌درمانی فرت در Appendix کتاب است (هنوز در برنامه نیست).",
      "en": "Ferret chemotherapy protocols are in the book appendix (not yet in the app)."
+    },
+    {
+     "fa": "داروی سیتوتوکسیک: خطر برای انسان؛ آماده‌سازی و تزریق فقط با حفاظت کامل.",
+     "en": "Cytotoxic: human hazard; prepare and give only with full protection."
     }
    ],
    "info": [],
@@ -9683,6 +9788,10 @@
     {
      "fa": "پروتکل شیمی‌درمانی فرت در Appendix کتاب است (هنوز در برنامه نیست).",
      "en": "Ferret chemotherapy protocols are in the book appendix (not yet in the app)."
+    },
+    {
+     "fa": "داروی سیتوتوکسیک: خطر برای انسان؛ آماده‌سازی و تزریق فقط با حفاظت کامل.",
+     "en": "Cytotoxic: human hazard; prepare and give only with full protection."
     }
    ],
    "info": [],
@@ -9816,6 +9925,10 @@
     {
      "fa": "پروتکل شیمی‌درمانی فرت در Appendix کتاب است (هنوز در برنامه نیست).",
      "en": "Ferret chemotherapy protocols are in the book appendix (not yet in the app)."
+    },
+    {
+     "fa": "داروی سیتوتوکسیک: خطر برای انسان؛ آماده‌سازی و تزریق فقط با حفاظت کامل.",
+     "en": "Cytotoxic: human hazard; prepare and give only with full protection."
     }
    ],
    "info": [],
@@ -9931,7 +10044,12 @@
   "Deslorelin": {
    "page": 93,
    "aka": "Suprelorin",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "زنان باردار این دارو را تزریق نکنند.",
+     "en": "Pregnant women must not administer it."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -10041,7 +10159,12 @@
   "Dexamethasone": {
    "page": 95,
    "aka": "Aurizon, Dexadreson, Dexafort, Dexa-ject, Rapidexon, Voren, Dexamethasone, Maxidex, Maxitrol",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "کورتیکواستروئید: خرگوش حتی با یک دوز کم ممکن است عارضه‌ی شدید بدهد؛ فرت مستعد زخم گوارشی؛ در پرندگان سرکوب ایمنی و آسیب کبد. با NSAID ندهید.",
+     "en": "Corticosteroid: severe reactions in rabbits even from one small dose; ferrets prone to GI ulcers; immunosuppression and liver damage in birds. Not with NSAIDs."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -10399,6 +10522,10 @@
     {
      "fa": "برای آرام‌بخشی معمولاً ترکیبی داده می‌شود؛ پروتکل‌ها در Appendix کتاب است (هنوز در برنامه نیست).",
      "en": "For sedation usually given in combination: see the protocols in the book appendix (not yet in the app)."
+    },
+    {
+     "fa": "IV را آهسته بدهید.",
+     "en": "Give IV slowly."
     }
    ],
    "info": [],
@@ -10614,7 +10741,13 @@
        "frequency": "once",
        "note": "Epileptic seizures",
        "tag": ""
-      },
+      }
+     ],
+     "info": []
+    },
+    {
+     "key": "Raptors",
+     "doses": [
       {
        "low": 0.2,
        "high": 0.2,
@@ -10992,8 +11125,12 @@
    "aka": "Enzaprost, Lutalyse",
    "warnings": [
     {
-     "fa": "در پرنده فقط وقتی اسفنکتر رحمی-واژنی باز است.",
-     "en": "Birds: only if the uterovaginal sphincter is dilated."
+     "fa": "پرنده: فقط وقتی اسفنکتر رحمی-واژنی باز است؛ عوارض شدید گزارش شده.",
+     "en": "Birds: only if the uterovaginal sphincter is dilated; severe adverse effects reported."
+    },
+    {
+     "fa": "زنان باردار و افراد مبتلا به آسم به دارو دست نزنند.",
+     "en": "Pregnant women and asthmatics should not handle it."
     }
    ],
    "info": [],
@@ -11037,7 +11174,12 @@
   "Dinoprostone (Prostaglandin E2)": {
    "page": 107,
    "aka": "Prostin E2",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "زنان باردار و افراد مبتلا به آسم به دارو دست نزنند.",
+     "en": "Pregnant women and asthmatics should not handle it."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -11238,7 +11380,12 @@
   "Dopamine": {
    "page": 108,
    "aka": "Dopamine",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "نشت دارو بیرون از رگ باعث نکروز بافت می‌شود.",
+     "en": "Extravasation causes tissue necrosis."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -11625,6 +11772,14 @@
     {
      "fa": "پروتکل شیمی‌درمانی فرت در Appendix کتاب است (هنوز در برنامه نیست).",
      "en": "Ferret chemotherapy protocols are in the book appendix (not yet in the app)."
+    },
+    {
+     "fa": "داروی سیتوتوکسیک: خطر برای انسان؛ آماده‌سازی و تزریق فقط با حفاظت کامل.",
+     "en": "Cytotoxic: human hazard; prepare and give only with full protection."
+    },
+    {
+     "fa": "نشت بیرون از رگ زخم و نکروز شدید می‌دهد.",
+     "en": "Extravasation causes severe ulceration and necrosis."
     }
    ],
    "info": [],
@@ -12153,7 +12308,12 @@
   "Emodepside": {
    "page": 117,
    "aka": "Profender",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "زنان در سن باروری بدون دستکش تماس نداشته باشند.",
+     "en": "Women of child-bearing age: avoid contact or wear gloves."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -12195,7 +12355,12 @@
   "Enalapril": {
    "page": 118,
    "aka": "Enacard",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "خرگوش: ممکن است ازوتمی و افت فشار بدهد؛ از دوز پایین شروع کنید.",
+     "en": "Rabbits: may cause azotaemia and hypotension; start low."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -12407,8 +12572,8 @@
    "aka": "Baytril, Enrobactin, Enrocare, Enrotab, Enrotron, Enrox, Enroxil, Floxabactin, Floxibac, Powerflox, Quinoflox, Xeden, Zobuxa",
    "warnings": [
     {
-     "fa": "در پستانداران کوچکِ در حال رشد با احتیاط (غضروف).",
-     "en": "Caution in growing small mammals (cartilage)."
+     "fa": "پستاندار کوچک در حال رشد: آسیب غضروف؛ نوزاد کبوتر: آسیب مفصل با دوز بالا. تزریق IM می‌تواند نکروز عضله بدهد.",
+     "en": "Growing small mammals: cartilage damage; nestling pigeons: joint lesions at high doses. IM injection can cause muscle necrosis."
     }
    ],
    "info": [],
@@ -13126,7 +13291,12 @@
   "Eugenol (Isoeugenol, Oil of clove)": {
    "page": 124,
    "aka": "Koi calm",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "در برخی ماهی‌های دریایی گرمسیری (tang، surgeonfish) مرگ گزارش شده.",
+     "en": "Deaths reported in some tropical marine fish (tangs, surgeonfish)."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -13350,7 +13520,16 @@
   "Fenbendazole": {
    "page": 127,
    "aka": "Bob Martin Easy to Use Wormer, Granofen, Lapizole, Panacur, Zerofen",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "کبوتر و قمری: با 20 mg/kg سه روز پیاپی مرگ ۵۰٪ گزارش شده. کرکس، لک‌لک و برخی پرندگان شکاری حساس‌اند (مرگ گزارش شده).",
+     "en": "Pigeons and doves: 50% mortality reported at 20 mg/kg for 3 days. Vultures, storks and some raptors are sensitive (deaths reported)."
+    },
+    {
+     "fa": "خزنده‌ی مشکوک به سپتی‌سمی ندهید؛ در Testudo hermanni لکوپنی شدید گزارش شده. برخی ماهی‌ها (مثل discus) به حمام واکنش بد دارند.",
+     "en": "Not for possibly septicaemic reptiles; severe leucopenia reported in Testudo hermanni. Some fish (e.g. discus) react to the bath."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -13527,8 +13706,8 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "for 3 days, repeat after 2 weeks",
-       "tag": ""
+       "note": "for 3 days, repeat after 2 weeks; 50% mortality reported in pigeons at 20 mg/kg for 3 days",
+       "tag": "warning"
       }
      ],
      "info": []
@@ -13622,7 +13801,12 @@
   "Fentanyl": {
    "page": 129,
    "aka": "Fentadon, Durogesic, Fentanyl, Fentora, Sublimaze",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "IV را آهسته بدهید؛ تزریق سریع می‌تواند برادی‌کاردی شدید یا آسیستول بدهد.",
+     "en": "Give IV slowly: rapid injection can cause severe bradycardia or asystole."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -13847,6 +14031,10 @@
     {
      "fa": "در فرت مولد استفاده نکنید.",
      "en": "Not for breeding ferrets."
+    },
+    {
+     "fa": "زنان در سن باروری بدون دستکش تماس نداشته باشند.",
+     "en": "Women of child-bearing age: avoid contact or wear gloves."
     }
    ],
    "info": [],
@@ -13875,8 +14063,8 @@
    "aka": "Amflee Combo Spot-on Solution for Cats and Ferrets, Bob Martin Clear Plus Spot-on Solution for Cats and Ferrets, Certifect, Effipro, Eliminall, Felevox, Fiproclear Combo Spot-on Solution, Fipronil, Fiprospot, Fleanil Duo Spot-on Solution for Cats and Ferrets, Frontline Combo Spot On Cat, Frontline Plus Spot On Cat, Fyperix Combo Spot-on Solution for Cats and Ferrets, PrestiGon Combo Spot-on Solution for Cats and Ferrets",
    "warnings": [
     {
-     "fa": "در خرگوش هرگز استفاده نکنید؛ در خزندگان با احتیاط.",
-     "en": "Never use in rabbits; caution in reptiles."
+     "fa": "خرگوش: هرگز. خزندگان کوچک، جوان، بیمار یا تازه پوست‌انداخته: خطر مسمومیت. اسپری الکلی در پرنده با احتیاط.",
+     "en": "Never in rabbits. Small, young, sick or freshly shed reptiles: toxicity risk. Care with alcohol spray on birds."
     }
    ],
    "info": [],
@@ -14964,6 +15152,10 @@
     {
      "fa": "در خرگوش و گیاه‌خواران کوچک خوراکی ندهید (انتروتوکسمی).",
      "en": "Do not give orally to rabbits or small herbivores (enterotoxaemia)."
+    },
+    {
+     "fa": "آمینوگلیکوزید: نفروتوکسیک و اتوتوکسیک؛ در نارسایی کلیه پرهیز، با فوروزماید یا آمفوتریسین ندهید، در پرندگان با احتیاط.",
+     "en": "Aminoglycoside: nephro- and ototoxic; avoid in renal impairment, not with furosemide or amphotericin, care in birds."
     }
    ],
    "info": [],
@@ -15859,7 +16051,12 @@
   "Hydrocortisone": {
    "page": 158,
    "aka": "Efcortesol, Solu-cortef",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "کورتیکواستروئید: خرگوش حتی با یک دوز کم ممکن است عارضه‌ی شدید بدهد؛ فرت مستعد زخم گوارشی؛ در پرندگان سرکوب ایمنی و آسیب کبد. با NSAID ندهید.",
+     "en": "Corticosteroid: severe reactions in rabbits even from one small dose; ferrets prone to GI ulcers; immunosuppression and liver damage in birds. Not with NSAIDs."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -16396,6 +16593,10 @@
     {
      "fa": "در خرگوش و لاک‌پشت القا با ماسک/گاز انجام ندهید.",
      "en": "Avoid gas induction in rabbits and chelonians."
+    },
+    {
+     "fa": "ژل موضعی ایزوفلوران در American green tree frog با مرگ همراه بوده؛ استفاده نکنید.",
+     "en": "Topical isoflurane jelly has caused deaths in American green tree frogs: do not use in them."
     }
    ],
    "info": [],
@@ -16707,8 +16908,8 @@
        "rate": "",
        "route": "Topical",
        "frequency": "unstated",
-       "note": "Gel mix (3 ml isoflurane + 3.5 ml KY + 1.5 ml water), = 0.025-0.035 ml/g",
-       "tag": ""
+       "note": "Gel mix (3 ml isoflurane + 3.5 ml KY + 1.5 ml water), = 0.025-0.035 ml/g; deaths in American green tree frogs",
+       "tag": "warning"
       }
      ],
      "info": []
@@ -16746,7 +16947,12 @@
   "Itraconazole": {
    "page": 168,
    "aka": "Fungitraxx, Itrafungol, Sporanox",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "پرندگان: حاشیه‌ی ایمنی باریک؛ با استفراغ یا بی‌اشتهایی قطع کنید. در Grey parrot پرهیز کنید.",
+     "en": "Birds: narrow safety margin, stop if vomiting or anorexia. Avoid in grey parrots."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -17028,8 +17234,8 @@
    "aka": "Alstomec, Animec, Bimectin, Ivomec, Panomec, Qualimec, Qualimintic, Virbamec, Xeno 450, Xeno 50-mini, Xeno 200 spray",
    "warnings": [
     {
-     "fa": "در لاک‌پشت‌ها و ماهی استفاده نکنید؛ در مار ایندیگو و اسکینک با احتیاط.",
-     "en": "Do not use in chelonians or fish; caution in indigo snakes and skinks."
+     "fa": "در لاک‌پشت‌ها و ماهی ندهید؛ در مار ایندیگو و اسکینک هم توصیه نمی‌شود.",
+     "en": "Do not use in chelonians or fish; not recommended in indigo snakes or skinks."
     }
    ],
    "info": [],
@@ -17373,7 +17579,12 @@
   "Kaolin": {
    "page": 171,
    "aka": "Kaogel VP, Prokolin",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "در خرگوش، خوکچه هندی و چینچیلا توصیه نمی‌شود (کاهش حرکت روده).",
+     "en": "Not advised in rabbits, guinea pigs or chinchillas (reduces gut motility)."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -17774,6 +17985,10 @@
     {
      "fa": "در کرکس‌ها استفاده نکنید.",
      "en": "Do not use in vultures."
+    },
+    {
+     "fa": "NSAID: هم‌زمان (یا با فاصله‌ی کمتر از ۲۴ ساعت) با کورتیکواستروئید یا NSAID دیگر ندهید. در دهیدراتاسیون، هیپوتانسیون، بیماری کلیه یا گوارش و آبستنی پرهیز.",
+     "en": "NSAID: not with, or within 24 h of, corticosteroids or another NSAID. Avoid in dehydration, hypotension, renal or GI disease and pregnancy."
     }
    ],
    "info": [],
@@ -18516,6 +18731,10 @@
     {
      "fa": "در خرگوش، گیاه‌خواران و همستر استفاده نکنید (انتروتوکسمی کشنده).",
      "en": "Do not use in rabbits, herbivores or hamsters (fatal enterotoxaemia)."
+    },
+    {
+     "fa": "IV سریع ندهید (کلاپس). در خزندگان ممکن است نفروتوکسیک باشد.",
+     "en": "No rapid IV (collapse). May be nephrotoxic in reptiles."
     }
    ],
    "info": [],
@@ -18631,6 +18850,10 @@
     {
      "fa": "پروتکل شیمی‌درمانی فرت در Appendix کتاب است (هنوز در برنامه نیست).",
      "en": "Ferret chemotherapy protocols are in the book appendix (not yet in the app)."
+    },
+    {
+     "fa": "داروی سیتوتوکسیک: خطر برای انسان؛ آماده‌سازی و تزریق فقط با حفاظت کامل.",
+     "en": "Cytotoxic: human hazard; prepare and give only with full protection."
     }
    ],
    "info": [],
@@ -18657,7 +18880,12 @@
   "Loperamide": {
    "page": 184,
    "aka": "Diareze, Imodium, Norimode",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "خرگوش: کوتاه‌ترین مدت ممکن (خطر ایستایی گوارش).",
+     "en": "Rabbits: shortest possible course (risk of GI stasis)."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -19263,7 +19491,12 @@
   "Medroxyprogesterone": {
    "page": 193,
    "aka": "Depo-Provera, Provera",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "پرندگان: عوارض زیاد (آسیب کبد، چاقی، دیابت)؛ کتاب توصیه نمی‌کند.",
+     "en": "Birds: many side effects (liver damage, obesity, diabetes); not recommended."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -19358,7 +19591,12 @@
   "Meloxicam": {
    "page": 194,
    "aka": "Inflacam, Loxicom, Meloxidyl, Meloxivet, Metacam, Rheumocam",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "NSAID: هم‌زمان (یا با فاصله‌ی کمتر از ۲۴ ساعت) با کورتیکواستروئید یا NSAID دیگر ندهید. در دهیدراتاسیون، هیپوتانسیون، بیماری کلیه یا گوارش و آبستنی پرهیز.",
+     "en": "NSAID: not with, or within 24 h of, corticosteroids or another NSAID. Avoid in dehydration, hypotension, renal or GI disease and pregnancy."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -19626,7 +19864,12 @@
   "Mepivacaine": {
    "page": 195,
    "aka": "Intra-epicaine",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "هرگز IV تزریق نکنید (تشنج یا ایست قلبی).",
+     "en": "Never inject IV (convulsions or cardiac arrest)."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -19742,6 +19985,10 @@
     {
      "fa": "پروتکل شیمی‌درمانی فرت در Appendix کتاب است (هنوز در برنامه نیست).",
      "en": "Ferret chemotherapy protocols are in the book appendix (not yet in the app)."
+    },
+    {
+     "fa": "داروی سیتوتوکسیک: خطر برای انسان؛ آماده‌سازی و تزریق فقط با حفاظت کامل.",
+     "en": "Cytotoxic: human hazard; prepare and give only with full protection."
     }
    ],
    "info": [],
@@ -19768,7 +20015,12 @@
   "Methylthioninium chloride": {
    "page": 200,
    "aka": "Methylthioninium chloride",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "برای برخی ماهی‌های بدون فلس، گیاهان و باکتری فیلتر سمی است.",
+     "en": "Toxic to some scaleless fish, plants and filter bacteria."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -19939,8 +20191,8 @@
    "aka": "Eradia, Metrobactin, Stomorgyl, Flagyl, Metrolyl, Metronidazole",
    "warnings": [
     {
-     "fa": "در مار ایندیگو، کینگ اسنیک و پرندگان خیلی کوچک پرهیز کنید.",
-     "en": "Avoid in indigo snakes, king snakes and very small birds."
+     "fa": "مار ایندیگو، کینگ اسنیک و پرندگان خیلی کوچک (مثل zebra finch): ندهید. مسمومیت مار زنگی با دوز بالا و نارسایی کبد در چینچیلا گزارش شده.",
+     "en": "Do not give to indigo or king snakes or very small birds (e.g. zebra finches). Toxicity in rattlesnakes at high doses; liver failure reported in chinchillas."
     }
    ],
    "info": [],
@@ -20766,7 +21018,12 @@
   "Misoprostol": {
    "page": 207,
    "aka": "Cytotec",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "خطر برای زنان باردار یا در آستانه‌ی بارداری (تماس یا تزریق اتفاقی).",
+     "en": "Hazard to women who are or may become pregnant."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -21438,7 +21695,12 @@
   "Neomycin": {
    "page": 213,
    "aka": "Neopen, Maxitrol, Nivemycin",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "آمینوگلیکوزید: نفروتوکسیک و اتوتوکسیک؛ در نارسایی کلیه پرهیز، با فوروزماید یا آمفوتریسین ندهید، در پرندگان با احتیاط.",
+     "en": "Aminoglycoside: nephro- and ototoxic; avoid in renal impairment, not with furosemide or amphotericin, care in birds."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -22081,6 +22343,10 @@
     {
      "fa": "فرآورده‌ی depot مخصوص گاو را هرگز استفاده نکنید.",
      "en": "Never use cattle depot preparations."
+    },
+    {
+     "fa": "خرگوش: حاشیه‌ی ایمنی باریک. پرندگان: تزریق ممکن است سمیت یا نکروز عضله بدهد.",
+     "en": "Rabbits: narrow safety range. Birds: injections may cause toxicity or muscle necrosis."
     }
    ],
    "info": [],
@@ -22775,7 +23041,12 @@
   "Penicillamine": {
    "page": 227,
    "aka": "Distamine, Penicillamine",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "پرندگان: ممکن است استفراغ، هیپوگلیسمی و مرگ بدهد.",
+     "en": "Birds: may cause vomiting, hypoglycaemia and death."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -22838,6 +23109,10 @@
     {
      "fa": "در خرگوش هرگز خوراکی؛ در همستر، جربیل، خوکچه هندی، چینچیلا و دگو استفاده نکنید.",
      "en": "Never oral in rabbits; do not use in hamsters, gerbils, guinea pigs, chinchillas or degus."
+    },
+    {
+     "fa": "رت و موش: فرم procaine ندهید.",
+     "en": "Rats and mice: no procaine penicillin."
     }
    ],
    "info": [],
@@ -22960,7 +23235,12 @@
   "Pentamidine isethionate": {
    "page": 229,
    "aka": "Pentacarinat",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "هرگز سریع IV ندهید؛ مثل داروی سیتوتوکسیک جابه‌جا کنید.",
+     "en": "Never give by rapid IV; handle like a cytotoxic drug."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -23120,7 +23400,12 @@
   "Pethidine (Meperidine)": {
    "page": 232,
    "aka": "Pethidine, Demerol, Meperidine",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "کتاب در موارد منع مصرف می‌گوید IV ندهید، هرچند برای پریمات دوز IV هم نوشته است؛ IM را ترجیح دهید.",
+     "en": "The book says do not give IV, although it also lists an IV dose for primates: prefer IM."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -23185,8 +23470,8 @@
        "rate": "",
        "route": "IM/IV",
        "frequency": "q2-4h",
-       "note": "",
-       "tag": ""
+       "note": "book also says do not give IV",
+       "tag": "warning"
       }
      ],
      "info": []
@@ -24046,7 +24331,12 @@
   "Piroxicam": {
    "page": 242,
    "aka": "Brexidol, Feldene, Piroxicam",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "NSAID: هم‌زمان (یا با فاصله‌ی کمتر از ۲۴ ساعت) با کورتیکواستروئید یا NSAID دیگر ندهید. در دهیدراتاسیون، هیپوتانسیون، بیماری کلیه یا گوارش و آبستنی پرهیز.",
+     "en": "NSAID: not with, or within 24 h of, corticosteroids or another NSAID. Avoid in dehydration, hypotension, renal or GI disease and pregnancy."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -24617,6 +24907,10 @@
     {
      "fa": "پروتکل شیمی‌درمانی فرت در Appendix کتاب است (هنوز در برنامه نیست).",
      "en": "Ferret chemotherapy protocols are in the book appendix (not yet in the app)."
+    },
+    {
+     "fa": "کورتیکواستروئید: خرگوش حتی با یک دوز کم ممکن است عارضه‌ی شدید بدهد؛ فرت مستعد زخم گوارشی؛ در پرندگان سرکوب ایمنی و آسیب کبد. با NSAID ندهید.",
+     "en": "Corticosteroid: severe reactions in rabbits even from one small dose; ferrets prone to GI ulcers; immunosuppression and liver damage in birds. Not with NSAIDs."
     }
    ],
    "info": [],
@@ -24945,7 +25239,12 @@
   "Propofol": {
    "page": 254,
    "aka": "Norofol, Procare, PropoFlo Plus, PropoFol, Rapinovet",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "تزریق سریع دوز بالا: آپنه، برادی‌کاردی و هیپوتانسیون شدید.",
+     "en": "Rapid injection of large doses: apnoea, bradycardia, severe hypotension."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -25631,7 +25930,12 @@
   "Rifampin (Rifampicin)": {
    "page": 262,
    "aka": "Rifadin, Rifampicin, Rimactane",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "زنان در سن باروری بدون دستکش تماس نداشته باشند.",
+     "en": "Women of child-bearing age: avoid contact or wear gloves."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -25705,6 +26009,10 @@
     {
      "fa": "فلج‌کننده‌ی عضلانی است و جای ضددرد یا بیهوشی را نمی‌گیرد.",
      "en": "Neuromuscular blocker: not a substitute for analgesia or anaesthesia."
+    },
+    {
+     "fa": "فقط در حیوان کاملاً بیهوش و با امکان تهویه با فشار مثبت (مصرف سیستمیک).",
+     "en": "Systemic use only in an adequately anaesthetised animal with positive-pressure ventilation available."
     }
    ],
    "info": [],
@@ -26318,7 +26626,12 @@
   "Sodium chloride": {
    "page": 271,
    "aka": "Aqupharm, Hypertonic saline, Sodium chloride, Vetivex",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "ماهی کوچک و برخی گونه‌ها (مثل catfish) به نمک حساس‌اند؛ از دوز پایین شروع کنید.",
+     "en": "Small fish and some species (e.g. catfish) are salt-sensitive: start low."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -26406,6 +26719,14 @@
     {
      "fa": "در خوکچه هندی، همستر، جربیل، رت، موش و پرندگان شکاری استفاده نکنید؛ در پرندگان توصیه نمی‌شود.",
      "en": "Do not use in guinea pigs, hamsters, gerbils, rats, mice or raptors; not recommended in birds."
+    },
+    {
+     "fa": "آمینوگلیکوزید: نفروتوکسیک و اتوتوکسیک؛ در نارسایی کلیه پرهیز، با فوروزماید یا آمفوتریسین ندهید، در پرندگان با احتیاط.",
+     "en": "Aminoglycoside: nephro- and ototoxic; avoid in renal impairment, not with furosemide or amphotericin, care in birds."
+    },
+    {
+     "fa": "طوطی: واکنش کشنده به ترکیب استرپتومایسین و پنی‌سیلین گزارش شده.",
+     "en": "Parrots: fatal reaction to streptomycin + penicillin reported."
     }
    ],
    "info": [],
@@ -26829,7 +27150,12 @@
   "Telmisartan": {
    "page": 277,
    "aka": "Semintra",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "رت و خرگوش: حساس‌ترین گونه‌ها به آسیب گوارشی؛ با بروز علائم قطع کنید.",
+     "en": "Rats and rabbits are most prone to GI damage: stop if signs appear."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -27261,7 +27587,12 @@
   "Tobramycin": {
    "page": 283,
    "aka": "Nebcin, Tobramycin",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "آمینوگلیکوزید: نفروتوکسیک و اتوتوکسیک؛ در نارسایی کلیه پرهیز، با فوروزماید یا آمفوتریسین ندهید، در پرندگان با احتیاط.",
+     "en": "Aminoglycoside: nephro- and ototoxic; avoid in renal impairment, not with furosemide or amphotericin, care in birds."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -27303,7 +27634,12 @@
   "Tolfenamic acid": {
    "page": 284,
    "aka": "Tolfedine",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "NSAID: هم‌زمان (یا با فاصله‌ی کمتر از ۲۴ ساعت) با کورتیکواستروئید یا NSAID دیگر ندهید. در دهیدراتاسیون، هیپوتانسیون، بیماری کلیه یا گوارش و آبستنی پرهیز.",
+     "en": "NSAID: not with, or within 24 h of, corticosteroids or another NSAID. Avoid in dehydration, hypotension, renal or GI disease and pregnancy."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -27637,8 +27973,8 @@
    "aka": "Finquel, MS-222, Nytox, Tricaine, Tricaine PHARMAQ",
    "warnings": [
     {
-     "fa": "برخی ماهی‌های گرمسیری حساس‌اند؛ اول روی چند ماهی امتحان کنید.",
-     "en": "Some tropical fish are sensitive: test on a few first."
+     "fa": "ندهید به: M. ramirezi، B. melanopterus، E. suratensis، M. maccullochi، M. argenteus، P. interruptus، S. argus. ماهی کوچک حساس‌تر است.",
+     "en": "Not for: M. ramirezi, B. melanopterus, E. suratensis, M. maccullochi, M. argenteus, P. interruptus, S. argus. Small fish are more sensitive."
     }
    ],
    "info": [],
@@ -28343,7 +28679,12 @@
   "Ursodeoxycholic acid (UDCA)": {
    "page": 294,
    "aka": "Destolit, Ursodeoxycholic acid, Ursofalk, Ursogal",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "در خرگوش و پریمات آسیب شدید کبدی گزارش شده.",
+     "en": "Serious hepatotoxicity reported in rabbits and primates."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -28368,7 +28709,12 @@
   "Vecuronium": {
    "page": 295,
    "aka": "Norcuron",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "فقط در حیوان کاملاً بیهوش و با امکان تهویه با فشار مثبت (مصرف سیستمیک).",
+     "en": "Systemic use only in an adequately anaesthetised animal with positive-pressure ventilation available."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -28455,6 +28801,10 @@
     {
      "fa": "پروتکل شیمی‌درمانی فرت در Appendix کتاب است (هنوز در برنامه نیست).",
      "en": "Ferret chemotherapy protocols are in the book appendix (not yet in the app)."
+    },
+    {
+     "fa": "داروی سیتوتوکسیک: خطر برای انسان؛ آماده‌سازی و تزریق فقط با حفاظت کامل.",
+     "en": "Cytotoxic: human hazard; prepare and give only with full protection."
     }
    ],
    "info": [],
@@ -28938,7 +29288,12 @@
   "Vitamin B12 (Cyanocobalamin)": {
    "page": 301,
    "aka": "Anivit B12 250 and 1000, Neo-Cytamen (hydroxocobalamin) Vitbee 250 and 1000",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "IV تزریق نکنید.",
+     "en": "Do not give IV."
+    }
+   ],
    "info": [],
    "species": [
     {
