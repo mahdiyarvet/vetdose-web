@@ -53,6 +53,27 @@ class ExoticTests(unittest.TestCase):
         self.assertEqual({(d["low"], d["high"], d["rate"]) for d in fentanyl if d["rate"]},
                          {(10.0, 30.0, "hour"), (1.25, 5.0, "hour")})
 
+    def test_errors_found_on_the_second_reading_stay_fixed(self):
+        rat = self.doses("Benazepril", "Rats")[0]
+        self.assertEqual((rat["low"], rat["high"]), (0.5, 1.0))
+
+        dip = self.doses("Acetic acid", "Fish")[0]
+        self.assertIn("30-60 SECONDS", dip["note"])
+
+        # euthanasia doses of propofol must say so
+        lethal = [d for d in self.doses("Propofol", "Amphibians") if d["low"] >= 60]
+        self.assertEqual(len(lethal), 2)
+        self.assertTrue(all("EUTHANASIA" in d["note"] for d in lethal))
+        self.assertEqual([d["low"] for d in self.doses("Propofol", "Tiger salamanders")], [10.0])
+
+        # doses that had landed under the wrong animal
+        self.assertTrue(all(d["route"] != "Intrathecal"
+                            for d in self.doses("Lidocaine (Lignocaine)", "Amphibians")))
+        self.assertTrue(all(d["frequency"] != "q12-72h"
+                            for d in self.doses("Chloramphenicol", "Reptiles")))
+        self.assertTrue(any("Giardiasis" in d["note"]
+                            for d in self.doses("Fenbendazole", "Birds")))
+
     def test_safety_warnings_are_served_in_both_languages(self):
         data = self.client.get("/api/exotic/drug/Fipronil").get_json()
         warning = data["species"][0]["warnings"][0]

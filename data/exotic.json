@@ -42,6 +42,11 @@
    "fa": "چینچیلا",
    "emoji": "🐭"
   },
+  "Degus": {
+   "group": "Mammals",
+   "fa": "دگو",
+   "emoji": "🐹"
+  },
   "Ferrets": {
    "group": "Mammals",
    "fa": "فرت",
@@ -262,6 +267,11 @@
    "fa": "لاک‌پشت خشکی",
    "emoji": "🐢"
   },
+  "Turtles": {
+   "group": "Reptiles",
+   "fa": "لاک‌پشت آبی",
+   "emoji": "🐢"
+  },
   "Hermann’s tortoises": {
    "group": "Reptiles",
    "fa": "لاک‌پشت هرمان",
@@ -375,6 +385,11 @@
   "Snakes": {
    "group": "Reptiles",
    "fa": "مارها",
+   "emoji": "🐍"
+  },
+  "Water snakes (Nerodia)": {
+   "group": "Reptiles",
+   "fa": "مار آبی",
    "emoji": "🐍"
   },
   "Boids": {
@@ -692,7 +707,7 @@
        "rate": "",
        "route": "IM/SC/PO",
        "frequency": "unstated",
-       "note": "",
+       "note": "higher doses only by mouth",
        "tag": ""
       }
      ],
@@ -768,7 +783,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "q24h",
-       "note": "",
+       "note": "change daily for 4-8 days",
        "tag": ""
       },
       {
@@ -779,7 +794,7 @@
        "rate": "",
        "route": "IM/ICe",
        "frequency": "unstated",
-       "note": "",
+       "note": "gas bubble disease",
        "tag": ""
       }
      ],
@@ -796,7 +811,7 @@
        "rate": "",
        "route": "",
        "frequency": "unstated",
-       "note": "",
+       "note": "by peribulbar injection",
        "tag": ""
       }
      ],
@@ -821,7 +836,7 @@
        "rate": "",
        "route": "In water",
        "frequency": "unstated",
-       "note": "",
+       "note": "Apple cider vinegar (not pure acetic acid)",
        "tag": ""
       }
      ],
@@ -838,8 +853,8 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "unstated",
-       "note": "",
-       "tag": ""
+       "note": "Glacial acetic acid, for 30-60 SECONDS only",
+       "tag": "warning"
       }
      ],
      "info": []
@@ -1035,7 +1050,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q8h",
-       "note": "",
+       "note": "for 7 days",
        "tag": ""
       },
       {
@@ -1046,7 +1061,7 @@
        "rate": "",
        "route": "In food",
        "frequency": "unstated",
-       "note": "",
+       "note": "in aviaries",
        "tag": ""
       }
      ],
@@ -1063,7 +1078,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q12h",
-       "note": "",
+       "note": "for 7-14 days",
        "tag": ""
       }
      ],
@@ -1084,7 +1099,9 @@
        "tag": ""
       }
      ],
-     "info": []
+     "info": [
+      "Also topically on oral lesions q8-24h"
+     ]
     },
     {
      "key": "Box turtles (Terrapene)",
@@ -1584,7 +1601,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "unstated",
-       "note": "",
+       "note": "up to this for surgical anaesthesia",
        "tag": "ceiling"
       }
      ],
@@ -1618,7 +1635,7 @@
        "rate": "",
        "route": "IV",
        "frequency": "unstated",
-       "note": "",
+       "note": "stay below this",
        "tag": "ceiling"
       }
      ],
@@ -1748,7 +1765,7 @@
        "rate": "",
        "route": "IV",
        "frequency": "unstated",
-       "note": "",
+       "note": "stay below this",
        "tag": "ceiling"
       }
      ],
@@ -2020,7 +2037,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "for 30 days, then q72h",
        "tag": ""
       }
      ],
@@ -2079,7 +2096,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "unstated",
-       "note": "",
+       "note": "as needed, hyperphosphataemia from renal failure",
        "tag": ""
       }
      ],
@@ -2096,7 +2113,7 @@
        "rate": "",
        "route": "",
        "frequency": "q24h",
-       "note": "",
+       "note": "chronic renal failure",
        "tag": ""
       }
      ],
@@ -2382,7 +2399,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "q72h",
-       "note": "",
+       "note": "at 25 °C; concurrent fluids",
        "tag": ""
       }
      ],
@@ -2416,7 +2433,7 @@
        "rate": "",
        "route": "IM/ICe",
        "frequency": "q72h",
-       "note": "",
+       "note": "for 3 treatments",
        "tag": ""
       }
      ],
@@ -2475,7 +2492,7 @@
        "rate": "",
        "route": "",
        "frequency": "q24h",
-       "note": "",
+       "note": "up to this per day",
        "tag": "ceiling"
       }
      ],
@@ -2627,7 +2644,7 @@
        "rate": "",
        "route": "Topical",
        "frequency": "q7d",
-       "note": "",
+       "note": "1.4 ml Aludex concentrate per litre of water, applied with a cotton bud",
        "tag": ""
       }
      ],
@@ -2644,7 +2661,7 @@
        "rate": "",
        "route": "Topical",
        "frequency": "q7d",
-       "note": "",
+       "note": "1.4 ml Aludex concentrate per litre of water, applied with a cotton bud",
        "tag": ""
       }
      ],
@@ -2661,7 +2678,7 @@
        "rate": "",
        "route": "Topical",
        "frequency": "q7d",
-       "note": "",
+       "note": "1.4 ml Aludex concentrate per litre of water, applied with a cotton bud",
        "tag": ""
       }
      ],
@@ -2737,8 +2754,8 @@
        "rate": "",
        "route": "PO",
        "frequency": "q12h",
-       "note": "",
-       "tag": ""
+       "note": "start low and titrate up: severe extrapyramidal signs seen at 5 mg/kg",
+       "tag": "warning"
       }
      ],
      "info": []
@@ -2852,7 +2869,7 @@
        "rate": "",
        "route": "SC/PO",
        "frequency": "q12-24h",
-       "note": "",
+       "note": "for 14 days",
        "tag": ""
       }
      ],
@@ -2931,7 +2948,7 @@
        "rate": "",
        "route": "In water",
        "frequency": "unstated",
-       "note": "",
+       "note": "for 3-5 days",
        "tag": ""
       }
      ],
@@ -2948,7 +2965,7 @@
        "rate": "",
        "route": "In water",
        "frequency": "q24h",
-       "note": "Vetremox pigeon",
+       "note": "Vetremox pigeon; for 3-5 days",
        "tag": ""
       },
       {
@@ -3055,7 +3072,7 @@
        "rate": "",
        "route": "In food",
        "frequency": "q24h",
-       "note": "",
+       "note": "for 10 days",
        "tag": ""
       },
       {
@@ -3119,7 +3136,7 @@
        "rate": "",
        "route": "SC",
        "frequency": "q24h",
-       "note": "",
+       "note": "cryptococcosis",
        "tag": ""
       }
      ],
@@ -3164,7 +3181,7 @@
        "rate": "",
        "route": "IV",
        "frequency": "q7d",
-       "note": "",
+       "note": "blastomycosis",
        "tag": ""
       }
      ],
@@ -3209,7 +3226,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q12-24h",
-       "note": "",
+       "note": "Macrorhabdus; resistance reported",
        "tag": ""
       }
      ],
@@ -3248,7 +3265,7 @@
        "rate": "",
        "route": "Nebulised",
        "frequency": "q12h",
-       "note": "",
+       "note": "in saline, 15 min",
        "tag": ""
       }
      ],
@@ -3280,7 +3297,9 @@
        "tag": ""
       }
      ],
-     "info": []
+     "info": [
+      "May also be applied to lesions q12h"
+     ]
     },
     {
      "key": "Amphibians",
@@ -3304,7 +3323,7 @@
        "rate": "",
        "route": "In water",
        "frequency": "unstated",
-       "note": "Batrachochytrium dendrobatidis sporangia and zoospores",
+       "note": "Batrachochytrium dendrobatidis sporangia and zoospores; for 48 h",
        "tag": ""
       }
      ],
@@ -3508,7 +3527,7 @@
        "rate": "",
        "route": "In food",
        "frequency": "q24h",
-       "note": "",
+       "note": "for 10 days",
        "tag": ""
       }
      ],
@@ -3533,7 +3552,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "for 2-4 weeks",
        "tag": ""
       }
      ],
@@ -3652,7 +3671,7 @@
        "rate": "",
        "route": "In water",
        "frequency": "unstated",
-       "note": "",
+       "note": "for 5 days or longer",
        "tag": ""
       }
      ],
@@ -4254,7 +4273,7 @@
        "rate": "",
        "route": "IM/IV",
        "frequency": "unstated",
-       "note": "",
+       "note": "may be ineffective in green iguanas",
        "tag": ""
       }
      ],
@@ -4399,7 +4418,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q12h",
-       "note": "",
+       "note": "for 14 days",
        "tag": ""
       }
      ],
@@ -4416,7 +4435,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q12h",
-       "note": "",
+       "note": "for 14 days",
        "tag": ""
       }
      ],
@@ -4433,8 +4452,8 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
-       "tag": ""
+       "note": "Helicobacter, 5 days, as part of a combination protocol",
+       "tag": "combo"
       }
      ],
      "info": []
@@ -4450,7 +4469,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "for 15 days",
        "tag": ""
       }
      ],
@@ -4484,7 +4503,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24-48h",
-       "note": "Chlamydiosis; Mycoplasma course: 3 days on, 4 days off, up to 3 weeks",
+       "note": "Chlamydiosis, up to 45 days",
        "tag": ""
       },
       {
@@ -4495,7 +4514,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "Mycoplasma; Mycoplasma course: 3 days on, 4 days off, up to 3 weeks",
+       "note": "Mycoplasma: 3 days on, 4 days off, up to 3 weeks",
        "tag": ""
       }
      ],
@@ -4554,7 +4573,7 @@
        "rate": "",
        "route": "IM/ICe",
        "frequency": "q48h",
-       "note": "",
+       "note": "for 7 treatments",
        "tag": ""
       }
      ],
@@ -4607,7 +4626,7 @@
      "doses": [
       {
        "low": 0.5,
-       "high": 0.5,
+       "high": 1.0,
        "unit": "mg",
        "basis": "kg",
        "rate": "",
@@ -4803,7 +4822,9 @@
        "tag": ""
       }
      ],
-     "info": []
+     "info": [
+      "Skin: apply cream q8-12h"
+     ]
     }
    ]
   },
@@ -4824,7 +4845,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q12h",
-       "note": "",
+       "note": "titrate upwards to avoid adverse effects",
        "tag": ""
       }
      ],
@@ -4972,7 +4993,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "q24h",
-       "note": "",
+       "note": "for 30 min, 14 treatments",
        "tag": ""
       },
       {
@@ -4983,7 +5004,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "unstated",
-       "note": "Eggs",
+       "note": "Eggs, for 30 min",
        "tag": ""
       }
      ],
@@ -5008,7 +5029,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "IBD (suggested dose)",
+       "note": "IBD (suggested dose); doses up to this",
        "tag": "ceiling"
       }
      ],
@@ -5034,7 +5055,7 @@
        "route": "Infiltration",
        "frequency": "unstated",
        "note": "Do not exceed 2 mg/kg",
-       "tag": "ceiling"
+       "tag": "warning"
       }
      ],
      "info": []
@@ -5112,7 +5133,7 @@
        "rate": "",
        "route": "Epidural",
        "frequency": "unstated",
-       "note": "Analgesia to L4",
+       "note": "Analgesia to L4; limit total epidural volume to 0.33 ml/kg",
        "tag": ""
       },
       {
@@ -5123,7 +5144,7 @@
        "rate": "",
        "route": "Epidural",
        "frequency": "unstated",
-       "note": "Analgesia to T11-T13",
+       "note": "Analgesia to T11-T13; limit total epidural volume to 0.33 ml/kg",
        "tag": ""
       },
       {
@@ -5162,11 +5183,13 @@
        "rate": "",
        "route": "Infiltration",
        "frequency": "unstated",
-       "note": "",
+       "note": "stay below this",
        "tag": "ceiling"
       }
      ],
-     "info": []
+     "info": [
+      "May be mixed with DMSO and applied topically before bumblefoot surgery"
+     ]
     },
     {
      "key": "Reptiles",
@@ -5213,7 +5236,9 @@
        "tag": ""
       }
      ],
-     "info": []
+     "info": [
+      "Oral transmucosal delivery appears effective (anecdotal)"
+     ]
     },
     {
      "key": "Guinea pigs",
@@ -5226,11 +5251,13 @@
        "rate": "",
        "route": "SC/IV",
        "frequency": "q4-8h",
-       "note": "",
+       "note": "high end may be needed; response varies and may sedate",
        "tag": ""
       }
      ],
-     "info": []
+     "info": [
+      "Oral transmucosal delivery appears effective (anecdotal)"
+     ]
     },
     {
      "key": "Mice",
@@ -5260,11 +5287,13 @@
        "rate": "",
        "route": "SC/IV",
        "frequency": "q4-8h",
-       "note": "",
+       "note": "high end may be needed; response varies and may sedate",
        "tag": ""
       }
      ],
-     "info": []
+     "info": [
+      "Oral transmucosal delivery appears effective (anecdotal)"
+     ]
     },
     {
      "key": "Ferrets",
@@ -5309,9 +5338,9 @@
        "unit": "mg",
        "basis": "kg",
        "rate": "",
-       "route": "",
+       "route": "IM/IV",
        "frequency": "q6-12h",
-       "note": "oral transmucosal appears effective in rabbits, guinea pigs, chinchillas (anecdotal)",
+       "note": "",
        "tag": ""
       }
      ],
@@ -5403,7 +5432,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "q24-48h",
-       "note": "Analgesia",
+       "note": "Analgesia; suggested, efficacy not established; front limbs preferred",
        "tag": ""
       }
      ],
@@ -5479,7 +5508,7 @@
        "rate": "",
        "route": "SC",
        "frequency": "unstated",
-       "note": "",
+       "note": "at insemination or mating",
        "tag": ""
       }
      ],
@@ -5496,7 +5525,7 @@
        "rate": "",
        "route": "",
        "frequency": "unstated",
-       "note": "",
+       "note": "repeat in 2 weeks",
        "tag": ""
       }
      ],
@@ -5513,7 +5542,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "q24h",
-       "note": "",
+       "note": "for 2 days",
        "tag": ""
       }
      ],
@@ -5530,7 +5559,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "q48h",
-       "note": "",
+       "note": "up to 3 times",
        "tag": ""
       }
      ],
@@ -5547,7 +5576,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "once",
-       "note": "",
+       "note": "strip fish 2-3 days later",
        "tag": ""
       }
      ],
@@ -5779,7 +5808,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "q24h",
-       "note": "",
+       "note": "for sedation; analgesia not proven",
        "tag": ""
       }
      ],
@@ -5937,7 +5966,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q72h",
-       "note": "",
+       "note": "pituitary adenoma and mammary disease",
        "tag": ""
       }
      ],
@@ -6280,7 +6309,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "unstated",
-       "note": "",
+       "note": "repeat after 2 weeks",
        "tag": ""
       }
      ],
@@ -6314,7 +6343,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "unstated",
-       "note": "",
+       "note": "one dose usually enough; may repeat next day",
        "tag": ""
       }
      ],
@@ -7008,7 +7037,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "q72h",
-       "note": "",
+       "note": "for 3-5 treatments",
        "tag": ""
       }
      ],
@@ -7096,6 +7125,13 @@
      "info": []
     },
     {
+     "key": "Red-tailed hawks",
+     "doses": [],
+     "info": [
+      "Estimated intervals: 10 mg/kg q36h (Gram-negative) or q45h (Gram-positive); 20 mg/kg q96h or q120h"
+     ]
+    },
+    {
      "key": "Chelonians",
      "doses": [
       {
@@ -7121,7 +7157,7 @@
        "unit": "mg",
        "basis": "kg",
        "rate": "",
-       "route": "SC",
+       "route": "IM/SC",
        "frequency": "unstated",
        "note": "effect lasts about 12 days",
        "tag": ""
@@ -7204,7 +7240,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "q24h",
-       "note": "",
+       "note": "for 10 days at 30 °C",
        "tag": ""
       }
      ],
@@ -7303,9 +7339,9 @@
        "unit": "g",
        "basis": "kg",
        "rate": "",
-       "route": "",
+       "route": "PO",
        "frequency": "unstated",
-       "note": "",
+       "note": "by stomach tube",
        "tag": ""
       }
      ],
@@ -7335,7 +7371,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "liver protective effect",
        "tag": ""
       },
       {
@@ -7346,7 +7382,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "kidney protective effect",
        "tag": ""
       }
      ],
@@ -7568,17 +7604,6 @@
        "frequency": "q12h",
        "note": "",
        "tag": ""
-      },
-      {
-       "low": 1.0,
-       "high": 1.0,
-       "unit": "drop",
-       "basis": "animal",
-       "rate": "",
-       "route": "Ophthalmic",
-       "frequency": "q4-8h",
-       "note": "Ointment q8-12h",
-       "tag": ""
       }
      ],
      "info": []
@@ -7629,6 +7654,23 @@
        "route": "IM/SC/IV",
        "frequency": "q8h",
        "note": "",
+       "tag": ""
+      }
+     ],
+     "info": []
+    },
+    {
+     "key": "Mammals",
+     "doses": [
+      {
+       "low": 1.0,
+       "high": 1.0,
+       "unit": "drop",
+       "basis": "animal",
+       "rate": "",
+       "route": "Ophthalmic",
+       "frequency": "q4-8h",
+       "note": "Ointment q8-12h",
        "tag": ""
       }
      ],
@@ -7692,7 +7734,13 @@
        "frequency": "q24h",
        "note": "most species",
        "tag": ""
-      },
+      }
+     ],
+     "info": []
+    },
+    {
+     "key": "Water snakes (Nerodia)",
+     "doses": [
       {
        "low": 50.0,
        "high": 50.0,
@@ -7853,7 +7901,9 @@
        "tag": ""
       }
      ],
-     "info": []
+     "info": [
+      "Dermatophytosis: continue 2 weeks after clinical cure and negative culture"
+     ]
     },
     {
      "key": "Birds",
@@ -7943,7 +7993,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q48h",
-       "note": "",
+       "note": "for 3 doses",
        "tag": ""
       }
      ],
@@ -7960,7 +8010,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "unstated",
-       "note": "Amyloodinium; repeat after 21 days if needed; repeat/continuation as listed; remove with activated carbon after 21 days",
+       "note": "Amyloodinium; repeat after 21 days if needed",
        "tag": ""
       },
       {
@@ -7971,7 +8021,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "unstated",
-       "note": "Protozoa, first treatment; repeat/continuation as listed; remove with activated carbon after 21 days",
+       "note": "Protozoa, first treatment; better at salinity 12-13 ppt",
        "tag": ""
       },
       {
@@ -7982,11 +8032,13 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "q7-10d",
-       "note": "Protozoa, then 3 doses; better at salinity 12-13 ppt; repeat/continuation as listed; remove with activated carbon after 21 days",
+       "note": "Protozoa, then every 7-10 days for 3 doses",
        "tag": ""
       }
      ],
-     "info": []
+     "info": [
+      "No relapse after 21 days: remove the drug with activated carbon"
+     ]
     }
    ]
   },
@@ -8083,7 +8135,7 @@
        "rate": "",
        "route": "IV",
        "frequency": "once",
-       "note": "",
+       "note": "to induce ovulation",
        "tag": ""
       }
      ],
@@ -8100,7 +8152,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "q7d",
-       "note": "",
+       "note": "for 3 doses",
        "tag": ""
       }
      ],
@@ -8117,7 +8169,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "q14d",
-       "note": "",
+       "note": "for 2 doses",
        "tag": ""
       }
      ],
@@ -8151,7 +8203,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "q3-6wk",
-       "note": "on days 1, 3 and 7 of each cycle",
+       "note": "on days 1, 3 and 7 of each cycle; to inhibit egg laying",
        "tag": ""
       }
      ],
@@ -8193,7 +8245,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "idiopathic sebaceous adenitis",
        "tag": ""
       }
      ],
@@ -8928,7 +8980,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q2d",
-       "note": "",
+       "note": "for 2 doses",
        "tag": ""
       }
      ],
@@ -9558,7 +9610,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "unstated",
-       "note": "",
+       "note": "for 1-5 minutes",
        "tag": ""
       },
       {
@@ -9616,7 +9668,7 @@
        "rate": "",
        "route": "SC",
        "frequency": "q7d",
-       "note": "",
+       "note": "weekly for the first 3 weeks, part of a chemotherapy protocol",
        "tag": ""
       }
      ],
@@ -9680,7 +9732,7 @@
        "rate": "",
        "route": "IV",
        "frequency": "q2wk",
-       "note": "",
+       "note": "part of a chemotherapy protocol (one green iguana case)",
        "tag": ""
       }
      ],
@@ -9779,7 +9831,7 @@
        "rate": "",
        "route": "SC/PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "for 2 days",
        "tag": ""
       }
      ],
@@ -9826,7 +9878,7 @@
        "rate": "",
        "route": "IM/SC/PO",
        "frequency": "q24h",
-       "note": "Various doses reported",
+       "note": "Various doses reported; for up to 14 weeks",
        "tag": ""
       }
      ],
@@ -9849,7 +9901,7 @@
        "unit": "mg",
        "basis": "animal",
        "rate": "",
-       "route": "SC",
+       "route": "IM/SC",
        "frequency": "unstated",
        "note": "",
        "tag": ""
@@ -9893,7 +9945,7 @@
        "rate": "",
        "route": "",
        "frequency": "unstated",
-       "note": "",
+       "note": "contraception in females; appears ineffective in males",
        "tag": ""
       }
      ],
@@ -9910,7 +9962,7 @@
        "rate": "",
        "route": "",
        "frequency": "unstated",
-       "note": "",
+       "note": "males and females: effect lasts more than 1 year",
        "tag": ""
       }
      ],
@@ -10127,7 +10179,7 @@
        "rate": "",
        "route": "IM/SC",
        "frequency": "q12-24h",
-       "note": "anti-inflammatory",
+       "note": "anti-inflammatory; taper the dose over 3-14 days",
        "tag": ""
       }
      ],
@@ -10161,7 +10213,7 @@
        "rate": "",
        "route": "IM/IV",
        "frequency": "q24h",
-       "note": "Inflammation, non-infectious respiratory disease",
+       "note": "Inflammation, non-infectious respiratory disease; for 3 days",
        "tag": ""
       }
      ],
@@ -10206,7 +10258,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "q12-24h",
-       "note": "",
+       "note": "60-minute bath",
        "tag": ""
       }
      ],
@@ -10379,7 +10431,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "unstated",
-       "note": "",
+       "note": "as required",
        "tag": ""
       }
      ],
@@ -10690,7 +10742,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "q6d",
-       "note": "",
+       "note": "3 treatments",
        "tag": ""
       }
      ],
@@ -10834,7 +10886,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q12h",
-       "note": "",
+       "note": "for 2-3 days, then reduce to 0.01 mg/kg",
        "tag": ""
       },
       {
@@ -10845,7 +10897,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q12-24h",
-       "note": "",
+       "note": "maintenance, after the first 2-3 days",
        "tag": ""
       }
      ],
@@ -10912,7 +10964,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "q4h",
-       "note": "then q12h until signs resolve",
+       "note": "for 2 days, then q12h until signs resolve",
        "tag": ""
       }
      ],
@@ -11014,7 +11066,7 @@
        "rate": "",
        "route": "IM/SC/PO",
        "frequency": "q12h",
-       "note": "",
+       "note": "torticollis",
        "tag": ""
       }
      ],
@@ -11031,7 +11083,7 @@
        "rate": "",
        "route": "SC",
        "frequency": "unstated",
-       "note": "",
+       "note": "as needed",
        "tag": ""
       }
      ],
@@ -11116,7 +11168,7 @@
        "rate": "",
        "route": "SC/PO",
        "frequency": "q8-12h",
-       "note": "",
+       "note": "allergic reactions; to prevent vaccine reactions give the top of the range IM before vaccination",
        "tag": ""
       }
      ],
@@ -11200,7 +11252,7 @@
        "rate": "",
        "route": "IV",
        "frequency": "unstated",
-       "note": "",
+       "note": "as needed",
        "tag": ""
       }
      ],
@@ -11217,7 +11269,7 @@
        "rate": "min",
        "route": "",
        "frequency": "cri",
-       "note": "",
+       "note": "for isoflurane-induced hypotension",
        "tag": ""
       }
      ],
@@ -11588,7 +11640,7 @@
        "rate": "",
        "route": "IV",
        "frequency": "q3wk",
-       "note": "",
+       "note": "maximum 5 doses",
        "tag": ""
       },
       {
@@ -11599,7 +11651,7 @@
        "rate": "",
        "route": "IV",
        "frequency": "q3wk",
-       "note": "",
+       "note": "maximum 5 doses",
        "tag": ""
       }
      ],
@@ -11616,7 +11668,7 @@
        "rate": "",
        "route": "IV",
        "frequency": "unstated",
-       "note": "",
+       "note": "infuse in normal saline over 20 minutes",
        "tag": ""
       }
      ],
@@ -11633,7 +11685,7 @@
        "rate": "",
        "route": "IV",
        "frequency": "unstated",
-       "note": "",
+       "note": "part of a chemotherapy protocol (one green iguana)",
        "tag": ""
       }
      ],
@@ -11771,7 +11823,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "chlamydiosis course 45 days",
        "tag": ""
       },
       {
@@ -11782,7 +11834,7 @@
        "rate": "",
        "route": "In food",
        "frequency": "unstated",
-       "note": "In soft food/dehulled seed",
+       "note": "In soft food/dehulled seed; chlamydiosis course 45 days",
        "tag": ""
       },
       {
@@ -11894,7 +11946,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "once",
-       "note": "",
+       "note": "loading dose, then 25 mg/kg q72h",
        "tag": ""
       },
       {
@@ -11905,7 +11957,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "q72h",
-       "note": "",
+       "note": "after the 50 mg/kg loading dose",
        "tag": ""
       }
      ],
@@ -11947,7 +11999,7 @@
        "rate": "",
        "route": "SC",
        "frequency": "q6h",
-       "note": "",
+       "note": "cycles of 5 days on, 5 days off until blood lead/zinc is normal",
        "tag": ""
       }
      ],
@@ -11964,7 +12016,7 @@
        "rate": "",
        "route": "SC",
        "frequency": "q12h",
-       "note": "",
+       "note": "cycles of 5 days on, 5 days off until blood lead/zinc is normal",
        "tag": ""
       }
      ],
@@ -11981,7 +12033,7 @@
        "rate": "",
        "route": "SC",
        "frequency": "q6-12h",
-       "note": "",
+       "note": "cycles of 5 days on, 5 days off until blood lead/zinc is normal",
        "tag": ""
       }
      ],
@@ -11998,7 +12050,7 @@
        "rate": "",
        "route": "IM/SC",
        "frequency": "q12h",
-       "note": "",
+       "note": "5 days on, 2 days off; repeat until no metal is visible on radiographs",
        "tag": ""
       },
       {
@@ -12009,7 +12061,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "q7d",
-       "note": "",
+       "note": "proposed for zinc toxicosis",
        "tag": ""
       }
      ],
@@ -12056,7 +12108,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "unstated",
-       "note": "",
+       "note": "repeat after 1 month",
        "tag": ""
       }
      ],
@@ -12318,7 +12370,7 @@
        "rate": "",
        "route": "Topical",
        "frequency": "q7d",
-       "note": "",
+       "note": "until fungal cultures are negative",
        "tag": ""
       }
      ],
@@ -12335,7 +12387,7 @@
        "rate": "",
        "route": "IT",
        "frequency": "q24h",
-       "note": "Dilute 1:10 in water and give",
+       "note": "Dilute 1:10 in water and give; for 7-14 days",
        "tag": ""
       }
      ],
@@ -12541,7 +12593,7 @@
        "rate": "",
        "route": "IM/PO",
        "frequency": "q24-48h",
-       "note": "most species",
+       "note": "most species; oral absorption is variable; IM may be better in critically ill animals",
        "tag": ""
       }
      ],
@@ -12767,7 +12819,7 @@
        "rate": "",
        "route": "IM/PO/ICe",
        "frequency": "q24-48h",
-       "note": "",
+       "note": "7 doses",
        "tag": ""
       },
       {
@@ -12778,7 +12830,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "q24-48h",
-       "note": "",
+       "note": "5-hour bath, 5-7 treatments",
        "tag": ""
       }
      ],
@@ -12993,7 +13045,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "q24h",
-       "note": "",
+       "note": "1-3 treatments",
        "tag": ""
       },
       {
@@ -13004,7 +13056,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "for 7-21 days",
        "tag": ""
       }
      ],
@@ -13194,7 +13246,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "used in a ranavirus outbreak in Eastern box turtles",
        "tag": ""
       }
      ],
@@ -13340,7 +13392,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "for 5 days",
        "tag": ""
       }
      ],
@@ -13357,7 +13409,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "for 3 days, repeat in 14 days",
        "tag": ""
       }
      ],
@@ -13374,7 +13426,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "for 3 days",
        "tag": ""
       }
      ],
@@ -13391,7 +13443,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "5 consecutive days; top of the range for giardiasis only",
        "tag": ""
       }
      ],
@@ -13408,7 +13460,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "unstated",
-       "note": "Nematodes: 2 doses 10 days apart",
+       "note": "Nematodes: 2 doses 10 days apart; avoid over 50 mg/kg in unfamiliar species",
        "tag": ""
       },
       {
@@ -13420,6 +13472,17 @@
        "route": "PO",
        "frequency": "q24h",
        "note": "Capillariasis, 5 days",
+       "tag": ""
+      },
+      {
+       "low": 50.0,
+       "high": 50.0,
+       "unit": "mg",
+       "basis": "kg",
+       "rate": "",
+       "route": "PO",
+       "frequency": "q24h",
+       "note": "Giardiasis, 3 doses",
        "tag": ""
       }
      ],
@@ -13438,17 +13501,6 @@
        "frequency": "q24h",
        "note": "3 doses; avoid over 50 mg/kg in unfamiliar species",
        "tag": ""
-      },
-      {
-       "low": 50.0,
-       "high": 50.0,
-       "unit": "mg",
-       "basis": "kg",
-       "rate": "",
-       "route": "PO",
-       "frequency": "q24h",
-       "note": "Giardiasis, 3 doses",
-       "tag": ""
       }
      ],
      "info": []
@@ -13464,7 +13516,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "once",
-       "note": "",
+       "note": "repeat after 10 days if necessary",
        "tag": ""
       },
       {
@@ -13475,7 +13527,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "for 3 days, repeat after 2 weeks",
        "tag": ""
       }
      ],
@@ -13503,7 +13555,7 @@
        "rate": "",
        "route": "PO/Rectal",
        "frequency": "q24h",
-       "note": "Nematodes",
+       "note": "Nematodes; 3-5 day course",
        "tag": ""
       },
       {
@@ -13514,7 +13566,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "Giardiasis and flagellates",
+       "note": "Giardiasis and flagellates; for 3-5 days",
        "tag": ""
       }
      ],
@@ -13531,7 +13583,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "unstated",
-       "note": "",
+       "note": "repeat in 2 weeks",
        "tag": ""
       }
      ],
@@ -13548,7 +13600,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "unstated",
-       "note": "External monogenean parasites",
+       "note": "External monogenean parasites; for 12 hours",
        "tag": ""
       },
       {
@@ -13559,7 +13611,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "Gastrointestinal nematodes",
+       "note": "Gastrointestinal nematodes; for 2 days, repeat in 14 days",
        "tag": ""
       }
      ],
@@ -13712,7 +13764,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "unstated",
-       "note": "",
+       "note": "top half of the range: very long recovery/hypothermia; sick animals start at the low end",
        "tag": ""
       }
      ],
@@ -13729,7 +13781,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "unstated",
-       "note": "",
+       "note": "top half of the range: very long recovery/hypothermia; sick animals start at the low end",
        "tag": ""
       }
      ],
@@ -13746,7 +13798,7 @@
        "rate": "",
        "route": "IM/IP",
        "frequency": "unstated",
-       "note": "",
+       "note": "top half of the range: very long recovery/hypothermia; sick animals start at the low end",
        "tag": ""
       }
      ],
@@ -13763,7 +13815,7 @@
        "rate": "",
        "route": "IP",
        "frequency": "unstated",
-       "note": "",
+       "note": "top half of the range: very long recovery/hypothermia; sick animals start at the low end",
        "tag": ""
       }
      ],
@@ -13885,7 +13937,8 @@
      "key": "Birds",
      "doses": [],
      "info": [
-      "Spray every 30-60 days: apply with cotton wool behind head, under wings, base of tail"
+      "Spray every 30-60 days: apply with cotton wool behind head, under wings, base of tail",
+      "Pigeons and passerines: apply lightly under each wing only"
      ]
     },
     {
@@ -13925,7 +13978,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "for 10 days",
        "tag": ""
       }
      ],
@@ -14016,7 +14069,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q12h",
-       "note": "",
+       "note": "Aspergillus keratitis",
        "tag": ""
       },
       {
@@ -14027,7 +14080,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "cryptococcal meningitis",
        "tag": ""
       }
      ],
@@ -14493,7 +14546,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "q24h",
-       "note": "full-strength formalin (37% formaldehyde)",
+       "note": "full-strength formalin (37% formaldehyde); 30-60 minute bath, for 2-3 days",
        "tag": ""
       },
       {
@@ -14504,7 +14557,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "q48h",
-       "note": "full-strength formalin (37% formaldehyde)",
+       "note": "full-strength formalin (37% formaldehyde); prolonged immersion, 3 treatments",
        "tag": ""
       }
      ],
@@ -14579,7 +14632,7 @@
        "rate": "",
        "route": "IM/IV",
        "frequency": "q4-6h",
-       "note": "",
+       "note": "initially",
        "tag": ""
       },
       {
@@ -14930,7 +14983,9 @@
        "tag": ""
       }
      ],
-     "info": []
+     "info": [
+      "Antibiotic beads (1 g per 20 g methylmethacrylate) can be placed in surgical sites; may need later removal"
+     ]
     },
     {
      "key": "Guinea pigs",
@@ -14998,7 +15053,9 @@
        "tag": ""
       }
      ],
-     "info": []
+     "info": [
+      "Also topically q6-8h"
+     ]
     },
     {
      "key": "Hedgehogs",
@@ -15164,6 +15221,13 @@
      "info": []
     },
     {
+     "key": "Lizards",
+     "doses": [],
+     "info": [
+      "Respiratory infections: may be nebulised, 10-20 mg in 15 ml saline for 15-20 min q8-12h"
+     ]
+    },
+    {
      "key": "Snakes",
      "doses": [
       {
@@ -15191,7 +15255,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "once",
-       "note": "",
+       "note": "then 1.5 mg/kg q96h",
        "tag": ""
       },
       {
@@ -15230,7 +15294,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "q24-48h",
-       "note": "",
+       "note": "8-hour bath",
        "tag": ""
       },
       {
@@ -15241,7 +15305,7 @@
        "rate": "",
        "route": "Topical",
        "frequency": "q6-8h",
-       "note": "",
+       "note": "ocular disease",
        "tag": ""
       }
      ],
@@ -15353,7 +15417,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "total daily dose, given divided",
        "tag": ""
       }
      ],
@@ -15502,7 +15566,7 @@
        "rate": "",
        "route": "IM/SC/IV",
        "frequency": "once",
-       "note": "",
+       "note": "may be ineffective in green iguanas",
        "tag": ""
       }
      ],
@@ -15527,7 +15591,7 @@
        "rate": "",
        "route": "IV/IO",
        "frequency": "unstated",
-       "note": "",
+       "note": "bolus over about 10-15 minutes",
        "tag": ""
       },
       {
@@ -15538,7 +15602,7 @@
        "rate": "hour",
        "route": "",
        "frequency": "cri",
-       "note": "",
+       "note": "after the bolus",
        "tag": ""
       }
      ],
@@ -15572,7 +15636,7 @@
        "rate": "",
        "route": "IV/IO",
        "frequency": "unstated",
-       "note": "",
+       "note": "slow bolus, as needed",
        "tag": ""
       }
      ],
@@ -15734,7 +15798,7 @@
        "rate": "",
        "route": "Ophthalmic",
        "frequency": "q4-6h",
-       "note": "",
+       "note": "can be hourly if required",
        "tag": ""
       }
      ],
@@ -15759,7 +15823,7 @@
        "rate": "",
        "route": "IV",
        "frequency": "unstated",
-       "note": "",
+       "note": "as needed",
        "tag": ""
       }
      ],
@@ -16044,7 +16108,7 @@
        "rate": "",
        "route": "Topical",
        "frequency": "q14d",
-       "note": "",
+       "note": "3 treatments",
        "tag": ""
       }
      ],
@@ -16061,7 +16125,7 @@
        "rate": "",
        "route": "Topical",
        "frequency": "q14d",
-       "note": "",
+       "note": "3 treatments",
        "tag": ""
       }
      ],
@@ -16241,7 +16305,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "q24-72h",
-       "note": "",
+       "note": "adjust by serial glucose measurements",
        "tag": ""
       }
      ],
@@ -16258,7 +16322,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "q24-72h",
-       "note": "",
+       "note": "adjust by serial glucose measurements",
        "tag": ""
       }
      ],
@@ -16275,7 +16339,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "q24-72h",
-       "note": "",
+       "note": "adjust by serial glucose measurements",
        "tag": ""
       }
      ],
@@ -16300,7 +16364,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "q7d",
-       "note": "",
+       "note": "iron dextran",
        "tag": ""
       }
      ],
@@ -16317,7 +16381,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "unstated",
-       "note": "",
+       "note": "iron dextran",
        "tag": ""
       }
      ],
@@ -16696,7 +16760,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "dermatophytosis",
+       "note": "dermatophytosis; for 15 days",
        "tag": ""
       },
       {
@@ -16837,7 +16901,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "Candidiasis",
+       "note": "Candidiasis; for 14 days",
        "tag": ""
       },
       {
@@ -16848,7 +16912,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q12-24h",
-       "note": "Aspergillosis treatment",
+       "note": "Aspergillosis treatment; for 8 weeks; repeat the course if fungal elements remain",
        "tag": ""
       },
       {
@@ -16883,7 +16947,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q12-24h",
-       "note": "doses of",
+       "note": "aspergillosis treatment: doses up to this may be used",
        "tag": "ceiling"
       }
      ],
@@ -16917,7 +16981,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "for 3 days",
        "tag": ""
       }
      ],
@@ -16951,7 +17015,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "for 1-7 days",
        "tag": ""
       }
      ],
@@ -17043,7 +17107,7 @@
        "rate": "",
        "route": "SC/PO",
        "frequency": "unstated",
-       "note": "acariasis, nematodes",
+       "note": "acariasis, nematodes; repeat at 14 and 28 days",
        "tag": ""
       }
      ],
@@ -17060,7 +17124,7 @@
        "rate": "",
        "route": "SC/PO",
        "frequency": "unstated",
-       "note": "acariasis, nematodes",
+       "note": "acariasis, nematodes; repeat at 14 and 28 days",
        "tag": ""
       }
      ],
@@ -17094,7 +17158,7 @@
        "rate": "",
        "route": "SC/PO",
        "frequency": "unstated",
-       "note": "acariasis, nematodes",
+       "note": "acariasis, nematodes; repeat at 14 and 28 days",
        "tag": ""
       }
      ],
@@ -17287,7 +17351,7 @@
        "rate": "",
        "route": "Topical",
        "frequency": "unstated",
-       "note": "",
+       "note": "repeat in 14-21 days",
        "tag": ""
       },
       {
@@ -17298,7 +17362,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "unstated",
-       "note": "",
+       "note": "60-minute bath, repeat in 14 days",
        "tag": ""
       }
      ],
@@ -17463,7 +17527,10 @@
        "tag": ""
       }
      ],
-     "info": []
+     "info": [
+      "Combination partners: medetomidine 0.05-0.1 IV or 0.1-0.3 SC/IM, or dexmedetomidine 0.025-0.05 IV or 0.05-0.15 SC/IM mg/kg",
+      "Plus butorphanol 0.1-0.5 or buprenorphine 0.02-0.05 mg/kg; IV combinations are given in increments to effect"
+     ]
     },
     {
      "key": "Guinea pigs",
@@ -17552,7 +17619,9 @@
        "tag": ""
       }
      ],
-     "info": []
+     "info": [
+      "Adding butorphanol 0.2-0.4 or buprenorphine 0.02 mg/kg IM/SC to the combination deepens and lengthens it and adds analgesia"
+     ]
     },
     {
      "key": "Other rodents",
@@ -17600,7 +17669,7 @@
        "rate": "",
        "route": "IM/IV",
        "frequency": "unstated",
-       "note": "",
+       "note": "given alone; lower doses in debilitated reptiles",
        "tag": ""
       }
      ],
@@ -17617,7 +17686,7 @@
        "rate": "",
        "route": "IM/IV",
        "frequency": "unstated",
-       "note": "",
+       "note": "given alone; lower doses in debilitated reptiles",
        "tag": ""
       }
      ],
@@ -17737,7 +17806,7 @@
        "rate": "",
        "route": "IM/SC/PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "up to this",
        "tag": "ceiling"
       }
      ],
@@ -17754,7 +17823,7 @@
        "rate": "",
        "route": "IM/SC/PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "up to this",
        "tag": "ceiling"
       }
      ],
@@ -17771,7 +17840,7 @@
        "rate": "",
        "route": "IM/SC/PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "up to this",
        "tag": "ceiling"
       }
      ],
@@ -17822,7 +17891,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "q8-24h",
-       "note": "",
+       "note": "do NOT use in vultures",
        "tag": ""
       }
      ],
@@ -17856,7 +17925,7 @@
        "rate": "",
        "route": "IV",
        "frequency": "q24h",
-       "note": "",
+       "note": "longer intervals have been suggested",
        "tag": ""
       }
      ],
@@ -18046,7 +18115,7 @@
        "rate": "",
        "route": "SC",
        "frequency": "unstated",
-       "note": "",
+       "note": "repeat in 48 h, and after 14 days if necessary",
        "tag": ""
       }
      ],
@@ -18063,7 +18132,7 @@
        "rate": "",
        "route": "SC",
        "frequency": "unstated",
-       "note": "",
+       "note": "repeat after 14 days if necessary",
        "tag": ""
       }
      ],
@@ -18080,7 +18149,7 @@
        "rate": "",
        "route": "Topical",
        "frequency": "unstated",
-       "note": "",
+       "note": "repeat in 10 days",
        "tag": ""
       }
      ],
@@ -18097,7 +18166,7 @@
        "rate": "",
        "route": "PO/In food",
        "frequency": "q24h",
-       "note": "in feed",
+       "note": "in feed; for 7 days",
        "tag": ""
       },
       {
@@ -18108,7 +18177,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "unstated",
-       "note": "",
+       "note": "for 24 hours",
        "tag": ""
       },
       {
@@ -18119,7 +18188,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "unstated",
-       "note": "",
+       "note": "for 2 hours",
        "tag": ""
       }
      ],
@@ -18161,7 +18230,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q8h",
-       "note": "",
+       "note": "large individual variation: drug-level monitoring essential",
        "tag": ""
       },
       {
@@ -18172,7 +18241,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q12h",
-       "note": "",
+       "note": "large individual variation: drug-level monitoring essential",
        "tag": ""
       }
      ],
@@ -18231,7 +18300,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24-48h",
-       "note": "",
+       "note": "reported for hypothyroidism (Galapagos and African spurred tortoise)",
        "tag": ""
       }
      ],
@@ -18249,7 +18318,6 @@
     }
    ],
    "info": [
-    "Note: 1 mg/kg is 0.05 ml/kg of a 2% solution.",
     "1 mg/kg = 0.05 ml/kg of a 2% solution"
    ],
    "species": [
@@ -18312,7 +18380,9 @@
        "tag": ""
       }
      ],
-     "info": []
+     "info": [
+      "Skin before venepuncture: thick layer of cream, bandaged for 45-60 min"
+     ]
     },
     {
      "key": "Mammals",
@@ -18326,7 +18396,7 @@
        "route": "Infiltration",
        "frequency": "unstated",
        "note": "Local anaesthesia; total must not exceed 4 mg/kg",
-       "tag": "ceiling"
+       "tag": "warning"
       }
      ],
      "info": []
@@ -18360,19 +18430,14 @@
        "route": "Infiltration",
        "frequency": "unstated",
        "note": "Maximum total 5 mg/kg",
-       "tag": "ceiling"
-      },
-      {
-       "low": 2.0,
-       "high": 2.0,
-       "unit": "mg",
-       "basis": "kg",
-       "rate": "",
-       "route": "Intrathecal",
-       "frequency": "unstated",
-       "note": "Neuraxial, bearded dragons",
-       "tag": ""
-      },
+       "tag": "warning"
+      }
+     ],
+     "info": []
+    },
+    {
+     "key": "Turtles",
+     "doses": [
       {
        "low": 4.0,
        "high": 4.0,
@@ -18385,7 +18450,28 @@
        "tag": ""
       }
      ],
-     "info": []
+     "info": [
+      "Local infiltration/nerve block as for reptiles: 1-2 mg/kg; total must not exceed 5 mg/kg"
+     ]
+    },
+    {
+     "key": "Bearded dragons",
+     "doses": [
+      {
+       "low": 2.0,
+       "high": 2.0,
+       "unit": "mg",
+       "basis": "kg",
+       "rate": "",
+       "route": "Intrathecal",
+       "frequency": "unstated",
+       "note": "Neuraxial, bearded dragons",
+       "tag": ""
+      }
+     ],
+     "info": [
+      "Local infiltration/nerve block as for reptiles: 1-2 mg/kg; total must not exceed 5 mg/kg"
+     ]
     },
     {
      "key": "Amphibians",
@@ -18399,29 +18485,7 @@
        "route": "Infiltration",
        "frequency": "unstated",
        "note": "Maximum total 5 mg/kg",
-       "tag": "ceiling"
-      },
-      {
-       "low": 2.0,
-       "high": 2.0,
-       "unit": "mg",
-       "basis": "kg",
-       "rate": "",
-       "route": "Intrathecal",
-       "frequency": "unstated",
-       "note": "Neuraxial, bearded dragons",
-       "tag": ""
-      },
-      {
-       "low": 4.0,
-       "high": 4.0,
-       "unit": "mg",
-       "basis": "kg",
-       "rate": "",
-       "route": "Intrathecal",
-       "frequency": "unstated",
-       "note": "Neuraxial, turtles",
-       "tag": ""
+       "tag": "warning"
       }
      ],
      "info": []
@@ -18747,7 +18811,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "unstated",
-       "note": "",
+       "note": "for 10-30 seconds only",
        "tag": ""
       },
       {
@@ -18758,7 +18822,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "unstated",
-       "note": "",
+       "note": "for 30-60 minutes",
        "tag": ""
       },
       {
@@ -18769,7 +18833,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "unstated",
-       "note": "",
+       "note": "prolonged immersion",
        "tag": ""
       },
       {
@@ -18780,7 +18844,7 @@
        "rate": "",
        "route": "Topical",
        "frequency": "unstated",
-       "note": "",
+       "note": "applied to skin lesions",
        "tag": ""
       }
      ],
@@ -18805,7 +18869,7 @@
        "rate": "",
        "route": "IV",
        "frequency": "unstated",
-       "note": "",
+       "note": "infuse over 20 minutes",
        "tag": ""
       }
      ],
@@ -18822,7 +18886,7 @@
        "rate": "",
        "route": "IV",
        "frequency": "unstated",
-       "note": "",
+       "note": "infuse over 20 minutes",
        "tag": ""
       }
      ],
@@ -19137,7 +19201,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "unstated",
-       "note": "With ketamine 1-2 mg/kg",
+       "note": "With ketamine 1-2 mg/kg; reverse with atipamezole at 5× the medetomidine dose",
        "tag": "combo"
       }
      ],
@@ -19171,7 +19235,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "unstated",
-       "note": "With ketamine 53-228 mg/kg",
+       "note": "With ketamine 53-228 mg/kg; reverse with atipamezole at 5× the medetomidine dose",
        "tag": "combo"
       }
      ],
@@ -19188,7 +19252,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "unstated",
-       "note": "With ketamine 4 mg/kg",
+       "note": "With ketamine 4 mg/kg; reverse with atipamezole at 5× the medetomidine dose",
        "tag": "combo"
       }
      ],
@@ -19258,7 +19322,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "unstated",
-       "note": "Persistent ovulation, Feather plucking, Sexual behavioural problems",
+       "note": "Persistent ovulation, Feather plucking, Sexual behavioural problems; use with great care (side effects); repeat in 4-6 weeks if necessary",
        "tag": ""
       }
      ],
@@ -19483,7 +19547,7 @@
        "rate": "",
        "route": "IM/SC/PO",
        "frequency": "unstated",
-       "note": "",
+       "note": "analgesic effect unproven in reptiles",
        "tag": ""
       }
      ],
@@ -19591,7 +19655,7 @@
        "rate": "",
        "route": "IM/IV",
        "frequency": "unstated",
-       "note": "",
+       "note": "give IV slowly",
        "tag": ""
       }
      ],
@@ -19633,7 +19697,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "for 30 days",
        "tag": ""
       }
      ],
@@ -19693,7 +19757,7 @@
        "rate": "",
        "route": "IV",
        "frequency": "once",
-       "note": "",
+       "note": "part of a chemotherapy protocol",
        "tag": ""
       }
      ],
@@ -19862,7 +19926,7 @@
        "rate": "",
        "route": "IM/PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "desert tortoises may need higher doses",
        "tag": ""
       }
      ],
@@ -20043,7 +20107,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q12-24h",
-       "note": "",
+       "note": "for 7-10 days",
        "tag": ""
       }
      ],
@@ -20139,7 +20203,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "for 5-7 days",
        "tag": ""
       },
       {
@@ -20150,7 +20214,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q48h",
-       "note": "",
+       "note": "3 doses",
        "tag": ""
       },
       {
@@ -20178,7 +20242,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "for 5 days",
        "tag": ""
       }
      ],
@@ -20195,7 +20259,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "unstated",
-       "note": "Protozoal infections; lower dose 50 mg/kg q24h 3-5 days for severe infection",
+       "note": "protozoal infections; repeat after 14 days",
        "tag": ""
       },
       {
@@ -20206,7 +20270,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "Protozoal infections; lower dose 50 mg/kg q24h 3-5 days for severe infection",
+       "note": "severe protozoal infections: this lower dose for 3-5 days",
        "tag": ""
       }
      ],
@@ -20240,7 +20304,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "unstated",
-       "note": "Protozoal infections",
+       "note": "Protozoal infections; repeat after 14 days",
        "tag": ""
       }
      ],
@@ -20274,7 +20338,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "unstated",
-       "note": "Protozoal infections",
+       "note": "Protozoal infections; repeat after 14 days",
        "tag": ""
       }
      ],
@@ -20291,7 +20355,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "unstated",
-       "note": "Protozoal infections",
+       "note": "Protozoal infections; repeat after 14 days",
        "tag": ""
       }
      ],
@@ -20308,7 +20372,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "for 3-5 days",
        "tag": ""
       },
       {
@@ -20319,7 +20383,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "unstated",
-       "note": "",
+       "note": "bath for up to 24 hours",
        "tag": ""
       }
      ],
@@ -20336,7 +20400,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "q48h",
-       "note": "",
+       "note": "3 doses",
        "tag": ""
       },
       {
@@ -20347,7 +20411,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "for 3 days",
        "tag": ""
       }
      ],
@@ -20376,7 +20440,10 @@
        "tag": ""
       }
      ],
-     "info": []
+     "info": [
+      "Dermatophytosis: thin layer of cream q12h until 2 weeks after clinical cure and negative cultures",
+      "Bathe the area daily (miconazole/chlorhexidine); avoid products containing steroids"
+     ]
     },
     {
      "key": "Amphibians",
@@ -20621,7 +20688,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "unstated",
-       "note": "",
+       "note": "light sedation (snakes, lizards, chelonians); can be combined with ketamine/opioids/alpha-2 agonists",
        "tag": ""
       }
      ],
@@ -20688,7 +20755,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q48h",
-       "note": "",
+       "note": "may double the dose OR give q24h, not both",
        "tag": ""
       }
      ],
@@ -20738,7 +20805,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "for 4 weeks",
        "tag": ""
       }
      ],
@@ -20853,7 +20920,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "unstated",
-       "note": "Analgesia",
+       "note": "Analgesia; may cause marked respiratory depression, especially high doses in debilitated patients",
        "tag": ""
       }
      ],
@@ -21013,7 +21080,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "unstated",
-       "note": "",
+       "note": "repeat in 10 days",
        "tag": ""
       }
      ],
@@ -21047,7 +21114,7 @@
        "rate": "",
        "route": "Topical",
        "frequency": "unstated",
-       "note": "",
+       "note": "as needed",
        "tag": ""
       }
      ],
@@ -21064,7 +21131,7 @@
        "rate": "",
        "route": "Topical",
        "frequency": "q14d",
-       "note": "",
+       "note": "3 treatments",
        "tag": ""
       }
      ],
@@ -21081,7 +21148,7 @@
        "rate": "",
        "route": "Topical",
        "frequency": "q14d",
-       "note": "",
+       "note": "3 treatments",
        "tag": ""
       }
      ],
@@ -21098,7 +21165,7 @@
        "rate": "",
        "route": "SC",
        "frequency": "q4mo",
-       "note": "",
+       "note": "nematodes",
        "tag": ""
       }
      ],
@@ -21218,17 +21285,6 @@
        "frequency": "unstated",
        "note": "",
        "tag": ""
-      },
-      {
-       "low": 0.02,
-       "high": 0.02,
-       "unit": "mg",
-       "basis": "kg",
-       "rate": "hour",
-       "route": "IV",
-       "frequency": "cri",
-       "note": "",
-       "tag": ""
       }
      ],
      "info": []
@@ -21261,6 +21317,23 @@
        "rate": "",
        "route": "IM/SC/IV",
        "frequency": "unstated",
+       "note": "",
+       "tag": ""
+      }
+     ],
+     "info": []
+    },
+    {
+     "key": "Mammals",
+     "doses": [
+      {
+       "low": 0.02,
+       "high": 0.02,
+       "unit": "mg",
+       "basis": "kg",
+       "rate": "hour",
+       "route": "IV",
+       "frequency": "cri",
        "note": "",
        "tag": ""
       }
@@ -21415,28 +21488,6 @@
        "frequency": "unstated",
        "note": "",
        "tag": ""
-      },
-      {
-       "low": 1.0,
-       "high": 1.0,
-       "unit": "drop",
-       "basis": "animal",
-       "rate": "",
-       "route": "Ophthalmic",
-       "frequency": "q6-8h",
-       "note": "",
-       "tag": ""
-      },
-      {
-       "low": 2.0,
-       "high": 12.0,
-       "unit": "drop",
-       "basis": "animal",
-       "rate": "",
-       "route": "Otic",
-       "frequency": "q4-12h",
-       "note": "",
-       "tag": ""
       }
      ],
      "info": []
@@ -21452,7 +21503,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q12h",
-       "note": "in-water doses listed per species",
+       "note": "",
        "tag": ""
       },
       {
@@ -21480,7 +21531,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q12h",
-       "note": "in-water doses listed per species",
+       "note": "",
        "tag": ""
       },
       {
@@ -21542,6 +21593,34 @@
        "rate": "",
        "route": "PO",
        "frequency": "q6h",
+       "note": "",
+       "tag": ""
+      }
+     ],
+     "info": []
+    },
+    {
+     "key": "Mammals",
+     "doses": [
+      {
+       "low": 1.0,
+       "high": 1.0,
+       "unit": "drop",
+       "basis": "animal",
+       "rate": "",
+       "route": "Ophthalmic",
+       "frequency": "q6-8h",
+       "note": "",
+       "tag": ""
+      },
+      {
+       "low": 2.0,
+       "high": 12.0,
+       "unit": "drop",
+       "basis": "animal",
+       "rate": "",
+       "route": "Otic",
+       "frequency": "q4-12h",
        "note": "",
        "tag": ""
       }
@@ -21651,7 +21730,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q12h",
-       "note": "",
+       "note": "GI yeast overgrowth",
        "tag": ""
       }
      ],
@@ -21668,7 +21747,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q12h",
-       "note": "",
+       "note": "for 7-10 days",
        "tag": ""
       }
      ],
@@ -21692,7 +21771,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q12h",
-       "note": "although there are doubts about its efficacy; efficacy doubted",
+       "note": "macrorhabdiasis; efficacy is doubted",
        "tag": ""
       }
      ],
@@ -21709,7 +21788,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "for 10 days",
        "tag": ""
       }
      ],
@@ -21743,7 +21822,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "for 10 days",
        "tag": ""
       }
      ],
@@ -21869,7 +21948,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "maximum 8 weeks",
        "tag": ""
       }
      ],
@@ -22371,7 +22450,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "unstated",
-       "note": "",
+       "note": "1-hour bath",
        "tag": ""
       }
      ],
@@ -22525,7 +22604,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "unstated",
-       "note": "Egg retention: every 90 min, maximum 3 doses; give calcium first",
+       "note": "Egg retention: every 90 min, maximum 3 doses; give calcium first; start at the low end",
        "tag": ""
       }
      ],
@@ -22636,6 +22715,13 @@
       }
      ],
      "info": []
+    },
+    {
+     "key": "Snakes",
+     "doses": [],
+     "info": [
+      "Do NOT use paracetamol in snakes"
+     ]
     }
    ]
   },
@@ -22888,7 +22974,7 @@
        "rate": "",
        "route": "SC",
        "frequency": "q48h",
-       "note": "",
+       "note": "Pneumocystis pneumonia",
        "tag": ""
       }
      ],
@@ -23006,7 +23092,7 @@
        "rate": "",
        "route": "SC",
        "frequency": "q5-7d",
-       "note": "",
+       "note": "4 doses, osteoarthritis",
        "tag": ""
       }
      ],
@@ -23023,7 +23109,7 @@
        "rate": "",
        "route": "SC",
        "frequency": "q5-7d",
-       "note": "",
+       "note": "4 doses, osteoarthritis or idiopathic cystitis",
        "tag": ""
       }
      ],
@@ -23392,7 +23478,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q12h",
-       "note": "",
+       "note": "then reduce gradually to the lowest effective dose",
        "tag": ""
       }
      ],
@@ -23544,7 +23630,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q12h",
-       "note": "",
+       "note": "used in clinical cases",
        "tag": ""
       },
       {
@@ -23555,7 +23641,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q12h",
-       "note": "",
+       "note": "Amazon parrot pharmacokinetics: up to this may be needed for best effect",
        "tag": "ceiling"
       }
      ],
@@ -23692,7 +23778,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "q48h",
-       "note": "",
+       "note": "stay below this",
        "tag": "ceiling"
       }
      ],
@@ -23734,7 +23820,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "unstated",
-       "note": "",
+       "note": "repeat in 2-3 weeks",
        "tag": ""
       }
      ],
@@ -23819,7 +23905,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "2 doses",
        "tag": ""
       }
      ],
@@ -23836,7 +23922,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "unstated",
-       "note": "",
+       "note": "repeat in 2-3 weeks",
        "tag": ""
       }
      ],
@@ -23870,7 +23956,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "for 10 days",
        "tag": ""
       }
      ],
@@ -23904,7 +23990,7 @@
        "rate": "",
        "route": "In water",
        "frequency": "unstated",
-       "note": "",
+       "note": "repeat in 2-3 weeks",
        "tag": ""
       }
      ],
@@ -23921,7 +24007,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "unstated",
-       "note": "",
+       "note": "repeat in 14 days",
        "tag": ""
       }
      ],
@@ -23938,7 +24024,7 @@
        "rate": "",
        "route": "In food",
        "frequency": "q24h",
-       "note": "",
+       "note": "3 doses",
        "tag": ""
       },
       {
@@ -24033,7 +24119,7 @@
        "rate": "",
        "route": "IM/SC",
        "frequency": "q3d",
-       "note": "",
+       "note": "for 21-28 days, then q14d as needed",
        "tag": ""
       }
      ],
@@ -24050,7 +24136,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "q3-5d",
-       "note": "",
+       "note": "for 2-3 months",
        "tag": ""
       }
      ],
@@ -24185,7 +24271,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "unstated",
-       "note": "External bacteria and parasites",
+       "note": "External bacteria and parasites; for 30-60 minutes",
        "tag": ""
       },
       {
@@ -24196,7 +24282,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "unstated",
-       "note": "External bacteria and parasites; follow manufacturer’s recommendations for proprietary formulations",
+       "note": "External bacteria and parasites; follow manufacturer’s recommendations for proprietary formulations; prolonged immersion",
        "tag": ""
       },
       {
@@ -24207,7 +24293,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "unstated",
-       "note": "Plant disinfection",
+       "note": "Plant disinfection; for 5-10 minutes",
        "tag": ""
       }
      ],
@@ -24247,7 +24333,7 @@
        "rate": "",
        "route": "IM/IV",
        "frequency": "q24h",
-       "note": "",
+       "note": "as needed",
        "tag": ""
       }
      ],
@@ -24277,7 +24363,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "unstated",
-       "note": "",
+       "note": "repeat in 10 days",
        "tag": ""
       }
      ],
@@ -24345,7 +24431,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "unstated",
-       "note": "",
+       "note": "repeat in 10-14 days",
        "tag": ""
       }
      ],
@@ -24362,7 +24448,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "unstated",
-       "note": "",
+       "note": "repeat in 14 days",
        "tag": ""
       }
      ],
@@ -24418,7 +24504,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "unstated",
-       "note": "",
+       "note": "repeat in 10-14 days",
        "tag": ""
       }
      ],
@@ -24474,7 +24560,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "q7-21d",
-       "note": "",
+       "note": "3-hour bath",
        "tag": ""
       }
      ],
@@ -24491,7 +24577,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "q3wk",
-       "note": "",
+       "note": "3 doses",
        "tag": ""
       }
      ],
@@ -24516,7 +24602,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q8h",
-       "note": "",
+       "note": "urethral smooth muscle relaxation",
        "tag": ""
       }
      ],
@@ -24546,7 +24632,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q12h",
-       "note": "anti-inflammatory",
+       "note": "anti-inflammatory; for 3 days, then q24h for 3 days, then q48h",
        "tag": ""
       }
      ],
@@ -24563,7 +24649,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "anti-inflammatory",
+       "note": "anti-inflammatory; also used for lymphoma",
        "tag": ""
       },
       {
@@ -24574,7 +24660,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q12h",
-       "note": "postoperative management of adrenalectomy",
+       "note": "postoperative management of adrenalectomy; taper to q48h",
        "tag": ""
       }
      ],
@@ -24636,8 +24722,25 @@
        "rate": "",
        "route": "IM/SC/PO",
        "frequency": "q24h",
-       "note": "allergy, autoimmune disease",
+       "note": "allergy, autoimmune disease; up to this",
        "tag": "ceiling"
+      }
+     ],
+     "info": []
+    },
+    {
+     "key": "Mammals",
+     "doses": [
+      {
+       "low": 1.0,
+       "high": 1.0,
+       "unit": "drop",
+       "basis": "animal",
+       "rate": "",
+       "route": "Ophthalmic",
+       "frequency": "q4-24h",
+       "note": "Taper with response; rabbits are very steroid-sensitive",
+       "tag": ""
       }
      ],
      "info": []
@@ -24655,17 +24758,6 @@
        "frequency": "q24h",
        "note": "Anti-inflammatory",
        "tag": ""
-      },
-      {
-       "low": 1.0,
-       "high": 1.0,
-       "unit": "drop",
-       "basis": "animal",
-       "rate": "",
-       "route": "Ophthalmic",
-       "frequency": "q4-24h",
-       "note": "Taper with response; rabbits are very steroid-sensitive",
-       "tag": ""
       }
      ],
      "info": []
@@ -24681,7 +24773,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q12h",
-       "note": "Pruritus",
+       "note": "Pruritus; reduce to the minimum effective dose as soon as possible",
        "tag": ""
       }
      ],
@@ -24709,7 +24801,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "Lymphoma",
+       "note": "lymphoma: for 2 weeks, then 1 mg/kg (protocol, one green iguana)",
        "tag": ""
       },
       {
@@ -24720,7 +24812,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "Lymphoma",
+       "note": "lymphoma: after 2 weeks at 2 mg/kg (protocol, one green iguana)",
        "tag": ""
       }
      ],
@@ -24745,7 +24837,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q8h",
-       "note": "",
+       "note": "torticollis",
        "tag": ""
       }
      ],
@@ -24800,7 +24892,7 @@
        "rate": "",
        "route": "",
        "frequency": "unstated",
-       "note": "",
+       "note": "pseudopregnancy",
        "tag": ""
       }
      ],
@@ -25077,6 +25169,34 @@
      "info": []
     },
     {
+     "key": "Amphibians",
+     "doses": [
+      {
+       "low": 60.0,
+       "high": 100.0,
+       "unit": "mg",
+       "basis": "kg",
+       "rate": "",
+       "route": "ICe",
+       "frequency": "unstated",
+       "note": "EUTHANASIA dose",
+       "tag": "warning"
+      },
+      {
+       "low": 100.0,
+       "high": 400.0,
+       "unit": "mg",
+       "basis": "kg",
+       "rate": "",
+       "route": "Topical",
+       "frequency": "unstated",
+       "note": "EUTHANASIA dose; remove and rinse after induction",
+       "tag": "warning"
+      }
+     ],
+     "info": []
+    },
+    {
      "key": "Leopard frogs",
      "doses": [
       {
@@ -25104,29 +25224,7 @@
        "rate": "",
        "route": "ICe",
        "frequency": "unstated",
-       "note": "",
-       "tag": ""
-      },
-      {
-       "low": 60.0,
-       "high": 100.0,
-       "unit": "mg",
-       "basis": "kg",
-       "rate": "",
-       "route": "ICe",
-       "frequency": "unstated",
-       "note": "",
-       "tag": ""
-      },
-      {
-       "low": 100.0,
-       "high": 400.0,
-       "unit": "mg",
-       "basis": "kg",
-       "rate": "",
-       "route": "Topical",
-       "frequency": "unstated",
-       "note": "",
+       "note": "induction in 30 min, recovery in 24 h",
        "tag": ""
       }
      ],
@@ -25168,7 +25266,7 @@
        "rate": "",
        "route": "SC/PO",
        "frequency": "q12-24h",
-       "note": "",
+       "note": "hypertrophic cardiomyopathy",
        "tag": ""
       }
      ],
@@ -25185,7 +25283,7 @@
        "rate": "",
        "route": "IV",
        "frequency": "unstated",
-       "note": "Supraventricular tachycardia",
+       "note": "Supraventricular tachycardia; give IV slowly",
        "tag": ""
       }
      ],
@@ -25235,7 +25333,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "unstated",
-       "note": "pyrantel embonate/pamoate",
+       "note": "pyrantel embonate/pamoate; repeat in 10-21 days",
        "tag": ""
       }
      ],
@@ -25252,7 +25350,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "unstated",
-       "note": "pyrantel embonate",
+       "note": "pyrantel embonate; repeat in 14 days",
        "tag": ""
       }
      ],
@@ -25269,7 +25367,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "unstated",
-       "note": "pyrantel embonate/pamoate",
+       "note": "pyrantel embonate/pamoate; repeat as required",
        "tag": ""
       }
      ],
@@ -25286,7 +25384,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "unstated",
-       "note": "",
+       "note": "repeat in 14 days",
        "tag": ""
       }
      ],
@@ -25303,7 +25401,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "unstated",
-       "note": "",
+       "note": "repeat in 14 days",
        "tag": ""
       }
      ],
@@ -25362,7 +25460,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "Toxoplasmosis",
+       "note": "toxoplasmosis: for 3 days, then 1 mg/kg",
        "tag": ""
       },
       {
@@ -25373,7 +25471,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "Toxoplasmosis",
+       "note": "toxoplasmosis: after the first 3 days, for 28 days",
        "tag": ""
       },
       {
@@ -25399,7 +25497,9 @@
        "tag": ""
       }
      ],
-     "info": []
+     "info": [
+      "Monitor for folate deficiency and supplement folate"
+     ]
     },
     {
      "key": "Birds",
@@ -25412,7 +25512,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q12h",
-       "note": "",
+       "note": "for 28 days",
        "tag": ""
       }
      ],
@@ -25469,7 +25569,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q12h",
-       "note": "",
+       "note": "as a prokinetic",
        "tag": ""
       }
      ],
@@ -25486,7 +25586,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q12h",
-       "note": "",
+       "note": "as a prokinetic",
        "tag": ""
       }
      ],
@@ -25562,7 +25662,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "for 6 weeks, then reduce to 15 mg/kg",
        "tag": ""
       },
       {
@@ -25573,7 +25673,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "after the first 6 weeks, for 1 year",
        "tag": ""
       }
      ],
@@ -25601,7 +25701,12 @@
   "Rocuronium": {
    "page": 263,
    "aka": "Esmeron",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "فلج‌کننده‌ی عضلانی است و جای ضددرد یا بیهوشی را نمی‌گیرد.",
+     "en": "Neuromuscular blocker: not a substitute for analgesia or anaesthesia."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -25632,8 +25737,8 @@
        "rate": "",
        "route": "IM",
        "frequency": "unstated",
-       "note": "",
-       "tag": ""
+       "note": "NOT a substitute for analgesia or anaesthesia",
+       "tag": "warning"
       }
      ],
      "info": []
@@ -25657,7 +25762,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "liver support",
        "tag": ""
       }
      ],
@@ -25674,7 +25779,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "liver support",
        "tag": ""
       }
      ],
@@ -25691,7 +25796,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "liver support",
        "tag": ""
       }
      ],
@@ -25855,6 +25960,13 @@
      "info": []
     },
     {
+     "key": "Chelonians",
+     "doses": [],
+     "info": [
+      "Do NOT use selamectin in chelonians"
+     ]
+    },
+    {
      "key": "Bullfrogs",
      "doses": [
       {
@@ -25864,7 +25976,7 @@
        "basis": "kg",
        "rate": "",
        "route": "",
-       "frequency": "unstated",
+       "frequency": "once",
        "note": "",
        "tag": ""
       }
@@ -25890,7 +26002,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "unstated",
-       "note": "",
+       "note": "repeat in 7-10 days",
        "tag": ""
       }
      ],
@@ -26044,7 +26156,9 @@
        "tag": ""
       }
      ],
-     "info": []
+     "info": [
+      "Gas chamber, cane toads: 1.75% caused loss of righting reflex within 15 min in half of them"
+     ]
     }
    ]
   },
@@ -26188,7 +26302,8 @@
       }
      ],
      "info": [
-      "Severe acidosis: mmol needed = base deficit × 0.5 (or 0.3) × kg; half slowly IV over 3-4 h then re-check"
+      "Severe acidosis: mmol needed = base deficit × 0.5 (or 0.3) × kg; half slowly IV over 3-4 h then re-check",
+      "Avoid over-alkalinisation; re-check blood gases"
      ]
     },
     {
@@ -26217,12 +26332,13 @@
        "rate": "",
        "route": "IV",
        "frequency": "unstated",
-       "note": "Hypotension/shock: 7.5% NaCl over 5-10 min",
+       "note": "Hypotension/shock: 7.5% NaCl over 5-10 min; route not printed in the book",
        "tag": ""
       }
      ],
      "info": [
-      "Corneal oedema: ointment q4-24h"
+      "Corneal oedema: ointment q4-24h",
+      "Hypertonic: use with caution, alongside other fluid replacement"
      ]
     },
     {
@@ -26236,7 +26352,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "unstated",
-       "note": "External protozoans",
+       "note": "External protozoans; 24-hour bath for 3-5 days",
        "tag": ""
       }
      ],
@@ -26253,7 +26369,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "unstated",
-       "note": "External protozoans",
+       "note": "External protozoans; 24-hour bath for 3-5 days",
        "tag": ""
       },
       {
@@ -26264,7 +26380,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "q7d",
-       "note": "Ectoparasite control",
+       "note": "Ectoparasite control; 5-10 minute bath",
        "tag": ""
       },
       {
@@ -26275,7 +26391,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "unstated",
-       "note": "Osmoregulation",
+       "note": "Osmoregulation; prolonged immersion",
        "tag": ""
       }
      ],
@@ -26310,6 +26426,41 @@
       }
      ],
      "info": []
+    },
+    {
+     "key": "Guinea pigs",
+     "doses": [],
+     "info": [
+      "Do NOT use streptomycin in this species"
+     ]
+    },
+    {
+     "key": "Hamsters",
+     "doses": [],
+     "info": [
+      "Do NOT use streptomycin in this species"
+     ]
+    },
+    {
+     "key": "Rats",
+     "doses": [],
+     "info": [
+      "Do NOT use streptomycin in this species"
+     ]
+    },
+    {
+     "key": "Mice",
+     "doses": [],
+     "info": [
+      "Do NOT use streptomycin in this species"
+     ]
+    },
+    {
+     "key": "Gerbils",
+     "doses": [],
+     "info": [
+      "Do NOT use streptomycin in this species"
+     ]
     }
    ]
   },
@@ -26457,7 +26608,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "once",
-       "note": "",
+       "note": "first dose, then 25 mg/kg q24h",
        "tag": ""
       },
       {
@@ -26468,7 +26619,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "after the 50 mg/kg first dose, for 10-20 days",
        "tag": ""
       }
      ],
@@ -26485,7 +26636,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "once",
-       "note": "",
+       "note": "first dose, then 25 mg/kg q24h",
        "tag": ""
       },
       {
@@ -26496,7 +26647,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "after the 50 mg/kg first dose, for 5-10 days",
        "tag": ""
       }
      ],
@@ -26513,7 +26664,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "for 2-5 days, repeat in 5 days",
        "tag": ""
       },
       {
@@ -26524,7 +26675,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "alternative: for 5-7 days",
        "tag": ""
       }
      ],
@@ -26541,7 +26692,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "once",
-       "note": "",
+       "note": "first dose, then 25 mg/kg q24h",
        "tag": ""
       },
       {
@@ -26552,7 +26703,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "after the 50 mg/kg first dose, for 10-20 days",
        "tag": ""
       }
      ],
@@ -26569,7 +26720,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "once",
-       "note": "",
+       "note": "first dose, then 25 mg/kg q24h",
        "tag": ""
       },
       {
@@ -26580,7 +26731,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "after the 50 mg/kg first dose",
        "tag": ""
       }
      ],
@@ -26614,7 +26765,7 @@
        "rate": "",
        "route": "In water",
        "frequency": "q24h",
-       "note": "",
+       "note": "2 days on, 3 days off, 2 days on",
        "tag": ""
       }
      ],
@@ -26631,7 +26782,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "once",
-       "note": "",
+       "note": "first dose, then 45 mg/kg q24h",
        "tag": ""
       },
       {
@@ -26642,7 +26793,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "after the 90 mg/kg first dose, for 5-7 days",
        "tag": ""
       }
      ],
@@ -26734,7 +26885,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q12h",
-       "note": "",
+       "note": "reported dose; 20-30 mg/kg appears clinically effective",
        "tag": ""
       },
       {
@@ -26745,7 +26896,7 @@
        "rate": "",
        "route": "",
        "frequency": "unstated",
-       "note": "",
+       "note": "appears clinically effective for dermatophytosis; route and interval not stated",
        "tag": ""
       }
      ],
@@ -26762,7 +26913,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "for 4-6 weeks",
        "tag": ""
       }
      ],
@@ -26849,7 +27000,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "unstated",
-       "note": "",
+       "note": "emergency",
        "tag": ""
       }
      ],
@@ -27012,6 +27163,41 @@
    "info": [],
    "species": [
     {
+     "key": "Rabbits",
+     "doses": [],
+     "info": [
+      "Do NOT use ticarcillin in this species"
+     ]
+    },
+    {
+     "key": "Guinea pigs",
+     "doses": [],
+     "info": [
+      "Do NOT use ticarcillin in this species"
+     ]
+    },
+    {
+     "key": "Hamsters",
+     "doses": [],
+     "info": [
+      "Do NOT use ticarcillin in this species"
+     ]
+    },
+    {
+     "key": "Gerbils",
+     "doses": [],
+     "info": [
+      "Do NOT use ticarcillin in this species"
+     ]
+    },
+    {
+     "key": "Chinchillas",
+     "doses": [],
+     "info": [
+      "Do NOT use ticarcillin in this species"
+     ]
+    },
+    {
      "key": "Birds",
      "doses": [
       {
@@ -27106,7 +27292,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "q24-72h",
-       "note": "",
+       "note": "give fluids too, especially if hydration is poor or uncertain",
        "tag": ""
       }
      ],
@@ -27156,7 +27342,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "for 2-3 days, repeat in 7-14 days",
        "tag": ""
       }
      ],
@@ -27173,7 +27359,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "2 doses; repeat weekly as needed",
        "tag": ""
       }
      ],
@@ -27190,7 +27376,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "Coccidiosis",
+       "note": "Coccidiosis; 2 doses; repeat weekly for 3 weeks",
        "tag": ""
       }
      ],
@@ -27207,7 +27393,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "q48h",
-       "note": "",
+       "note": "1-4 hour bath, 3 times",
        "tag": ""
       }
      ],
@@ -27345,7 +27531,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q6h",
-       "note": "",
+       "note": "reaches human therapeutic levels; analgesic response for 6 h",
        "tag": ""
       }
      ],
@@ -27362,7 +27548,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q12h",
-       "note": "",
+       "note": "reaches human therapeutic levels",
        "tag": ""
       }
      ],
@@ -27436,7 +27622,7 @@
        "unit": "drop",
        "basis": "animal",
        "rate": "",
-       "route": "",
+       "route": "Ophthalmic",
        "frequency": "q12h",
        "note": "",
        "tag": ""
@@ -27468,7 +27654,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "unstated",
-       "note": "",
+       "note": "anaesthesia induction",
        "tag": ""
       },
       {
@@ -27479,7 +27665,7 @@
        "rate": "",
        "route": "Immersion",
        "frequency": "unstated",
-       "note": "",
+       "note": "anaesthesia maintenance",
        "tag": ""
       }
      ],
@@ -27811,7 +27997,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "coccidiosis, for 7 days",
        "tag": ""
       }
      ],
@@ -27845,7 +28031,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "q48h",
-       "note": "",
+       "note": "for 10 days",
        "tag": ""
       },
       {
@@ -27856,7 +28042,7 @@
        "rate": "",
        "route": "In food",
        "frequency": "q24h",
-       "note": "",
+       "note": "for 10 days",
        "tag": ""
       }
      ],
@@ -27881,7 +28067,7 @@
        "rate": "",
        "route": "Ophthalmic",
        "frequency": "unstated",
-       "note": "",
+       "note": "repeat after 20-30 min if necessary",
        "tag": ""
       }
      ],
@@ -27898,7 +28084,7 @@
        "rate": "",
        "route": "Ophthalmic",
        "frequency": "unstated",
-       "note": "",
+       "note": "repeat after 20-30 min if necessary",
        "tag": ""
       }
      ],
@@ -27915,7 +28101,7 @@
        "rate": "",
        "route": "Ophthalmic",
        "frequency": "unstated",
-       "note": "",
+       "note": "repeat after 20-30 min if necessary",
        "tag": ""
       }
      ],
@@ -27932,11 +28118,25 @@
        "rate": "",
        "route": "Ophthalmic",
        "frequency": "unstated",
-       "note": "",
+       "note": "repeat after 20-30 min if necessary",
        "tag": ""
       }
      ],
      "info": []
+    },
+    {
+     "key": "Birds",
+     "doses": [],
+     "info": [
+      "Ineffective in birds and reptiles"
+     ]
+    },
+    {
+     "key": "Reptiles",
+     "doses": [],
+     "info": [
+      "Ineffective in birds and reptiles"
+     ]
     }
    ]
   },
@@ -27951,6 +28151,27 @@
    ],
    "info": [],
    "species": [
+    {
+     "key": "Rabbits",
+     "doses": [],
+     "info": [
+      "Not recommended except by nebulisation as for birds (100 mg in 5 ml DMSO + 10 ml saline)"
+     ]
+    },
+    {
+     "key": "Guinea pigs",
+     "doses": [],
+     "info": [
+      "Not recommended except by nebulisation as for birds (100 mg in 5 ml DMSO + 10 ml saline)"
+     ]
+    },
+    {
+     "key": "Hamsters",
+     "doses": [],
+     "info": [
+      "Not recommended except by nebulisation as for birds (100 mg in 5 ml DMSO + 10 ml saline)"
+     ]
+    },
     {
      "key": "Rats",
      "doses": [
@@ -27984,6 +28205,20 @@
       }
      ],
      "info": []
+    },
+    {
+     "key": "Chinchillas",
+     "doses": [],
+     "info": [
+      "Not recommended except by nebulisation as for birds (100 mg in 5 ml DMSO + 10 ml saline)"
+     ]
+    },
+    {
+     "key": "Degus",
+     "doses": [],
+     "info": [
+      "Not recommended except by nebulisation as for birds (100 mg in 5 ml DMSO + 10 ml saline)"
+     ]
     },
     {
      "key": "Ferrets",
@@ -28041,7 +28276,7 @@
        "rate": "",
        "route": "In water",
        "frequency": "unstated",
-       "note": "",
+       "note": "for 7-10 days",
        "tag": ""
       }
      ],
@@ -28158,7 +28393,12 @@
   "Verapamil": {
    "page": 296,
    "aka": "Cordilox, Securon, Verapamil",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "خرگوش: تزریق سریع IV می‌تواند باعث نارسایی قلب و مرگ ناگهانی شود؛ SC یا PO ترجیح دارد.",
+     "en": "Rabbits: rapid IV can cause cardiac failure and sudden death; SC or PO preferred."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -28172,8 +28412,8 @@
        "rate": "",
        "route": "SC/PO/IV",
        "frequency": "q8h",
-       "note": "",
-       "tag": ""
+       "note": "after surgery, 9 doses; IV very slowly: rapid IV can kill, so SC/PO preferred",
+       "tag": "warning"
       },
       {
        "low": 2.5,
@@ -28230,7 +28470,7 @@
        "rate": "",
        "route": "IV",
        "frequency": "unstated",
-       "note": "",
+       "note": "part of a lymphoma chemotherapy protocol",
        "tag": ""
       }
      ],
@@ -28490,7 +28730,12 @@
   "Vitamin B complex": {
    "page": 299,
    "aka": "Anivit 4BC, Duphafral Extravite, Dupharal, Multivitamin injection, Vitamin B tablets",
-   "warnings": [],
+   "warnings": [
+    {
+     "fa": "پرندگان: ویتامین B6 (pyridoxine) از ۳ mg/kg بیشتر نشود؛ مرگ حاد در پرندگان شکاری و کبوتر گزارش شده.",
+     "en": "Birds: do not exceed 3 mg/kg pyridoxine; acute death reported in raptors and pigeons."
+    }
+   ],
    "info": [],
    "species": [
     {
@@ -28504,7 +28749,7 @@
        "rate": "",
        "route": "IM/SC",
        "frequency": "q24h",
-       "note": "",
+       "note": "or as required",
        "tag": ""
       }
      ],
@@ -28521,7 +28766,7 @@
        "rate": "",
        "route": "IM/SC",
        "frequency": "q24h",
-       "note": "",
+       "note": "or as required",
        "tag": ""
       }
      ],
@@ -28536,7 +28781,7 @@
        "unit": "ml",
        "basis": "kg",
        "rate": "",
-       "route": "IM",
+       "route": "SC/IM",
        "frequency": "unstated",
        "note": "",
        "tag": ""
@@ -28555,7 +28800,7 @@
        "rate": "",
        "route": "IM/SC",
        "frequency": "q24h",
-       "note": "",
+       "note": "or as required",
        "tag": ""
       }
      ],
@@ -28572,7 +28817,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "q24h",
-       "note": "",
+       "note": "or as required",
        "tag": ""
       }
      ],
@@ -28614,7 +28859,7 @@
        "rate": "",
        "route": "IM/SC",
        "frequency": "q12-24h",
-       "note": "",
+       "note": "for several days until signs resolve",
        "tag": ""
       }
      ],
@@ -28631,7 +28876,7 @@
        "rate": "",
        "route": "IM/SC",
        "frequency": "q12-24h",
-       "note": "",
+       "note": "for several days until signs resolve",
        "tag": ""
       }
      ],
@@ -28926,7 +29171,7 @@
        "rate": "",
        "route": "IM/PO",
        "frequency": "q7d",
-       "note": "",
+       "note": "oral may be safer than IM",
        "tag": ""
       }
      ],
@@ -29007,7 +29252,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "unstated",
-       "note": "macropods",
+       "note": "macropods; after capture restraint",
        "tag": ""
       }
      ],
@@ -29024,7 +29269,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "q7d",
-       "note": "",
+       "note": "psittacids with hypovitaminosis E; in raptors give once only (capture myopathy)",
        "tag": ""
       }
      ],
@@ -29041,7 +29286,7 @@
        "rate": "",
        "route": "IM",
        "frequency": "q24h",
-       "note": "",
+       "note": "for 7-14 days",
        "tag": ""
       }
      ],
@@ -29170,7 +29415,10 @@
        "tag": ""
       }
      ],
-     "info": []
+     "info": [
+      "After diphacinone/unknown poison: check PT 2 days after stopping and extend therapy if raised",
+      "Restrict activity for 1 week after treatment"
+     ]
     },
     {
      "key": "Sugar gliders",
@@ -29234,7 +29482,7 @@
        "rate": "",
        "route": "IM/PO",
        "frequency": "q6-12h",
-       "note": "",
+       "note": "until stable, then q24h",
        "tag": ""
       }
      ],
@@ -29276,7 +29524,7 @@
        "rate": "",
        "route": "Topical",
        "frequency": "unstated",
-       "note": "",
+       "note": "fungal keratitis",
        "tag": ""
       }
      ],
@@ -29457,7 +29705,7 @@
        "rate": "",
        "route": "ICe",
        "frequency": "q12-24h",
-       "note": "",
+       "note": "analgesic in Xenopus laboratory studies",
        "tag": ""
       }
      ],
@@ -29482,7 +29730,7 @@
        "rate": "",
        "route": "PO",
        "frequency": "q24h",
-       "note": "",
+       "note": "for 3 days",
        "tag": ""
       }
      ],
