@@ -19,6 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupCalculator();
   window.addEventListener("hashchange", applyMode);
   applyMode();
+  wakeServer();
 });
 
 const isExotic = () => mode === "exotics";
@@ -41,14 +42,71 @@ async function applyMode() {
   if (!mode || INDEXES[mode]) return;
   const wanted = mode;
   try {
-    const r = await fetch(REFS[wanted] + "drugs");
-    if (!r.ok) throw new Error(r.status);
-    INDEXES[wanted] = await r.json();
+    INDEXES[wanted] = await loadJson(REFS[wanted] + "drugs", fresh => {
+      INDEXES[wanted] = fresh;
+      if (mode === wanted) DRUG_INDEX = fresh;
+    });
     if (mode === wanted) {
       DRUG_INDEX = INDEXES[wanted];
       $("drugSearch").dispatchEvent(new Event("input"));
     }
   } catch(e) { console.error("Index load failed", e); }
+}
+
+// ── A sleeping host ──────────────────────────────────────────
+// The free host sleeps when idle and takes up to a minute to wake. The service worker shows a
+// stored copy after a few seconds; here the vet is told, and the fresh answer replaces it.
+let waiting = 0, stale = 0;
+
+function showWake() {
+  const box = $("wakeBanner");
+  box.hidden = !(waiting || stale);
+  box.textContent = stale
+    ? t("نسخه‌ی ذخیره‌شده نمایش داده می‌شود؛ منتظر پاسخ سرور هستیم (تا یک دقیقه) و به‌محض رسیدن، اطلاعات تازه جایگزین می‌شود.",
+        "Showing the stored copy while the server answers (up to a minute); fresh data replaces it as soon as it arrives.")
+    : t("سرور پاسخ نمی‌دهد؛ احتمالاً در حال بیدار شدن است و تا یک دقیقه طول می‌کشد. لطفاً صبر کنید…",
+        "The server is not answering yet; it is probably waking up and may take up to a minute. Please wait…");
+}
+
+async function loadJson(url, apply) {
+  let counted = false;
+  const timer = setTimeout(() => { counted = true; waiting++; showWake(); }, 4500);
+  try {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(r.status);
+    const data = await r.json();
+    if (r.headers.get("X-From-Cache") === "1") keepFresh(url, data, apply);
+    return data;
+  } finally {
+    clearTimeout(timer);
+    if (counted) { waiting--; showWake(); }
+  }
+}
+
+// Ask again, with no waiting rule, until the server answers
+async function keepFresh(url, old, apply) {
+  stale++;
+  showWake();
+  try {
+    for (let attempt = 0; attempt < 10; attempt++) {
+      try {
+        const r = await fetch(url, {headers: {"X-Fresh": "1"}});
+        if (r.ok) {
+          const fresh = await r.json();
+          if (JSON.stringify(fresh) !== JSON.stringify(old)) apply(fresh);
+          return;
+        }
+      } catch(e) { /* still asleep */ }
+      await new Promise(resolve => setTimeout(resolve, 6000));
+    }
+  } finally { stale--; showWake(); }
+}
+
+// Wake the host the moment the app opens, and store both drug lists for the next visit
+function wakeServer() {
+  fetch("/health", {cache: "no-store"})
+    .then(r => r.ok && Promise.all(Object.values(REFS).map(base => fetch(base + "drugs").catch(() => {}))))
+    .catch(() => {});
 }
 
 function clearWeight() {
@@ -81,6 +139,7 @@ function applyLang() {
   document.querySelectorAll("[data-fa-ph][data-en-ph]").forEach(el => {
     el.placeholder = currentLang === "fa" ? el.dataset.faPh : el.dataset.enPh;
   });
+  showWake();
   if (currentDrug) {
     renderSpeciesSelect();
     renderTabs();
@@ -154,9 +213,14 @@ async function selectDrug(name) {
   let data;
   const wanted = mode;
   try {
-    const r = await fetch(REFS[wanted] + "drug/" + encodeURIComponent(name));
-    if (!r.ok) throw new Error(r.status);
-    data = await r.json();
+    data = await loadJson(REFS[wanted] + "drug/" + encodeURIComponent(name), fresh => {
+      // the stored copy was out of date: show the new one, unless the vet has moved on
+      if (mode !== wanted || currentDrug?.name !== name) return;
+      currentDrug = fresh;
+      renderSpeciesSelect();
+      renderTabs();
+      renderDoses();
+    });
   } catch(e) { console.error("Drug load failed", e); return; }
   if (mode !== wanted) return;
 
@@ -664,6 +728,7 @@ function setupTabs() {
 // Exotic reference only: what the book lists against this drug, in our own words
 function renderSafety() {
   const part = (title, note) => {
+    if (note === undefined) return [];   // an older stored copy that never had this field
     const head = el("h4", "", title);
     if (!note) return [head, el("p", "", t("کتاب موردی ذکر نکرده است؛ این به معنی بی‌خطر بودن نیست.",
                                             "The book records nothing here; that does not mean it is safe."))];

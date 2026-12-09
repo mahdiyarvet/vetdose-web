@@ -6,7 +6,7 @@
   <title>VetDose Pro — محاسبه‌گر دوز داروهای دامپزشکی</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='fonts.css') }}"/>
   <link rel="stylesheet" href="{{ url_for('static', filename='tabler-icons.css') }}"/>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=15) }}"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=16) }}"/>
   <!-- PWA -->
   <link rel="manifest" href="/manifest.json"/>
   <meta name="theme-color" content="#2dd4a7"/>
@@ -35,6 +35,9 @@
 </header>
 
 <main class="container">
+
+  <!-- the free host sleeps when idle: say so while it wakes -->
+  <div id="wakeBanner" class="wake-banner" role="status" hidden></div>
 
   <!-- ── Home: choose the reference ── -->
   <section id="refChooser" class="ref-chooser">
@@ -203,7 +206,7 @@
 </footer>
 
 <script src="{{ url_for('static', filename='calc.js', v=12) }}"></script>
-<script src="{{ url_for('static', filename='app.js', v=21) }}"></script>
+<script src="{{ url_for('static', filename='app.js', v=22) }}"></script>
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/sw.js', {scope: '/'});

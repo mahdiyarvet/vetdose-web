@@ -131,6 +131,8 @@ body:not([data-lang="en"]) .dose-amount { text-align:right; }
 .safety-box h4 { margin:10px 0 4px; font-size:13px; color:var(--text); }
 .safety-box ul { margin:0; padding-inline-start:18px; }
 
+.wake-banner { margin:0 0 14px; padding:10px 14px; border-radius:12px; background:#2b2314; border:1px solid #7a5b23; color:#ffd88a; font-size:13px; line-height:1.8; }
+
 /* Results */
 .result-box { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px; }
 .result-box[hidden] { display:none; }
