@@ -116,6 +116,12 @@ def manifest():
                                mimetype="application/manifest+json")
 
 
+@app.route("/health")
+def health():
+    """Tiny keep-alive target for the uptime monitor (no template, no data)"""
+    return "ok", 200, {"Cache-Control": "no-store"}
+
+
 @app.route("/")
 def index():
     return render_template("index.html")
