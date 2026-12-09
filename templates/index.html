@@ -6,7 +6,7 @@
   <title>VetDose Pro — محاسبه‌گر دوز داروهای دامپزشکی</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='fonts.css') }}"/>
   <link rel="stylesheet" href="{{ url_for('static', filename='tabler-icons.css') }}"/>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=16) }}"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=17) }}"/>
   <!-- PWA -->
   <link rel="manifest" href="/manifest.json"/>
   <meta name="theme-color" content="#2dd4a7"/>
@@ -30,7 +30,7 @@
   </div>
   <div class="top-actions">
     <a id="backHome" class="lang-toggle" href="#" data-fa="مرجع‌ها" data-en="References">مرجع‌ها</a>
-    <button id="langToggle" class="lang-toggle">EN / فا</button>
+    <button id="langToggle" class="lang-toggle" type="button" aria-label="Change language / تغییر زبان">EN / فا</button>
   </div>
 </header>
 
@@ -43,12 +43,12 @@
   <section id="refChooser" class="ref-chooser">
     <h2 data-fa="مرجع را انتخاب کنید" data-en="Choose a reference">مرجع را انتخاب کنید</h2>
     <a class="card ref-card" href="#plumbs">
-      <span class="ref-icon">🐕🐎</span>
+      <span class="ref-icons" data-icons="dog cat horse" aria-hidden="true"></span>
       <span class="ref-title">Plumb's</span>
       <span class="ref-sub" data-fa="سگ، گربه، اسب، دام و… — Veterinary Drug Handbook ویرایش دهم" data-en="Dogs, cats, horses, farm animals… — Veterinary Drug Handbook, 10th ed.">سگ، گربه، اسب، دام و… — Veterinary Drug Handbook ویرایش دهم</span>
     </a>
     <a class="card ref-card exotic" href="#exotics">
-      <span class="ref-icon">🐇🦜🦎</span>
+      <span class="ref-icons" data-icons="rabbit bird lizard" aria-hidden="true"></span>
       <span class="ref-title">BSAVA Exotic Pets</span>
       <span class="ref-sub" data-fa="فقط حیوانات اگزوتیک: پستانداران کوچک، پرنده، خزنده، دوزیست، ماهی — ویرایش دهم" data-en="Exotics only: small mammals, birds, reptiles, amphibians, fish — 10th ed.">فقط حیوانات اگزوتیک: پستانداران کوچک، پرنده، خزنده، دوزیست، ماهی — ویرایش دهم</span>
     </a>
@@ -103,7 +103,7 @@
       <div class="calc-grid">
         <div class="calc-field">
           <label for="speciesSelect" data-fa="گونه حیوان" data-en="Species">گونه حیوان</label>
-          <select id="speciesSelect"></select>
+          <div class="select-icon-wrap"><span id="speciesIcon" class="species-badge" aria-hidden="true"></span><select id="speciesSelect"></select></div>
         </div>
         <div class="calc-field step">
           <label for="weightInput">
@@ -206,7 +206,8 @@
 </footer>
 
 <script src="{{ url_for('static', filename='calc.js', v=12) }}"></script>
-<script src="{{ url_for('static', filename='app.js', v=22) }}"></script>
+<script src="{{ url_for('static', filename='species-icons.js', v=1) }}"></script>
+<script src="{{ url_for('static', filename='app.js', v=23) }}"></script>
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/sw.js', {scope: '/'});
