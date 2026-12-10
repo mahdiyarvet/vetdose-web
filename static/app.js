@@ -23,18 +23,11 @@ document.addEventListener("DOMContentLoaded", () => {
   wakeServer();
 });
 
-// Icons are drawn (species-icons.js), not emoji: the home cards, and a badge beside the species select
+// Species pictures (species-icons.js) on the home cards; the species list itself is species-picker.js
 function setupSpeciesIcons() {
   document.querySelectorAll("[data-icons]").forEach(el => {
     el.innerHTML = el.dataset.icons.split(" ").map(speciesIconByName).join("");
   });
-  const sel = $("speciesSelect"), badge = $("speciesIcon");
-  const update = () => {
-    const s = currentDrug?.species?.[+sel.value];
-    badge.innerHTML = s && sel.value !== "" ? speciesIcon(s.emoji) : "";
-  };
-  sel.addEventListener("change", update);
-  new MutationObserver(update).observe(sel, { childList: true });
 }
 
 const isExotic = () => mode === "exotics";
@@ -268,7 +261,7 @@ function renderSpeciesSelect() {
   const sel = $("speciesSelect");
   const chosen = sel.value;   // keep the species across a language switch
   const species = currentDrug.species || [];
-  const option = (s, i) => `<option value="${i}">${t(s.label_fa, s.label_en)}</option>`;
+  const option = (s, i) => `<option value="${i}" data-icon="${speciesIconFor(s)}">${t(s.label_fa, s.label_en)}</option>`;
   if (isExotic()) {
     // grouped by class, and never preselected when there is more than one: the vet picks the patient
     const groups = new Map();
@@ -779,7 +772,7 @@ function renderTabs() {
     }
     (currentDrug.species||[]).forEach(s => {
       const raw = (s.text||"").replace(new RegExp("^"+escRegex(s.key)+":?\\s*","i"),"").trim();
-      if (raw) html += `<span class="sp-head">${speciesIcon(s.emoji)}${s.label_en}</span>\n${highlight(raw)}\n\n`;
+      if (raw) html += `<span class="sp-head">${speciesIcon(s)}${s.label_en}</span>\n${highlight(raw)}\n\n`;
     });
     if (isExotic()) html = currentDrug.species.map(exoticList).join("\n\n");
     dosageEl.innerHTML = (notice ? `<span class="dose-warning data-notice">${esc(notice)}</span>\n` : "") +
@@ -829,7 +822,7 @@ function exoticList(species) {
     return `• ${head}${d.note ? " — " + esc(d.note) : ""}`;
   });
   const notes = species.info.map(text => `• ${esc(text)}`);
-  return `<span class="sp-head">${speciesIcon(species.emoji)}${esc(species.label_en)}</span>\n${[...doses, ...notes].join("\n")}`;
+  return `<span class="sp-head">${speciesIcon(species)}${esc(species.label_en)}</span>\n${[...doses, ...notes].join("\n")}`;
 }
 
 // ── Helpers ──────────────────────────────────────────────────

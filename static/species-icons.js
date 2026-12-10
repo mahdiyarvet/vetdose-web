@@ -70,13 +70,39 @@
     const first = Array.from(String(emoji || ""))[0] || "";
     return MAP[first] || "paw";
   };
-  // Real photos (static/animals/*.webp, CC0, see static/animals/credits.json). The picture itself comes
-  // from style.css, so the service worker stores it with the stylesheet. Without a photo: the line-art icon.
+
+  // The species' own name picks its photo first, so two different animals never share one picture
+  // (a sugar glider is not a guinea pig); the emoji is only the fallback. Checked in order: first match wins.
+  const BY_NAME = [
+    [/sugar glider/, "sugarglider"], [/hedgehog/, "hedgehog"], [/chinchilla/, "chinchilla"],
+    [/hamster/, "hamster"], [/gerbil/, "gerbil"], [/degu/, "degu"], [/prairie dog/, "prairiedog"],
+    [/guinea pig/, "rodent"], [/^rats?$/, "rat"], [/^mice$|^mouse$/, "mouse"], [/rodent|small mammal/, "rodent"],
+    [/marsupial|wallab|kangaroo/, "marsupial"], [/lemur|prosimian/, "lemur"], [/marmoset/, "marmoset"],
+    [/primate|monkey|macaque/, "primate"], [/ferret/, "ferret"], [/rabbit/, "rabbit"],
+    [/pigeon|dove/, "pigeon"], [/raptor|kestrel|hawk|eagle|buzzard|falcon|owl/, "raptor"],
+    [/chicken|poultry|hen/, "chicken"], [/duck|waterfowl|goose|swan/, "duck"],
+    [/cockatiel|parakeet|budgerigar|small psittacid/, "budgie"],
+    [/passerine|finch|canar|thrush|ornamental bird/, "finch"],
+    [/bearded dragon/, "beardeddragon"], [/chameleon/, "chameleon"], [/gecko/, "gecko"],
+    [/tortoise|box turtle/, "tortoise"], [/koi/, "koi"], [/shark/, "shark"]
+  ];
+  window.speciesIconFor = function (species) {
+    const name = String(species?.key || species?.label_en || "").toLowerCase();
+    // a species whose own photo is not here yet keeps the photo of its emoji (never a blank paw)
+    for (const [re, icon] of BY_NAME) if (re.test(name) && PHOTOS.has(icon)) return icon;
+    return window.speciesIconName(species?.emoji);
+  };
+
+  // Real photos (static/animals/*.webp, CC0/public domain, see static/animals/credits.json). The picture itself
+  // comes from style.css, so the service worker stores it with the stylesheet. Without a photo: the line-art icon.
   const PHOTOS = new Set(["dog", "cat", "horse", "cow", "pig", "sheep", "goat", "rabbit", "rodent", "ferret",
-                          "bird", "lizard", "snake", "turtle", "frog", "fish"]);
+                          "bird", "lizard", "snake", "turtle", "frog", "fish",
+                          "sugarglider", "hedgehog", "chinchilla", "hamster"]);
   const icon = (name) => PHOTOS.has(name)
     ? `<span class="sp-icon sp-photo" data-icon="${name}"></span>`
     : `<span class="sp-icon" data-icon="${name}">${ICONS[name] || ICONS.paw}</span>`;
-  window.speciesIcon = function (emoji) { return icon(window.speciesIconName(emoji)); };
+  window.speciesIcon = function (species) {
+    return icon(typeof species === "string" ? window.speciesIconName(species) : window.speciesIconFor(species));
+  };
   window.speciesIconByName = function (name) { return icon(name); };
 })();

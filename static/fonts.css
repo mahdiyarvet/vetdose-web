@@ -1,7 +1,8 @@
-/* Vazirmatn - Arabic + Latin */
-@font-face{font-family:'Vazirmatn';font-style:normal;font-weight:100 900;font-display:swap;src:url('/static/fonts/Dxxo8j6PP2D_kU2muijlHcWW.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0780-07BF,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:'Vazirmatn';font-style:normal;font-weight:100 900;font-display:swap;src:url('/static/fonts/Dxxo8j6PP2D_kU2muijlGMWWMmk.woff2') format('woff2');unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Vazirmatn';font-style:normal;font-weight:100 900;font-display:swap;src:url('/static/fonts/Dxxo8j6PP2D_kU2muijlE8WWMmk.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-
-/* Inter - Latin */
-@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('/static/fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* VD Sans: IBM Plex Sans Arabic (Persian) + IBM Plex Sans (Latin), cut down to the letters the site uses.
+   SIL Open Font License 1.1 (static/fonts/OFL-*.txt). The OFL reserves the name "Plex" for the original
+   fonts, so these cut-down copies are named VD Sans. */
+@font-face{font-family:'VD Sans FA';font-style:normal;font-weight:400;font-display:swap;size-adjust:107%;src:url('/static/fonts/vd-sans-fa-400.woff2?v=1') format('woff2');unicode-range:U+0020,U+00A0,U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+2066-2069,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'VD Sans FA';font-style:normal;font-weight:500;font-display:swap;size-adjust:107%;src:url('/static/fonts/vd-sans-fa-500.woff2?v=1') format('woff2');unicode-range:U+0020,U+00A0,U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+2066-2069,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'VD Sans FA';font-style:normal;font-weight:600;font-display:swap;size-adjust:107%;src:url('/static/fonts/vd-sans-fa-600.woff2?v=1') format('woff2');unicode-range:U+0020,U+00A0,U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+2066-2069,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'VD Sans FA';font-style:normal;font-weight:700;font-display:swap;size-adjust:107%;src:url('/static/fonts/vd-sans-fa-700.woff2?v=1') format('woff2');unicode-range:U+0020,U+00A0,U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+2066-2069,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'VD Sans EN';font-style:normal;font-weight:100 700;font-display:swap;src:url('/static/fonts/vd-sans-en.woff2?v=1') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+2264-2265,U+03BC,U+FEFF,U+FFFD}

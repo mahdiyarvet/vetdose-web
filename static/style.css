@@ -16,8 +16,8 @@
   --radius: 14px;
   --radius-sm: 10px;
   --shadow: 0 4px 24px rgba(0,0,0,.35);
-  --font-fa: 'Vazirmatn', sans-serif;
-  --font-en: 'Inter', sans-serif;
+  --font-fa: 'VD Sans FA', 'VD Sans EN', Tahoma, sans-serif;
+  --font-en: 'VD Sans EN', 'VD Sans FA', 'Segoe UI', sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 /* Without this, "display:grid" keeps stale results visible despite [hidden] */
@@ -366,8 +366,36 @@ body:not([data-ref="home"]) .ref-chooser { display:none; }
 .sp-photo[data-icon="horse"] { background-image:url("animals/horse.webp?v=1"); }
 .sp-photo[data-icon="lizard"] { background-image:url("animals/lizard.webp?v=1"); }
 .sp-photo[data-icon="pig"] { background-image:url("animals/pig.webp?v=1"); }
-.sp-photo[data-icon="rabbit"] { background-image:url("animals/rabbit.webp?v=1"); }
+.sp-photo[data-icon="rabbit"] { background-image:url("animals/rabbit.webp?v=2"); }
 .sp-photo[data-icon="rodent"] { background-image:url("animals/rodent.webp?v=1"); }
 .sp-photo[data-icon="sheep"] { background-image:url("animals/sheep.webp?v=1"); }
 .sp-photo[data-icon="snake"] { background-image:url("animals/snake.webp?v=1"); }
 .sp-photo[data-icon="turtle"] { background-image:url("animals/turtle.webp?v=1"); }
+
+
+/* ── Species picker: a list with a photo beside every species (species-picker.js) ── */
+.native-hidden { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; overflow:hidden; clip:rect(0 0 0 0); }
+.species-picker { position:relative; }
+.species-picker-btn { width:100%; min-height:52px; display:flex; align-items:center; gap:12px; padding:9px 14px; padding-inline-end:40px; border-radius:var(--radius-sm); background:#121920; border:1px solid var(--border); color:var(--text); font:inherit; font-size:15px; text-align:start; cursor:pointer; position:relative; transition:.18s; }
+.species-picker-btn::after { content:""; position:absolute; inset-inline-end:16px; top:50%; width:8px; height:8px; border-right:2px solid var(--text-soft); border-bottom:2px solid var(--text-soft); transform:translateY(-70%) rotate(45deg); transition:.18s; }
+.species-picker-btn[aria-expanded="true"]::after { transform:translateY(-30%) rotate(-135deg); }
+.species-picker-btn:hover:not(:disabled), .species-picker-btn:focus-visible, .species-picker-btn[aria-expanded="true"] { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+.species-picker-btn:disabled { opacity:.55; cursor:default; }
+.species-picker-btn .sp-photo { width:34px; height:34px; margin:0; flex:none; vertical-align:0; }
+.species-picker-btn .sp-placeholder { color:var(--text-dim); }
+.species-picker-list { scroll-padding-top:40px; position:absolute; z-index:30; inset-inline:0; top:calc(100% + 6px); max-height:min(360px, 60vh); overflow-y:auto; overscroll-behavior:contain; margin:0; padding:6px; list-style:none; background:#151d26; border:1px solid var(--border); border-radius:14px; box-shadow:0 18px 40px rgba(0,0,0,.55); }
+.species-picker-list:focus { outline:none; }
+.species-picker-list .sp-group { padding:10px 10px 4px; font-size:12px; font-weight:700; color:var(--accent-text); letter-spacing:.2px; position:sticky; top:-6px; background:#151d26; z-index:1; }
+.species-picker-list [role="option"] { display:flex; align-items:center; gap:12px; min-height:48px; padding:6px 10px; border-radius:10px; cursor:pointer; color:var(--text); font-size:15px; }
+.species-picker-list [role="option"] .sp-photo { width:36px; height:36px; margin:0; flex:none; vertical-align:0; }
+.species-picker-list [role="option"].active { background:var(--surface-2); }
+.species-picker-list [role="option"][aria-selected="true"] { background:var(--accent-soft); color:var(--accent-text); font-weight:600; }
+.species-picker-list [role="option"]:not(:has(.sp-icon))::before { content:""; width:36px; flex:none; }
+.species-picker-list [role="option"] .sp-icon:not(.sp-photo), .species-picker-btn .sp-icon:not(.sp-photo) { width:36px; height:36px; margin:0; flex:none; vertical-align:0; border-radius:50%; background:var(--accent-soft); color:var(--accent); padding:7px; box-sizing:border-box; font-size:22px; }
+/* the species list must be able to hang below the calculator card */
+.calc-card { overflow:visible; }
+.calc-card::before { border-radius:var(--radius) var(--radius) 0 0; }
+.sp-photo[data-icon="sugarglider"] { background-image:url("animals/sugarglider.webp?v=1"); }
+.sp-photo[data-icon="hedgehog"] { background-image:url("animals/hedgehog.webp?v=1"); }
+.sp-photo[data-icon="chinchilla"] { background-image:url("animals/chinchilla.webp?v=1"); }
+.sp-photo[data-icon="hamster"] { background-image:url("animals/hamster.webp?v=1"); }

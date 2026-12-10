@@ -24,10 +24,10 @@
   "artist": "Amanda Kerr amandakerr"
  },
  "rabbit": {
-  "file": "File:Daniel Watson 2016-07-26 (Unsplash).jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Daniel_Watson_2016-07-26_(Unsplash).jpg",
+  "file": "File:Rabbit paying attention around a burrow 1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Rabbit_paying_attention_around_a_burrow_1.jpg",
   "license": "CC0",
-  "artist": "Daniel Watson danielwatsondesign"
+  "artist": "Themium"
  },
  "pig": {
   "file": "File:Fabian Blank 2016-02-22 (Unsplash).jpg",
@@ -94,5 +94,29 @@
   "page": "https://commons.wikimedia.org/wiki/File:Caleb_Woods_2017-06-05_(Unsplash).jpg",
   "license": "CC0",
   "artist": "Caleb Woods caleb_woods"
+ },
+ "sugarglider": {
+  "file": "File:Petaurus breviceps (sugar glider).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Petaurus_breviceps_(sugar_glider).jpg",
+  "license": "CC0",
+  "artist": "Inconnu(e)"
+ },
+ "hedgehog": {
+  "file": "File:Hedgehog on grass in the morning.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hedgehog_on_grass_in_the_morning.jpg",
+  "license": "CC0",
+  "artist": "byapryl"
+ },
+ "chinchilla": {
+  "file": "File:Pip The Chinchilla.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pip_The_Chinchilla.jpg",
+  "license": "CC0",
+  "artist": "Fabebk"
+ },
+ "hamster": {
+  "file": "File:Bowing to Pressure - Flickr - Dennis S. Hurd.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bowing_to_Pressure_-_Flickr_-_Dennis_S._Hurd.jpg",
+  "license": "CC0",
+  "artist": "Dennis Sylvester Hurd"
  }
 }
