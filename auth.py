@@ -28,6 +28,13 @@ class Unavailable(Exception):
     """The account database could not be reached."""
 
 
+class Refused(Exception):
+    """The database said no; the message is a short code such as not_admin or bad_username."""
+    def __init__(self, code):
+        super().__init__(code)
+        self.code = code
+
+
 def _rpc(name, args):
     req = urllib.request.Request(
         f"{SUPABASE_URL}/rest/v1/rpc/{name}",
@@ -38,6 +45,14 @@ def _rpc(name, args):
     try:
         with urllib.request.urlopen(req, timeout=8) as res:
             body = res.read()
+    except urllib.error.HTTPError as e:
+        if e.code >= 500:
+            raise Unavailable(str(e)) from e
+        try:
+            code = json.loads(e.read()).get("message") or "refused"
+        except (ValueError, AttributeError):
+            code = "refused"
+        raise Refused(code) from e
     except (urllib.error.URLError, TimeoutError, OSError) as e:
         raise Unavailable(str(e)) from e
     return json.loads(body) if body else None
@@ -53,6 +68,23 @@ class SupabaseBackend:
     def logout(self, token):
         _rpc("vd_logout", {"p_token": token})
 
+    # Admin: every call carries the admin's own session token; the database checks it
+    def admin_list(self, token):
+        return _rpc("vd_admin_list", {"p_token": token})
+
+    def admin_save(self, token, username, password, display_name):
+        _rpc("vd_admin_save_user", {"p_token": token, "p_username": username,
+                                    "p_password": password, "p_display": display_name})
+
+    def admin_set_active(self, token, username, active):
+        _rpc("vd_admin_set_active", {"p_token": token, "p_username": username, "p_active": active})
+
+    def admin_end_sessions(self, token, username):
+        _rpc("vd_admin_end_sessions", {"p_token": token, "p_username": username})
+
+    def admin_delete(self, token, username):
+        _rpc("vd_admin_delete_user", {"p_token": token, "p_username": username})
+
 
 backend = SupabaseBackend()
 
@@ -65,7 +97,10 @@ def login(username, password, agent=""):
     """A new session token, or None for a wrong name or password (or a locked account)."""
     if not username or not password or len(username) > 60 or len(password) > 200:
         return None
-    return backend.login(username, password, (agent or "")[:300])
+    try:
+        return backend.login(username, password, (agent or "")[:300])
+    except Refused:
+        return None
 
 
 def user_for(token):
@@ -82,6 +117,8 @@ def user_for(token):
     except Unavailable:
         # the database is out of reach: someone we already know stays in
         return hit[0] if hit else None
+    except Refused:
+        user = None
     with _lock:
         if user:
             _known[token] = (user, now)
@@ -90,11 +127,18 @@ def user_for(token):
     return user
 
 
+def forget(username):
+    """Drop cached sessions of this user (disabled, deleted or given a new password)."""
+    with _lock:
+        for token in [t for t, (user, _) in _known.items() if user.get("username") == username]:
+            _known.pop(token, None)
+
+
 def logout(token):
     with _lock:
         _known.pop(token, None)
     if token:
         try:
             backend.logout(token)
-        except Unavailable:
+        except (Unavailable, Refused):
             pass

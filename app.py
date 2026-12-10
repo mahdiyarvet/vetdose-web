@@ -180,6 +180,70 @@ def logout():
     return response
 
 
+# ---------------------------------------------------------------------------
+# Admin: the vet issues, resets, disables and deletes accounts
+# ---------------------------------------------------------------------------
+ADMIN_ERRORS = {"not_admin": 403, "no_user": 404}
+
+
+def _is_admin():
+    return bool(getattr(g, "user", None) and g.user.get("is_admin"))
+
+
+def _admin_call(action, *args):
+    """Run an admin action; the database checks the admin's own token again."""
+    if not _is_admin():
+        return jsonify({"error": "not_admin"}), 403
+    # a JSON body cannot be sent by another site's form: no cross-site requests
+    if request.method == "POST" and not request.is_json:
+        return jsonify({"error": "json_required"}), 415
+    token = request.cookies.get(auth.COOKIE)
+    try:
+        result = getattr(auth.backend, action)(token, *args)
+    except auth.Refused as e:
+        return jsonify({"error": e.code}), ADMIN_ERRORS.get(e.code, 400)
+    except auth.Unavailable:
+        return jsonify({"error": "unavailable"}), 503
+    return jsonify(result if result is not None else {"ok": True})
+
+
+@app.route("/admin")
+def admin_page():
+    if not _is_admin():
+        return redirect("/")
+    return render_template("admin.html", me=g.user)
+
+
+@app.route("/api/admin/users", methods=["GET", "POST"])
+def admin_users():
+    if request.method == "GET":
+        return _admin_call("admin_list")
+    data = request.get_json(silent=True) or {}
+    username = str(data.get("username") or "").strip().lower()
+    password = data.get("password") or None
+    display = (str(data.get("display_name") or "").strip() or None)
+    response = _admin_call("admin_save", username, password, display)
+    if password:
+        auth.forget(username)
+    return response
+
+
+@app.route("/api/admin/users/<username>/<action>", methods=["POST"])
+def admin_user_action(username, action):
+    username = username.lower()
+    if action in ("enable", "disable"):
+        response = _admin_call("admin_set_active", username, action == "enable")
+    elif action == "end-sessions":
+        response = _admin_call("admin_end_sessions", username)
+    elif action == "delete":
+        response = _admin_call("admin_delete", username)
+    else:
+        return jsonify({"error": "unknown"}), 404
+    if action != "enable":
+        auth.forget(username)
+    return response
+
+
 @app.after_request
 def no_store_pages(response):
     # a signed-in page must never be kept by a shared cache (Cloudflare) and shown to someone else
@@ -190,7 +254,7 @@ def no_store_pages(response):
 
 @app.route("/")
 def index():
-    return render_template("index.html")
+    return render_template("index.html", is_admin=_is_admin())
 
 
 @app.route("/api/drugs")
