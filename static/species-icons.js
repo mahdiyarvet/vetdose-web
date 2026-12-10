@@ -80,7 +80,7 @@
     [/guinea pig/, "rodent"], [/^rats?$/, "rat"], [/^mice$|^mouse$/, "mouse"], [/rodent|small mammal/, "rodent"],
     [/marsupial|wallab|kangaroo/, "marsupial"], [/lemur|prosimian/, "lemur"], [/marmoset/, "marmoset"],
     [/primate|monkey|macaque/, "primate"], [/ferret/, "ferret"], [/rabbit/, "rabbit"],
-    [/pigeon|dove/, "pigeon"], [/raptor|kestrel|hawk|eagle|buzzard|falcon|owl/, "raptor"],
+    [/pigeon|dove/, "pigeon"], [/raptor|kestrel|hawk|eagle|buzzard|falcon|\bowls?\b/, "raptor"],
     [/chicken|poultry|hen/, "chicken"], [/duck|waterfowl|goose|swan/, "duck"],
     [/cockatiel|parakeet|budgerigar|small psittacid/, "budgie"],
     [/passerine|finch|canar|thrush|ornamental bird/, "finch"],
@@ -99,7 +99,8 @@
   const PHOTOS = new Set(["dog", "cat", "horse", "cow", "pig", "sheep", "goat", "rabbit", "rodent", "ferret",
                           "bird", "lizard", "snake", "turtle", "frog", "fish",
                           "sugarglider", "hedgehog", "chinchilla", "hamster",
-                          "rat", "gerbil", "primate", "marmoset", "marsupial", "prairiedog", "pigeon", "chicken", "duck", "finch", "budgie", "beardeddragon"]);
+                          "rat", "gerbil", "primate", "marmoset", "marsupial", "prairiedog", "pigeon", "chicken", "duck", "finch", "budgie", "beardeddragon",
+                          "chameleon", "gecko", "tortoise", "koi", "shark", "lemur", "mouse", "raptor"]);
   const icon = (name) => PHOTOS.has(name)
     ? `<span class="sp-icon sp-photo" data-icon="${name}"></span>`
     : `<span class="sp-icon" data-icon="${name}">${ICONS[name] || ICONS.paw}</span>`;

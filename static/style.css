@@ -411,3 +411,11 @@ body:not([data-ref="home"]) .ref-chooser { display:none; }
 .sp-photo[data-icon="finch"] { background-image:url("animals/finch.webp?v=1"); }
 .sp-photo[data-icon="budgie"] { background-image:url("animals/budgie.webp?v=1"); }
 .sp-photo[data-icon="beardeddragon"] { background-image:url("animals/beardeddragon.webp?v=1"); }
+.sp-photo[data-icon="chameleon"] { background-image:url("animals/chameleon.webp?v=1"); }
+.sp-photo[data-icon="gecko"] { background-image:url("animals/gecko.webp?v=1"); }
+.sp-photo[data-icon="tortoise"] { background-image:url("animals/tortoise.webp?v=1"); }
+.sp-photo[data-icon="koi"] { background-image:url("animals/koi.webp?v=1"); }
+.sp-photo[data-icon="shark"] { background-image:url("animals/shark.webp?v=1"); }
+.sp-photo[data-icon="lemur"] { background-image:url("animals/lemur.webp?v=1"); }
+.sp-photo[data-icon="mouse"] { background-image:url("animals/mouse.webp?v=1"); }
+.sp-photo[data-icon="raptor"] { background-image:url("animals/raptor.webp?v=1"); }

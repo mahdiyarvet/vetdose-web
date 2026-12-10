@@ -190,5 +190,53 @@
   "page": "https://commons.wikimedia.org/wiki/File:Pogona_Gen%C3%A8ve_24102014_A_1.jpg",
   "license": "CC0",
   "artist": "Vassil"
+ },
+ "chameleon": {
+  "file": "File:Bdg zoo terrarium 15 01-2015.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bdg_zoo_terrarium_15_01-2015.jpg",
+  "license": "CC0",
+  "artist": "Pit1233"
+ },
+ "gecko": {
+  "file": "File:Leopard gecko wink.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Leopard_gecko_wink.jpg",
+  "license": "CC0",
+  "artist": "ProtoBit"
+ },
+ "tortoise": {
+  "file": "File:Turtle (26917892295).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Turtle_(26917892295).jpg",
+  "license": "Public domain",
+  "artist": "Brenda Weegerink"
+ },
+ "koi": {
+  "file": "File:Koi Carp. (9962457875).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Koi_Carp._(9962457875).jpg",
+  "license": "CC0",
+  "artist": "Bernard Spragg. NZ from Christchurch, New Zealand"
+ },
+ "shark": {
+  "file": "File:Sharks and Fish (Unsplash).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sharks_and_Fish_(Unsplash).jpg",
+  "license": "CC0",
+  "artist": "Jakob Owens jakobowens1"
+ },
+ "lemur": {
+  "file": "File:Ring-Tailed Lemur (21114655838).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ring-Tailed_Lemur_(21114655838).jpg",
+  "license": "CC0",
+  "artist": "Mathias Appel"
+ },
+ "mouse": {
+  "file": "File:Mus musculus 131536695.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mus_musculus_131536695.jpg",
+  "license": "CC0",
+  "artist": "kcthetc1"
+ },
+ "raptor": {
+  "file": "File:Red-Tailed Hawk, Cedar Mill Wetlands, DSCN3809.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Red-Tailed_Hawk,_Cedar_Mill_Wetlands,_DSCN3809.jpg",
+  "license": "CC0",
+  "artist": "CEKeech"
  }
 }
