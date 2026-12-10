@@ -8,7 +8,7 @@
 //
 // Bump CACHE when this logic changes. Bump DATA when the shape of the /api/ answers
 // changes (a stored answer from the old shape must never be shown).
-const CACHE = "vetdose-v28";
+const CACHE = "vetdose-v29";
 const DATA = "vetdose-data-v1";
 const PAGE_WAIT = 3000;
 const DATA_WAIT = 3000;

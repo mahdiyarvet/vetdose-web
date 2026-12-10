@@ -32,6 +32,11 @@ function setupSpeciesIcons() {
 
 const isExotic = () => mode === "exotics";
 
+// Google Analytics event (the tag is only on the real site; anywhere else this does nothing)
+function track(name, params) {
+  try { if (typeof window.gtag === "function") window.gtag("event", name, params); } catch (e) {}
+}
+
 // Switching reference starts clean: nothing of one book may stay on screen under the other
 async function applyMode() {
   const hash = location.hash.slice(1);
@@ -231,6 +236,7 @@ async function selectDrug(name) {
     });
   } catch(e) { console.error("Drug load failed", e); return; }
   if (mode !== wanted) return;
+  track("select_drug", {drug_reference: wanted, drug_name: name});
 
   // Same patient, next drug: keep the species (and its weight) if this drug has it
   const patient = currentSpecies()?.key;
@@ -277,7 +283,11 @@ function renderSpeciesSelect() {
   if (chosen) sel.value = chosen;
   sel.disabled = !species.length;
   // another species is another patient
-  sel.onchange = () => { clearWeight(); resetDoseInputs(); };
+  sel.onchange = () => {
+    clearWeight(); resetDoseInputs();
+    const s = currentSpecies();
+    if (s) track("select_species", {drug_reference: mode, drug_name: currentDrug.name, species_name: s.label_en || s.key});
+  };
 }
 
 function currentSpecies() {
