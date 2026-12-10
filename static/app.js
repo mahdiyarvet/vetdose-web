@@ -21,7 +21,19 @@ document.addEventListener("DOMContentLoaded", () => {
   setupSpeciesIcons();
   applyMode();
   wakeServer();
+  setupLogout();
 });
+
+// Sign out: forget every stored page and dose on this device too, then let the server end the session
+function setupLogout() {
+  const form = $("logoutForm");
+  if (!form) return;
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    try { for (const key of await caches.keys()) await caches.delete(key); } catch (err) {}
+    form.submit();
+  });
+}
 
 // Species pictures (species-icons.js) on the home cards; the species list itself is species-picker.js
 function setupSpeciesIcons() {
@@ -86,6 +98,7 @@ async function loadJson(url, apply) {
   const timer = setTimeout(() => { counted = true; waiting++; showWake(); }, 4500);
   try {
     const r = await fetch(url);
+    if (r.status === 401) { location.href = "/login"; throw new Error(401); }   // signed out elsewhere
     if (!r.ok) throw new Error(r.status);
     const data = await r.json();
     if (r.headers.get("X-From-Cache") === "1") keepFresh(url, data, apply);
@@ -139,8 +152,11 @@ function weightKg() {
 function setupLang() {
   $("langToggle").addEventListener("click", () => {
     currentLang = currentLang === "fa" ? "en" : "fa";
+    try { localStorage.setItem("vd_lang", currentLang); } catch (e) {}
     applyLang();
   });
+  // the language chosen on the login page (or last time) carries over
+  try { if (localStorage.getItem("vd_lang") === "en") { currentLang = "en"; applyLang(); } } catch (e) {}
 }
 function applyLang() {
   document.body.setAttribute("data-lang", currentLang);

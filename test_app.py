@@ -10,6 +10,7 @@ import unittest
 import unittest.mock
 
 from app import DRUGS, app
+from test_auth import signed_in_client
 from default_doses import load_default_doses
 
 HEADER = "drug,species,route,dose_low,dose_high,unit,frequency,note,approved\n"
@@ -17,7 +18,7 @@ HEADER = "drug,species,route,dose_low,dose_high,unit,frequency,note,approved\n"
 
 class AppTests(unittest.TestCase):
     def setUp(self):
-        self.client = app.test_client()
+        self.client = signed_in_client()
 
     def test_pages_and_static_files(self):
         for url in ("/", "/api/drugs", "/sw.js", "/manifest.json",

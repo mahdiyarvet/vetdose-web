@@ -1,0 +1,13 @@
+  <!-- Google Analytics: only on the real site, loaded async so a slow or blocked Google never holds the page -->
+  <script>
+    if (/(^|\.)vetdosepro\.ir$/.test(location.hostname)) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag("js", new Date());
+      gtag("config", "G-THCLF8LHYS");
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=G-THCLF8LHYS";
+      document.head.appendChild(s);
+    }
+  </script>

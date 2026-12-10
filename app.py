@@ -10,7 +10,9 @@ import json
 import mimetypes
 import os
 import re
-from flask import Flask, render_template, jsonify
+from flask import Flask, render_template, jsonify, request, redirect, g
+
+import auth
 
 from default_doses import load_default_doses
 from exotic import Reference
@@ -124,6 +126,66 @@ def manifest():
 def health():
     """Tiny keep-alive target for the uptime monitor (no template, no data)"""
     return "ok", 200, {"Cache-Control": "no-store"}
+
+
+# ---------------------------------------------------------------------------
+# Sign-in: everything but the login page, static files and the keep-alive needs an account
+# ---------------------------------------------------------------------------
+PUBLIC = ("/login", "/health", "/sw.js", "/manifest.json")
+
+
+@app.before_request
+def require_login():
+    if request.path in PUBLIC or request.path.startswith("/static/"):
+        return None
+    g.user = auth.user_for(request.cookies.get(auth.COOKIE))
+    if g.user:
+        return None
+    if request.path.startswith("/api/"):
+        return jsonify({"error": "login required"}), 401
+    # keep the query string (campaign tags) for the analytics on the login page
+    query = request.query_string.decode()
+    return redirect("/login" + ("?" + query if query else ""))
+
+
+def _secure():
+    return request.is_secure or request.headers.get("X-Forwarded-Proto", "") == "https"
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "GET":
+        if auth.user_for(request.cookies.get(auth.COOKIE)):
+            return redirect("/")
+        return render_template("login.html", error=None, username="")
+    username = (request.form.get("username") or "").strip()
+    password = request.form.get("password") or ""
+    try:
+        token = auth.login(username, password, request.headers.get("User-Agent", ""))
+    except auth.Unavailable:
+        return render_template("login.html", error="unavailable", username=username), 503
+    if not token:
+        return render_template("login.html", error="wrong", username=username), 401
+    response = redirect("/")
+    response.set_cookie(auth.COOKIE, token, max_age=auth.COOKIE_AGE, httponly=True,
+                        secure=_secure(), samesite="Lax", path="/")
+    return response
+
+
+@app.route("/logout", methods=["POST"])
+def logout():
+    auth.logout(request.cookies.get(auth.COOKIE))
+    response = redirect("/login")
+    response.delete_cookie(auth.COOKIE, path="/")
+    return response
+
+
+@app.after_request
+def no_store_pages(response):
+    # a signed-in page must never be kept by a shared cache (Cloudflare) and shown to someone else
+    if not request.path.startswith("/static/"):
+        response.headers.setdefault("Cache-Control", "private, no-cache")
+    return response
 
 
 @app.route("/")

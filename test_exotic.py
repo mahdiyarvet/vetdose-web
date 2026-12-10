@@ -5,6 +5,7 @@ The exotic reference (data/exotic.json).  Run with:  python -m unittest
 import unittest
 
 from app import EXOTIC, app
+from test_auth import signed_in_client
 from exotic import BASES, UNITS
 
 
@@ -17,7 +18,7 @@ def all_doses():
 
 class ExoticTests(unittest.TestCase):
     def setUp(self):
-        self.client = app.test_client()
+        self.client = signed_in_client()
 
     def doses(self, drug, species):
         data = self.client.get("/api/exotic/drug/" + drug).get_json()
