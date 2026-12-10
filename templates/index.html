@@ -17,6 +17,19 @@
   <link rel="apple-touch-icon" href="/static/icon_192.png"/>
   <link rel="icon" type="image/png" sizes="192x192" href="/static/icon_192.png"/>
   <link rel="icon" type="image/png" sizes="512x512" href="/static/icon_512.png"/>
+  <!-- Google Analytics: only on the real site, loaded async so a slow or blocked Google never holds the page -->
+  <script>
+    if (/(^|\.)vetdosepro\.ir$/.test(location.hostname)) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag("js", new Date());
+      gtag("config", "G-THCLF8LHYS");
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=G-THCLF8LHYS";
+      document.head.appendChild(s);
+    }
+  </script>
 </head>
 <body data-lang="fa" data-ref="home">
 
