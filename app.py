@@ -7,12 +7,16 @@ Author: Dr. Mahdiyar Ramzgooyan
 """
 
 import json
+import mimetypes
 import os
 import re
 from flask import Flask, render_template, jsonify
 
 from default_doses import load_default_doses
 from exotic import Reference
+
+# Windows Python may not know .webp (the animal photos); serve them as images everywhere
+mimetypes.add_type("image/webp", ".webp")
 
 app = Flask(__name__)
 

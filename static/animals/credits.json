@@ -1,0 +1,98 @@
+{
+ "dog": {
+  "file": "File:Ottawa dog (Unsplash).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ottawa_dog_(Unsplash).jpg",
+  "license": "CC0",
+  "artist": "Anita Peeples anitapeeples"
+ },
+ "cat": {
+  "file": "File:Cat portrait (Unsplash).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cat_portrait_(Unsplash).jpg",
+  "license": "CC0",
+  "artist": "Anton Petrov aptrov"
+ },
+ "horse": {
+  "file": "File:Close-up on a skewbald horse (Unsplash).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Close-up_on_a_skewbald_horse_(Unsplash).jpg",
+  "license": "CC0",
+  "artist": "Ivan Bertona ibrt"
+ },
+ "cow": {
+  "file": "File:Crazy Cow (Unsplash).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Crazy_Cow_(Unsplash).jpg",
+  "license": "CC0",
+  "artist": "Amanda Kerr amandakerr"
+ },
+ "rabbit": {
+  "file": "File:Daniel Watson 2016-07-26 (Unsplash).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Daniel_Watson_2016-07-26_(Unsplash).jpg",
+  "license": "CC0",
+  "artist": "Daniel Watson danielwatsondesign"
+ },
+ "pig": {
+  "file": "File:Fabian Blank 2016-02-22 (Unsplash).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Fabian_Blank_2016-02-22_(Unsplash).jpg",
+  "license": "CC0",
+  "artist": "Fabian Blank blankerwahnsinn"
+ },
+ "bird": {
+  "file": "File:Macaw parrot (Unsplash).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Macaw_parrot_(Unsplash).jpg",
+  "license": "CC0",
+  "artist": "Andrew Pons a_pons"
+ },
+ "lizard": {
+  "file": "File:Lizard on a branch (Unsplash).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lizard_on_a_branch_(Unsplash).jpg",
+  "license": "CC0",
+  "artist": "Tomáš Lištiak tomexx"
+ },
+ "snake": {
+  "file": "File:Green Snake (Unsplash).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Green_Snake_(Unsplash).jpg",
+  "license": "CC0",
+  "artist": "Sebastian Spindler kwerdenker"
+ },
+ "turtle": {
+  "file": "File:Turtle crawling (Unsplash).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Turtle_crawling_(Unsplash).jpg",
+  "license": "CC0",
+  "artist": "Ray Hennessy rayhennessy"
+ },
+ "frog": {
+  "file": "File:Red-eyed tree frog Belize 01.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Red-eyed_tree_frog_Belize_01.jpg",
+  "license": "CC0",
+  "artist": "Nosferattus"
+ },
+ "fish": {
+  "file": "File:Pet store gold fish in tank 1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pet_store_gold_fish_in_tank_1.jpg",
+  "license": "CC0",
+  "artist": "Nightgane"
+ },
+ "rodent": {
+  "file": "File:Guinea pig 2015.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Guinea_pig_2015.jpg",
+  "license": "CC0",
+  "artist": "Amirhosszein"
+ },
+ "ferret": {
+  "file": "File:White Ferret with pink snout.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:White_Ferret_with_pink_snout.jpg",
+  "license": "CC0",
+  "artist": "Electo84"
+ },
+ "sheep": {
+  "file": "File:Sheep laying down (Unsplash).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sheep_laying_down_(Unsplash).jpg",
+  "license": "CC0",
+  "artist": "Michal Janek michalmichal"
+ },
+ "goat": {
+  "file": "File:Caleb Woods 2017-06-05 (Unsplash).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Caleb_Woods_2017-06-05_(Unsplash).jpg",
+  "license": "CC0",
+  "artist": "Caleb Woods caleb_woods"
+ }
+}

@@ -335,9 +335,9 @@ body:not([data-ref="home"]) .ref-chooser { display:none; }
 .sp-icon .ti { display:grid; place-items:center; }
 .ref-icon { display:none; }
 .ref-icons { display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:6px; color:var(--accent); }
-.ref-icons .sp-icon { width:46px; height:46px; margin:0; background:var(--accent-soft); border:1px solid #375d57; border-radius:13px; padding:9px; box-sizing:border-box; vertical-align:0; font-size:28px; }
+.ref-icons .sp-icon { width:46px; height:46px; margin:0; background-color:var(--accent-soft); border:1px solid #375d57; border-radius:13px; padding:9px; box-sizing:border-box; vertical-align:0; font-size:28px; }
 .ref-card.exotic .ref-icons { color:var(--blue); }
-.ref-card.exotic .ref-icons .sp-icon { background:var(--blue-soft); border-color:#29487b; }
+.ref-card.exotic .ref-icons .sp-icon { background-color:var(--blue-soft); border-color:#29487b; }
 .select-icon-wrap { position:relative; }
 .select-icon-wrap select { padding-inline-start:54px; }
 .species-badge { position:absolute; inset-inline-start:10px; top:50%; transform:translateY(-50%); width:32px; height:32px; display:grid; place-items:center; color:var(--accent); background:var(--accent-soft); border-radius:9px; pointer-events:none; font-size:22px; }
@@ -345,3 +345,29 @@ body:not([data-ref="home"]) .ref-chooser { display:none; }
 .species-badge .sp-icon { margin:0; width:22px; height:22px; vertical-align:0; }
 .species-badge:empty + select { padding-inline-start:14px; }
 @media (max-width:420px) { .ref-icons .sp-icon { width:42px; height:42px; padding:8px; } }
+
+/* ── Species photos (static/animals, CC0) — replace the line-art where a photo exists ── */
+.sp-photo { background:var(--surface-2) center/cover no-repeat; border-radius:50%; box-shadow:0 0 0 1px rgba(255,255,255,.08); }
+.sp-head .sp-photo { width:1.7em; height:1.7em; vertical-align:-0.55em; margin-inline-end:8px; }
+.ref-icons { gap:0; }
+.ref-icons .sp-photo { width:66px; height:66px; padding:0; border:3px solid var(--surface); border-radius:50%; background-color:var(--surface-2); box-shadow:0 4px 14px rgba(0,0,0,.35); }
+.ref-icons .sp-photo + .sp-photo { margin-inline-start:-12px; }
+.ref-card.exotic .ref-icons .sp-photo { background-color:var(--surface-2); border-color:var(--surface); }
+.species-badge:has(.sp-photo) { background:none; }
+.species-badge .sp-photo { width:32px; height:32px; }
+.sp-photo[data-icon="bird"] { background-image:url("animals/bird.webp?v=1"); }
+.sp-photo[data-icon="cat"] { background-image:url("animals/cat.webp?v=1"); }
+.sp-photo[data-icon="cow"] { background-image:url("animals/cow.webp?v=1"); }
+.sp-photo[data-icon="dog"] { background-image:url("animals/dog.webp?v=1"); }
+.sp-photo[data-icon="ferret"] { background-image:url("animals/ferret.webp?v=1"); }
+.sp-photo[data-icon="fish"] { background-image:url("animals/fish.webp?v=1"); }
+.sp-photo[data-icon="frog"] { background-image:url("animals/frog.webp?v=1"); }
+.sp-photo[data-icon="goat"] { background-image:url("animals/goat.webp?v=1"); }
+.sp-photo[data-icon="horse"] { background-image:url("animals/horse.webp?v=1"); }
+.sp-photo[data-icon="lizard"] { background-image:url("animals/lizard.webp?v=1"); }
+.sp-photo[data-icon="pig"] { background-image:url("animals/pig.webp?v=1"); }
+.sp-photo[data-icon="rabbit"] { background-image:url("animals/rabbit.webp?v=1"); }
+.sp-photo[data-icon="rodent"] { background-image:url("animals/rodent.webp?v=1"); }
+.sp-photo[data-icon="sheep"] { background-image:url("animals/sheep.webp?v=1"); }
+.sp-photo[data-icon="snake"] { background-image:url("animals/snake.webp?v=1"); }
+.sp-photo[data-icon="turtle"] { background-image:url("animals/turtle.webp?v=1"); }

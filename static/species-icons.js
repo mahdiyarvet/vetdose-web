@@ -62,17 +62,21 @@
     "🐹": "rodent", "🐭": "rodent", "🐁": "rodent", "🐀": "rodent", "🐿": "rodent",
     "🦜": "bird", "🐦": "bird", "🐤": "bird", "🐔": "bird", "🕊": "bird", "🦆": "bird", "🦅": "bird", "🦢": "bird",
     "🦎": "lizard", "🐍": "snake", "🐢": "turtle", "🐸": "frog",
-    "🐟": "fish", "🐠": "fish", "🦈": "fish", "🎏": "fish"
+    "🐟": "fish", "🐠": "fish", "🦈": "fish", "🎏": "fish",
+    "🐑": "sheep", "🐐": "goat", "🦦": "ferret"
   };
 
   window.speciesIconName = function (emoji) {
     const first = Array.from(String(emoji || ""))[0] || "";
     return MAP[first] || "paw";
   };
-  window.speciesIcon = function (emoji) {
-    return `<span class="sp-icon" data-icon="${window.speciesIconName(emoji)}">${ICONS[window.speciesIconName(emoji)]}</span>`;
-  };
-  window.speciesIconByName = function (name) {
-    return `<span class="sp-icon" data-icon="${name}">${ICONS[name] || ICONS.paw}</span>`;
-  };
+  // Real photos (static/animals/*.webp, CC0, see static/animals/credits.json). The picture itself comes
+  // from style.css, so the service worker stores it with the stylesheet. Without a photo: the line-art icon.
+  const PHOTOS = new Set(["dog", "cat", "horse", "cow", "pig", "sheep", "goat", "rabbit", "rodent", "ferret",
+                          "bird", "lizard", "snake", "turtle", "frog", "fish"]);
+  const icon = (name) => PHOTOS.has(name)
+    ? `<span class="sp-icon sp-photo" data-icon="${name}"></span>`
+    : `<span class="sp-icon" data-icon="${name}">${ICONS[name] || ICONS.paw}</span>`;
+  window.speciesIcon = function (emoji) { return icon(window.speciesIconName(emoji)); };
+  window.speciesIconByName = function (name) { return icon(name); };
 })();
