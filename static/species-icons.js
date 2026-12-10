@@ -63,7 +63,8 @@
     "🦜": "bird", "🐦": "bird", "🐤": "bird", "🐔": "bird", "🕊": "bird", "🦆": "bird", "🦅": "bird", "🦢": "bird",
     "🦎": "lizard", "🐍": "snake", "🐢": "turtle", "🐸": "frog",
     "🐟": "fish", "🐠": "fish", "🦈": "fish", "🎏": "fish",
-    "🐑": "sheep", "🐐": "goat", "🦦": "ferret"
+    "🐑": "sheep", "🐐": "goat", "🦦": "ferret",
+    "🐒": "primate", "🦘": "marsupial", "🦔": "hedgehog"
   };
 
   window.speciesIconName = function (emoji) {
@@ -97,7 +98,8 @@
   // comes from style.css, so the service worker stores it with the stylesheet. Without a photo: the line-art icon.
   const PHOTOS = new Set(["dog", "cat", "horse", "cow", "pig", "sheep", "goat", "rabbit", "rodent", "ferret",
                           "bird", "lizard", "snake", "turtle", "frog", "fish",
-                          "sugarglider", "hedgehog", "chinchilla", "hamster"]);
+                          "sugarglider", "hedgehog", "chinchilla", "hamster",
+                          "rat", "gerbil", "primate", "marmoset", "marsupial", "prairiedog", "pigeon", "chicken", "duck", "finch", "budgie", "beardeddragon"]);
   const icon = (name) => PHOTOS.has(name)
     ? `<span class="sp-icon sp-photo" data-icon="${name}"></span>`
     : `<span class="sp-icon" data-icon="${name}">${ICONS[name] || ICONS.paw}</span>`;

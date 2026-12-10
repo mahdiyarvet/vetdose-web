@@ -118,5 +118,77 @@
   "page": "https://commons.wikimedia.org/wiki/File:Bowing_to_Pressure_-_Flickr_-_Dennis_S._Hurd.jpg",
   "license": "CC0",
   "artist": "Dennis Sylvester Hurd"
+ },
+ "rat": {
+  "file": "File:Shy baby rat looking curious.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Shy_baby_rat_looking_curious.jpg",
+  "license": "CC0",
+  "artist": "Cat Ball"
+ },
+ "gerbil": {
+  "file": "File:Gerbillus cheesmani 327698887.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gerbillus_cheesmani_327698887.jpg",
+  "license": "CC0",
+  "artist": "Marius Burger"
+ },
+ "primate": {
+  "file": "File:Eyes (Unsplash).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Eyes_(Unsplash).jpg",
+  "license": "CC0",
+  "artist": "Shashank Sahay shashanksahay"
+ },
+ "marmoset": {
+  "file": "File:Callithrix jacchus in Parque Bondinho Pão de Açúcar, Rio de Janeiro.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Callithrix_jacchus_in_Parque_Bondinho_P%C3%A3o_de_A%C3%A7%C3%BAcar,_Rio_de_Janeiro.jpg",
+  "license": "CC0",
+  "artist": "Wilfredo Rodríguez (Wilfredor)"
+ },
+ "marsupial": {
+  "file": "File:Cute Kangaroo (Unsplash).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cute_Kangaroo_(Unsplash).jpg",
+  "license": "CC0",
+  "artist": "michael waters saintpuddle"
+ },
+ "prairiedog": {
+  "file": "File:Prairie Marmot.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Prairie_Marmot.jpg",
+  "license": "CC0",
+  "artist": "Prolete"
+ },
+ "pigeon": {
+  "file": "File:Pigeon balanced on a steel wire (Unsplash).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pigeon_balanced_on_a_steel_wire_(Unsplash).jpg",
+  "license": "CC0",
+  "artist": "Rafael Rodrigues Machado rcorneto"
+ },
+ "chicken": {
+  "file": "File:Chicken its turning head (Unsplash).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chicken_its_turning_head_(Unsplash).jpg",
+  "license": "CC0",
+  "artist": "Mickaela Scarpedis-Casper scarpedis"
+ },
+ "duck": {
+  "file": "File:Mallard Duck (Unsplash).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mallard_Duck_(Unsplash).jpg",
+  "license": "CC0",
+  "artist": "Håkon Helberg hakonbrakon"
+ },
+ "finch": {
+  "file": "File:Zebrafink (Taeniopygia guttata).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Zebrafink_(Taeniopygia_guttata).jpg",
+  "license": "CC0",
+  "artist": "HLI-Photography"
+ },
+ "budgie": {
+  "file": "File:Melopsittacus undulatus Kiev1.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Melopsittacus_undulatus_Kiev1.JPG",
+  "license": "CC0",
+  "artist": "Аимаина хикари"
+ },
+ "beardeddragon": {
+  "file": "File:Pogona Genève 24102014 A 1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pogona_Gen%C3%A8ve_24102014_A_1.jpg",
+  "license": "CC0",
+  "artist": "Vassil"
  }
 }

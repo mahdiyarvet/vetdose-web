@@ -399,3 +399,15 @@ body:not([data-ref="home"]) .ref-chooser { display:none; }
 .sp-photo[data-icon="hedgehog"] { background-image:url("animals/hedgehog.webp?v=1"); }
 .sp-photo[data-icon="chinchilla"] { background-image:url("animals/chinchilla.webp?v=1"); }
 .sp-photo[data-icon="hamster"] { background-image:url("animals/hamster.webp?v=1"); }
+.sp-photo[data-icon="rat"] { background-image:url("animals/rat.webp?v=1"); }
+.sp-photo[data-icon="gerbil"] { background-image:url("animals/gerbil.webp?v=1"); }
+.sp-photo[data-icon="primate"] { background-image:url("animals/primate.webp?v=1"); }
+.sp-photo[data-icon="marmoset"] { background-image:url("animals/marmoset.webp?v=1"); }
+.sp-photo[data-icon="marsupial"] { background-image:url("animals/marsupial.webp?v=1"); }
+.sp-photo[data-icon="prairiedog"] { background-image:url("animals/prairiedog.webp?v=1"); }
+.sp-photo[data-icon="pigeon"] { background-image:url("animals/pigeon.webp?v=1"); }
+.sp-photo[data-icon="chicken"] { background-image:url("animals/chicken.webp?v=1"); }
+.sp-photo[data-icon="duck"] { background-image:url("animals/duck.webp?v=1"); }
+.sp-photo[data-icon="finch"] { background-image:url("animals/finch.webp?v=1"); }
+.sp-photo[data-icon="budgie"] { background-image:url("animals/budgie.webp?v=1"); }
+.sp-photo[data-icon="beardeddragon"] { background-image:url("animals/beardeddragon.webp?v=1"); }
