@@ -8,10 +8,12 @@
 //
 // Bump CACHE when this logic changes. Bump DATA when the shape of the /api/ answers
 // changes (a stored answer from the old shape must never be shown).
-const CACHE = "vetdose-v32";
+const CACHE = "vetdose-v33";
 const DATA = "vetdose-data-v1";
-const PAGE_WAIT = 3000;
-const DATA_WAIT = 3000;
+// Short: from Iran even an awake host takes a few seconds, and the fresh answer still replaces
+// the stored one (app.js keepFresh), so the vet should not stare at a blank screen meanwhile.
+const PAGE_WAIT = 1000;
+const DATA_WAIT = 1500;
 
 // The page, its scripts, styles and fonts: stored when the worker installs, so the very
 // next visit opens at once even if the server is asleep

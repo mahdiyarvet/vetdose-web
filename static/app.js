@@ -112,7 +112,8 @@ async function loadJson(url, apply) {
 // Ask again, with no waiting rule, until the server answers
 async function keepFresh(url, old, apply) {
   stale++;
-  showWake();
+  // the notice only if the fresh answer is slow to come; usually it arrives within seconds
+  const notice = setTimeout(showWake, 4000);
   try {
     for (let attempt = 0; attempt < 10; attempt++) {
       try {
@@ -125,7 +126,7 @@ async function keepFresh(url, old, apply) {
       } catch(e) { /* still asleep */ }
       await new Promise(resolve => setTimeout(resolve, 6000));
     }
-  } finally { stale--; showWake(); }
+  } finally { clearTimeout(notice); stale--; showWake(); }
 }
 
 // Wake the host the moment the app opens, and store both drug lists for the next visit
