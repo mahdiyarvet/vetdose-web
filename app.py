@@ -164,6 +164,8 @@ def login():
         token = auth.login(username, password, request.headers.get("User-Agent", ""))
     except auth.Unavailable:
         return render_template("login.html", error="unavailable", username=username), 503
+    except auth.Expired:
+        return render_template("login.html", error="expired", username=username), 403
     if not token:
         return render_template("login.html", error="wrong", username=username), 401
     response = redirect("/")

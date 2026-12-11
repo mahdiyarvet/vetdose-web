@@ -42,6 +42,10 @@
   }
 
   // ── Dates: Persian calendar in Persian ──
+  // a calendar day: Persian (Solar Hijri) or English
+  function day(iso) {
+    return new Date(iso).toLocaleDateString(lang === "fa" ? "fa-IR" : "en-GB", {year: "numeric", month: "long", day: "numeric"});
+  }
   function when(iso) {
     if (!iso) return t("هرگز", "never");
     const d = new Date(iso), days = Math.floor((Date.now() - d) / 864e5);
@@ -113,6 +117,7 @@
     if (u.username === ME) badges.append(el("span", "badge", t("شما", "you")));
     if (!u.is_active) badges.append(el("span", "badge off", t("غیرفعال", "disabled")));
     if (u.locked) badges.append(el("span", "badge warn", t("قفل موقت", "locked")));
+    if (u.access_until && new Date(u.access_until) <= new Date()) badges.append(el("span", "badge off", t("دوره تمام شده", "access ended")));
     name.append(badges);
     const handle = el("div", "admin-handle", "@" + u.username);
     handle.dir = "ltr";
@@ -126,6 +131,7 @@
       el("span", "", t("دستگاه‌ها: ", "Devices: ") + num(u.sessions || 0)),
       el("span", "", t("ساخته‌شده: ", "Created: ") + when(u.created_at)),
     );
+    if (u.access_until) meta.append(el("span", "", t("دسترسی تا: ", "Access until: ") + day(u.access_until)));
 
     const actions = el("div", "admin-actions");
     const resetBox = el("div", "admin-reset");

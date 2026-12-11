@@ -28,6 +28,10 @@ class Unavailable(Exception):
     """The account database could not be reached."""
 
 
+class Expired(Exception):
+    """Right name and password, but the account's access has ended (e.g. the free trial)."""
+
+
 class Refused(Exception):
     """The database said no; the message is a short code such as not_admin or bad_username."""
     def __init__(self, code):
@@ -94,13 +98,17 @@ _lock = threading.Lock()
 
 
 def login(username, password, agent=""):
-    """A new session token, or None for a wrong name or password (or a locked account)."""
+    """A new session token, or None for a wrong name or password (or a locked account).
+    Raises Expired when the password is right but the account's access has ended."""
     if not username or not password or len(username) > 60 or len(password) > 200:
         return None
     try:
-        return backend.login(username, password, (agent or "")[:300])
+        token = backend.login(username, password, (agent or "")[:300])
     except Refused:
         return None
+    if token == "expired":
+        raise Expired()
+    return token
 
 
 def user_for(token):

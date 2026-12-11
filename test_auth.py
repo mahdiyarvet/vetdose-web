@@ -35,6 +35,8 @@ class FakeBackend:
             raise auth.Unavailable("down")
         u = self.users.get(username.lower())
         if u and u["is_active"] and u["password"] == password:
+            if u.get("ended"):
+                return "expired"
             token = "tok%d" % (len(self.sessions) + 1 + self.checks)
             self.sessions[token] = username.lower()
             return token
@@ -142,6 +144,17 @@ class AuthTests(unittest.TestCase):
         self.assertNotIn("nope", html)
         self.assertNotIn(auth.COOKIE, response.headers.get("Set-Cookie", ""))
         self.assertEqual(self.client.get("/").status_code, 302)
+
+    def test_ended_trial(self):
+        # right password, but the account's access period is over: say so, give no session
+        FAKE.users["vet"]["ended"] = True
+        response = self.client.post("/login", data={"username": "vet", "password": "secret-pass"})
+        self.assertEqual(response.status_code, 403)
+        self.assertIn("دوره‌ی دسترسی این حساب تمام شده است", response.get_data(as_text=True))
+        self.assertNotIn(auth.COOKIE, response.headers.get("Set-Cookie", ""))
+        self.assertEqual(self.client.get("/").status_code, 302)
+        # a wrong password on an ended account still only says "wrong"
+        self.assertEqual(self.client.post("/login", data={"username": "vet", "password": "nope"}).status_code, 401)
 
     def test_empty_and_oversized_input_never_reach_the_database(self):
         for data in ({"username": "", "password": ""}, {"username": "vet", "password": ""},

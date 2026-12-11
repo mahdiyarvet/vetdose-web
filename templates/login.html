@@ -45,6 +45,9 @@
       {% if error == "wrong" %}
       <span data-fa="نام کاربری یا رمز عبور درست نیست. بعد از ۵ تلاش نادرست، حساب ۱۵ دقیقه قفل می‌شود."
             data-en="Wrong username or password. After 5 wrong tries the account is locked for 15 minutes.">نام کاربری یا رمز عبور درست نیست. بعد از ۵ تلاش نادرست، حساب ۱۵ دقیقه قفل می‌شود.</span>
+      {% elif error == "expired" %}
+      <span data-fa="دوره‌ی دسترسی این حساب تمام شده است. برای ادامه با مدیر سایت تماس بگیرید."
+            data-en="This account's access period has ended. Please contact the site administrator to continue.">دوره‌ی دسترسی این حساب تمام شده است. برای ادامه با مدیر سایت تماس بگیرید.</span>
       {% else %}
       <span data-fa="سرور ورود در دسترس نیست. چند لحظه بعد دوباره امتحان کنید."
             data-en="The sign-in server is not reachable. Please try again in a moment.">سرور ورود در دسترس نیست. چند لحظه بعد دوباره امتحان کنید.</span>
