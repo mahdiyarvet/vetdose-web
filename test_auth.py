@@ -145,6 +145,17 @@ class AuthTests(unittest.TestCase):
         self.assertNotIn(auth.COOKIE, response.headers.get("Set-Cookie", ""))
         self.assertEqual(self.client.get("/").status_code, 302)
 
+    def test_persian_digits_and_spaces_are_forgiven(self):
+        # phones on the Persian keyboard send ۱۲۳ for 123, and keyboards add a trailing space
+        FAKE.users["vet7"] = dict(FAKE.users["vet"], password="test123")
+        for name, password in (("vet۷", "test۱۲۳"), (" VET7 ", "test123 "), ("vet٧", "test١٢٣")):
+            with self.subTest(name=name):
+                auth._known.clear()
+                client = app.test_client()
+                response = client.post("/login", data={"username": name, "password": password})
+                self.assertEqual(response.status_code, 302)
+                self.assertEqual(client.get("/").status_code, 200)
+
     def test_ended_trial(self):
         # right password, but the account's access period is over: say so, give no session
         FAKE.users["vet"]["ended"] = True

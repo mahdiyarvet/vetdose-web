@@ -97,9 +97,20 @@ _known = {}
 _lock = threading.Lock()
 
 
+# Persian (۰-۹) and Arabic (٠-٩) digits -> 0-9: a phone on the Persian keyboard types
+# "test۱۲۳" for "test123", which then never matches
+_DIGITS = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")
+
+
+def typed(text):
+    """What the user meant to type: Latin digits, no stray spaces at the ends."""
+    return (text or "").translate(_DIGITS).strip()
+
+
 def login(username, password, agent=""):
     """A new session token, or None for a wrong name or password (or a locked account).
     Raises Expired when the password is right but the account's access has ended."""
+    username, password = typed(username), typed(password)
     if not username or not password or len(username) > 60 or len(password) > 200:
         return None
     try:
