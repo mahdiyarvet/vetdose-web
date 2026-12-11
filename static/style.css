@@ -16,8 +16,8 @@
   --radius: 14px;
   --radius-sm: 10px;
   --shadow: 0 4px 24px rgba(0,0,0,.35);
-  --font-fa: 'VD Sans FA', 'VD Sans EN', Tahoma, sans-serif;
-  --font-en: 'VD Sans EN', 'VD Sans FA', 'Segoe UI', sans-serif;
+  --font-fa: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  --font-en: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 /* Without this, "display:grid" keeps stale results visible despite [hidden] */
