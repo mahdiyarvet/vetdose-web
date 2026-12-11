@@ -26,6 +26,16 @@ class AppTests(unittest.TestCase):
             with self.client.get(url) as response:
                 self.assertEqual(response.status_code, 200, url)
 
+    def test_cache_rules(self):
+        # versioned static files may be kept for a year; pages and the service worker never
+        cases = {"/static/style.css?v=27": "public, max-age=31536000, immutable",
+                 "/static/fonts/vazirmatn-400.woff2?v=1": "public, max-age=31536000, immutable",
+                 "/static/tabler-icons.css": "public, max-age=86400",
+                 "/": "private, no-cache", "/sw.js": "no-cache", "/api/drugs": "private, no-cache"}
+        for url, rule in cases.items():
+            with self.client.get(url) as response:
+                self.assertEqual(response.headers.get("Cache-Control"), rule, url)
+
     def test_no_external_files(self):
         # CDNs time out on Iranian networks
         html = self.client.get("/").get_data(as_text=True)

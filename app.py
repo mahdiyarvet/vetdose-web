@@ -249,6 +249,12 @@ def no_store_pages(response):
     # a signed-in page must never be kept by a shared cache (Cloudflare) and shown to someone else
     if not request.path.startswith("/static/"):
         response.headers.setdefault("Cache-Control", "private, no-cache")
+    elif response.status_code in (200, 304):
+        # Styles, scripts, fonts and photos are the same for everyone. Their addresses carry a
+        # version (?v=N, bumped on every change), so the phone and Cloudflare may keep them:
+        # otherwise every visit fetches them again from the host in America.
+        response.headers["Cache-Control"] = ("public, max-age=31536000, immutable" if request.query_string
+                                             else "public, max-age=86400")
     return response
 
 
