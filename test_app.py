@@ -49,6 +49,18 @@ class AppTests(unittest.TestCase):
             self.assertIn('href="/terms"', html, page)
             self.assertIn("© 2026 VetDose Pro", html, page)
 
+    def test_every_icon_used_is_in_the_small_icon_font(self):
+        # static/tabler-icons.css keeps only the icons the site uses (tools/subset_icons.py);
+        # a new icon must be added there or it shows as an empty box
+        import sys
+        sys.path.insert(0, "tools")
+        import subset_icons
+        css = open("static/tabler-icons.css", encoding="utf-8").read()
+        have = set(dict(subset_icons.ICON.findall(css)))
+        missing = subset_icons.used_icons(subset_icons.full_icons()) - have
+        self.assertFalse(missing, "run python tools/subset_icons.py for: %s" % sorted(missing))
+        self.assertLess(os.path.getsize("static/fonts/tabler-icons.woff2"), 60_000)
+
     def test_no_external_files(self):
         # CDNs time out on Iranian networks
         html = self.client.get("/").get_data(as_text=True)

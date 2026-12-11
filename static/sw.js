@@ -8,7 +8,7 @@
 //
 // Bump CACHE when this logic changes. Bump DATA when the shape of the /api/ answers
 // changes (a stored answer from the old shape must never be shown).
-const CACHE = "vetdose-v33";
+const CACHE = "vetdose-v34";
 const DATA = "vetdose-data-v1";
 // Short: from Iran even an awake host takes a few seconds, and the fresh answer still replaces
 // the stored one (app.js keepFresh), so the vet should not stare at a blank screen meanwhile.
