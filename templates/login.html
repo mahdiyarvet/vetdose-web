@@ -7,7 +7,7 @@
   <meta name="description" content="VetDose Pro — محاسبه‌گر دوز داروهای دامپزشکی بر اساس Plumb's و BSAVA"/>
   <link rel="stylesheet" href="{{ url_for('static', filename='fonts.css', v=3) }}"/>
   <link rel="stylesheet" href="{{ url_for('static', filename='tabler-icons.css') }}"/>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=27) }}"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=28) }}"/>
   <link rel="manifest" href="/manifest.json"/>
   <meta name="theme-color" content="#0f1419"/>
   <meta name="apple-mobile-web-app-capable" content="yes"/>
@@ -72,6 +72,11 @@
         </button>
       </div>
       <p id="formHint" class="login-hint" role="status" aria-live="polite"></p>
+      <p class="login-terms">
+        <span data-fa="ورود به معنای پذیرش" data-en="By signing in you accept the">ورود به معنای پذیرش</span>
+        <a href="/terms" data-fa="شرایط استفاده" data-en="Terms of Use">شرایط استفاده</a>
+        <span data-fa="است." data-en=".">است.</span>
+      </p>
 
       <button id="loginButton" class="login-submit" type="submit">
         <span data-fa="ورود" data-en="Sign in">ورود</span>
@@ -94,6 +99,7 @@
     <span data-fa="ساخته و طراحی شده توسط" data-en="Designed & developed by">ساخته و طراحی شده توسط</span>
     <strong data-fa="دکتر مهدیار رمزگویان" data-en="Dr. Mahdiyar Ramzgooyan">دکتر مهدیار رمزگویان</strong>
   </div>
+  {% include "_legal.html" %}
 </footer>
 
 <script>

@@ -6,7 +6,7 @@
   <title>VetDose Pro — محاسبه‌گر دوز داروهای دامپزشکی</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='fonts.css', v=3) }}"/>
   <link rel="stylesheet" href="{{ url_for('static', filename='tabler-icons.css') }}"/>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=27) }}"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=28) }}"/>
   <!-- PWA -->
   <link rel="manifest" href="/manifest.json"/>
   <meta name="theme-color" content="#2dd4a7"/>
@@ -210,6 +210,7 @@
      data-fa="بر اساس مرجع Plumb's Veterinary Drug Handbook — ویرایش دهم"
      data-en="Based on Plumb's Veterinary Drug Handbook — 10th Edition">
      بر اساس مرجع Plumb's Veterinary Drug Handbook — ویرایش دهم</p>
+  {% include "_legal.html" %}
 </footer>
 
 <script src="{{ url_for('static', filename='calc.js', v=12) }}"></script>

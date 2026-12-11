@@ -28,13 +28,26 @@ class AppTests(unittest.TestCase):
 
     def test_cache_rules(self):
         # versioned static files may be kept for a year; pages and the service worker never
-        cases = {"/static/style.css?v=27": "public, max-age=31536000, immutable",
+        cases = {"/static/style.css?v=28": "public, max-age=31536000, immutable",
                  "/static/fonts/vazirmatn-400.woff2?v=1": "public, max-age=31536000, immutable",
                  "/static/tabler-icons.css": "public, max-age=86400",
                  "/": "private, no-cache", "/sw.js": "no-cache", "/api/drugs": "private, no-cache"}
         for url, rule in cases.items():
             with self.client.get(url) as response:
                 self.assertEqual(response.headers.get("Cache-Control"), rule, url)
+
+    def test_terms_page_is_public_and_linked(self):
+        # the terms must be readable before signing in, and every page links to them
+        anonymous = app.test_client()
+        with anonymous.get("/terms") as response:
+            self.assertEqual(response.status_code, 200)
+            html = response.get_data(as_text=True)
+            self.assertIn("شرایط استفاده", html)
+            self.assertIn("Terms of Use", html)
+        for page, client in (("/login", anonymous), ("/", self.client)):
+            html = client.get(page).get_data(as_text=True)
+            self.assertIn('href="/terms"', html, page)
+            self.assertIn("© 2026 VetDose Pro", html, page)
 
     def test_no_external_files(self):
         # CDNs time out on Iranian networks

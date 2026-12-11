@@ -131,7 +131,7 @@ def health():
 # ---------------------------------------------------------------------------
 # Sign-in: everything but the login page, static files and the keep-alive needs an account
 # ---------------------------------------------------------------------------
-PUBLIC = ("/login", "/health", "/sw.js", "/manifest.json")
+PUBLIC = ("/login", "/terms", "/health", "/sw.js", "/manifest.json")
 
 
 @app.before_request
@@ -170,6 +170,12 @@ def login():
     response.set_cookie(auth.COOKIE, token, max_age=auth.COOKIE_AGE, httponly=True,
                         secure=_secure(), samesite="Lax", path="/")
     return response
+
+
+@app.route("/terms")
+def terms():
+    """Terms of use and ownership notice: public, so it can be read before signing in"""
+    return render_template("terms.html")
 
 
 @app.route("/logout", methods=["POST"])
