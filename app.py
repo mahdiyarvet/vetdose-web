@@ -128,10 +128,29 @@ def health():
     return "ok", 200, {"Cache-Control": "no-store"}
 
 
+SITE = "https://vetdosepro.ir"
+
+
+@app.route("/robots.txt")
+def robots():
+    """For search engines: only the pages that open without an account are worth crawling"""
+    text = f"User-agent: *\nDisallow: /api/\nDisallow: /admin\n\nSitemap: {SITE}/sitemap.xml\n"
+    return app.response_class(text, mimetype="text/plain")
+
+
+@app.route("/sitemap.xml")
+def sitemap():
+    """The public pages, for Google"""
+    urls = "".join(f"<url><loc>{SITE}{path}</loc></url>" for path in ("/login", "/terms"))
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
+    return app.response_class(xml, mimetype="application/xml")
+
+
 # ---------------------------------------------------------------------------
 # Sign-in: everything but the login page, static files and the keep-alive needs an account
 # ---------------------------------------------------------------------------
-PUBLIC = ("/login", "/terms", "/health", "/sw.js", "/manifest.json")
+PUBLIC = ("/login", "/terms", "/health", "/sw.js", "/manifest.json", "/robots.txt", "/sitemap.xml")
 
 
 @app.before_request

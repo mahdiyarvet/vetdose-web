@@ -8,6 +8,7 @@ import tempfile
 import json
 import unittest
 import unittest.mock
+from xml.etree import ElementTree
 
 from app import DRUGS, app
 from test_auth import signed_in_client
@@ -35,6 +36,20 @@ class AppTests(unittest.TestCase):
         for url, rule in cases.items():
             with self.client.get(url) as response:
                 self.assertEqual(response.headers.get("Cache-Control"), rule, url)
+
+    def test_search_engine_files_are_public(self):
+        anonymous = app.test_client()
+        robots = anonymous.get("/robots.txt")
+        self.assertEqual((robots.status_code, robots.mimetype), (200, "text/plain"))
+        self.assertIn("Sitemap: https://vetdosepro.ir/sitemap.xml", robots.get_data(as_text=True))
+        sitemap = anonymous.get("/sitemap.xml")
+        self.assertEqual((sitemap.status_code, sitemap.mimetype), (200, "application/xml"))
+        for loc in ElementTree.fromstring(sitemap.data).iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc"):
+            path = loc.text.removeprefix("https://vetdosepro.ir")
+            self.assertEqual(anonymous.get(path).status_code, 200, path)
+        # the calculator and its data stay behind the sign-in
+        self.assertEqual(anonymous.get("/").status_code, 302)
+        self.assertEqual(anonymous.get("/api/drugs").status_code, 401)
 
     def test_terms_page_is_public_and_linked(self):
         # the terms must be readable before signing in, and every page links to them
