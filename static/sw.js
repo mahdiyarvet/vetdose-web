@@ -8,7 +8,7 @@
 //
 // Bump CACHE when this logic changes. Bump DATA when the shape of the /api/ answers
 // changes (a stored answer from the old shape must never be shown).
-const CACHE = "vetdose-v34";
+const CACHE = "vetdose-v35";
 const DATA = "vetdose-data-v1";
 // Short: from Iran even an awake host takes a few seconds, and the fresh answer still replaces
 // the stored one (app.js keepFresh), so the vet should not stare at a blank screen meanwhile.
@@ -21,7 +21,7 @@ async function precache() {
   const cache = await caches.open(CACHE);
   const add = url => cache.add(new Request(url, {cache: "reload"})).catch(() => {});
   const html = await (await fetch("/", {cache: "reload"})).text();
-  const urls = new Set(["/", "/manifest.json", "/static/icon_192.png"]);
+  const urls = new Set(["/", "/manifest.json", "/static/icon_192.png?v=2", "/static/icon_96.png?v=2"]);
   for (const m of html.matchAll(/(?:href|src)="(\/static\/[^"]+)"/g)) urls.add(m[1]);
   await Promise.all([...urls].map(add));
   // fonts and icons are named inside the stylesheets
