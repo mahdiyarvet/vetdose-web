@@ -16,6 +16,9 @@ pages = Blueprint("account", __name__)
 # pages that work without signing in
 PUBLIC = ("/register", "/forgot", "/verify", "/verify/resend")
 
+# all that someone who signed up can open until they have paid
+BEFORE_PAYMENT = ("/waiting", "/profile", "/profile/password", "/logout")
+
 PENDING = "vd_code"          # cookie of a sign-up waiting for its code: purpose.phone.sent-at.ticket
 PENDING_AGE = 30 * 60
 RESEND_WAIT = 90             # seconds; the database enforces the same
@@ -169,6 +172,17 @@ def resend():
 def has_profile(user):
     name = (user or {}).get("username") or ""
     return auth.phone_of(name) == name and bool(name)
+
+
+@pages.route("/waiting")
+def waiting():
+    # not from the cache, so that a payment opens the app at once
+    user = auth.user_for(request.cookies.get(auth.COOKIE), fresh=True) or g.user
+    if not user.get("awaiting_payment"):
+        return redirect("/")
+    if user.get("needs_profile"):
+        return redirect("/profile")
+    return render_template("waiting.html", phone=user["username"])
 
 
 def _profile_page(form=None, error=None, status=200, **flags):

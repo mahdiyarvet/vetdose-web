@@ -80,5 +80,10 @@
     tick();
   }
 
+  // no access yet: the copy of the app an earlier user left on this device must not open either
+  if ($("noAccess") && window.caches) {
+    caches.keys().then(keys => Promise.all(keys.map(key => caches.delete(key)))).catch(() => {});
+  }
+
   applyLang();
 })();

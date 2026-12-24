@@ -10,9 +10,10 @@ import os
 import unittest
 from unittest import mock
 
+import account
 import auth
 import sms
-from app import app
+from app import PUBLIC, app
 from test_auth import FakeBackend, signed_in_client
 
 PHONE = "09123456789"
@@ -32,6 +33,7 @@ class PhoneBackend(FakeBackend):
     def _user(self, name):
         user = super()._user(name)
         user["needs_profile"] = auth.phone_of(name) == name and name not in self.profiles
+        user["awaiting_payment"] = self.users[name].get("awaiting_payment", False)
         return user
 
     def _new_code(self):
@@ -68,7 +70,7 @@ class PhoneBackend(FakeBackend):
         name = p["phone"]
         if p["purpose"] == "signup":
             self.users[name] = {"password": p["password"], "display_name": None, "is_admin": False,
-                                "is_active": True, "email": p["email"]}
+                                "is_active": True, "email": p["email"], "awaiting_payment": True}
         else:
             self.users[name]["password"] = p["password"]
             self.sessions = {t: n for t, n in self.sessions.items() if n != name}
@@ -77,7 +79,7 @@ class PhoneBackend(FakeBackend):
     def profile_get(self, token):
         name = self.sessions[token]
         return {"username": name, "email": self.users[name].get("email"),
-                "access_until": "2027-01-25T10:00:00+00:00", "profile": self.profiles.get(name)}
+                "access_until": self.users[name].get("access_until"), "profile": self.profiles.get(name)}
 
     def profile_save(self, token, full_name, job, education, age, email):
         name = self.sessions[token]
@@ -108,6 +110,7 @@ class Base(unittest.TestCase):
             p.start()
             self.addCleanup(p.stop)
         auth._known.clear()
+        self.addCleanup(auth._known.clear)      # other tests use the same made-up tokens
         self.client = app.test_client()
 
     def page(self, response):
@@ -204,15 +207,64 @@ class SignUpTests(Base):
         response = self.client.post("/profile", data=good)
         self.assertEqual(response.headers["Location"], "/")
         self.assertEqual(self.fake.profiles[PHONE]["age"], 32)
-        response = self.client.get("/")
-        self.assertEqual(response.status_code, 200)
-        self.assertIn('href="/profile"', self.page(response))
+        self.assertEqual(self.client.get("/").headers["Location"], "/waiting")
 
         # and later the number is the user name, however it is written
         for name in (PHONE, "9123456789", "۰۹۱۲۳۴۵۶۷۸۹"):
             client = app.test_client()
             response = client.post("/login", data={"username": name, "password": "رمز۱۲۳۴۵"})
             self.assertEqual(response.status_code, 302, name)
+
+    def test_no_access_before_payment(self):
+        self.sign_up()
+        profile = {"full_name": "Sara Ahmadi", "job": "vet", "education": "dvm", "age": "30"}
+        for with_profile in (False, True):
+            if with_profile:
+                self.client.post("/profile", data=profile)
+            # every page and every dose of the app, whatever its address
+            for rule in app.url_map.iter_rules():
+                path = rule.rule.replace("<path:name>", "Meloxicam").replace("<name>", "Meloxicam") \
+                    .replace("<username>", "vet").replace("<action>", "disable")
+                if "<" in path or path in account.BEFORE_PAYMENT or path in PUBLIC:
+                    continue
+                method = "GET" if "GET" in rule.methods else "POST"
+                response = self.client.open(path, method=method)
+                if path.startswith("/api/"):
+                    self.assertEqual((response.status_code, response.get_json()),
+                                     (403, {"error": "awaiting payment"}), path)
+                else:
+                    self.assertEqual(response.status_code, 302, path)
+                    self.assertIn(response.headers["Location"], ("/waiting", "/profile"), path)
+        html = self.page(self.client.get("/waiting"))
+        self.assertIn("به محض اینکه درگاه پرداخت نصب شد، برایتان پیامک می‌آید", html)
+        self.assertIn(PHONE, html)
+        self.assertEqual(self.client.get("/profile").status_code, 200)
+
+        # signing in again changes nothing
+        other = app.test_client()
+        other.post("/login", data={"username": PHONE, "password": "my-pass-1"})
+        self.assertEqual(other.get("/").headers["Location"], "/waiting")
+        self.assertEqual(other.get("/api/drugs").status_code, 403)
+
+        # paid: the waiting page lets them in at once
+        self.fake.users[PHONE]["awaiting_payment"] = False
+        self.assertEqual(self.client.get("/waiting").headers["Location"], "/")
+        response = self.client.get("/")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('href="/profile"', self.page(response))
+        self.assertEqual(self.client.get("/api/drugs").status_code, 200)
+
+    def test_accounts_from_the_admin_are_not_held_up(self):
+        client = signed_in_client()
+        self.assertEqual(client.get("/").status_code, 200)
+        self.assertEqual(client.get("/api/drugs").status_code, 200)
+        self.assertEqual(client.get("/waiting").headers["Location"], "/")
+
+    def test_nothing_promises_a_free_month(self):
+        for path in ("/login", "/register"):
+            html = self.page(self.client.get(path))
+            self.assertNotIn("رایگان", html)
+            self.assertIn("به محض نصب درگاه پرداخت، برایتان پیامک می‌آید", html)
 
     def test_errors_from_the_database_are_explained(self):
         for code, status, message in (("too_soon", 429, "۹۰ ثانیه"), ("too_many", 429, "زیاد شده"),
@@ -263,6 +315,7 @@ class SignUpTests(Base):
         self.sign_up()
         self.client.post("/profile", data={"full_name": "Sara Ahmadi", "job": "vet", "education": "dvm",
                                            "age": "30"})
+        self.fake.users[PHONE]["access_until"] = "2027-01-25T10:00:00+00:00"
         html = self.page(self.client.get("/profile"))
         self.assertIn(PHONE, html)
         self.assertIn('data-date="2027-01-25', html)

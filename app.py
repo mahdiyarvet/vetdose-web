@@ -169,6 +169,11 @@ def require_login():
             g.user = auth.user_for(token, fresh=True) or g.user
             if g.user.get("needs_profile"):
                 return redirect("/profile")
+        # signed up but not paid yet: the account's own pages and nothing else
+        if g.user.get("awaiting_payment") and request.path not in account.BEFORE_PAYMENT:
+            if request.path.startswith("/api/"):
+                return jsonify({"error": "awaiting payment"}), 403
+            return redirect("/waiting")
         return None
     if request.path.startswith("/api/"):
         return jsonify({"error": "login required"}), 401

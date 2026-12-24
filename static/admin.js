@@ -125,6 +125,7 @@
     if (!u.is_active) badges.append(el("span", "badge off", t("غیرفعال", "disabled")));
     if (u.locked) badges.append(el("span", "badge warn", t("قفل موقت", "locked")));
     if (u.access_until && new Date(u.access_until) <= new Date()) badges.append(el("span", "badge off", t("دوره تمام شده", "access ended")));
+    if (u.awaiting_payment) badges.append(el("span", "badge warn", t("منتظر خرید", "not paid yet")));
     name.append(badges);
     const handle = el("div", "admin-handle", "@" + u.username);
     handle.dir = "ltr";

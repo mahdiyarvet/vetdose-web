@@ -99,6 +99,7 @@ async function loadJson(url, apply) {
   try {
     const r = await fetch(url);
     if (r.status === 401) { location.href = "/login"; throw new Error(401); }   // signed out elsewhere
+    if (r.status === 403 && (r.headers.get("Content-Type") || "").includes("application/json")) { location.href = "/waiting"; throw new Error(403); } // signed up, not paid yet
     if (!r.ok) throw new Error(r.status);
     const data = await r.json();
     if (r.headers.get("X-From-Cache") === "1") keepFresh(url, data, apply);

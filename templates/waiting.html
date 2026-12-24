@@ -1,0 +1,25 @@
+{% extends "account_base.html" %}
+{% import "_account.html" as ui %}
+{% block title_fa %}در انتظار خرید اشتراک{% endblock %}
+{% block title_en %}Waiting for payment{% endblock %}
+{% block card %}
+<h1 id="pageTitle" class="login-heading" data-fa="ثبت‌نام شما انجام شد" data-en="You are signed up">ثبت‌نام شما انجام شد</h1>
+{{ ui.steps(4) }}
+{{ ui.success_box("به محض اینکه درگاه پرداخت نصب شد، برایتان پیامک می‌آید.", "We will text you as soon as online payment is ready.") }}
+
+<p class="verify-to">{{ ui.words("بعد از خرید اشتراک، محاسبه‌گر دوز با همین حساب برایتان باز می‌شود. تا آن موقع لازم نیست کاری بکنید.", "Once you buy a subscription, the dose calculator opens with this same account. There is nothing to do until then.") }}</p>
+
+<dl class="account-facts">
+  <div><dt><i class="ti ti-device-mobile" aria-hidden="true"></i>{{ ui.words("پیامک به این شماره می‌آید", "We will text") }}</dt><dd dir="ltr">{{ phone }}</dd></div>
+</dl>
+
+<a class="login-submit secondary signup-link" href="/profile">
+  <span data-fa="پروفایل من" data-en="My profile">پروفایل من</span>
+  <i class="ti ti-user-circle" aria-hidden="true"></i>
+</a>
+
+<form class="resend" method="post" action="/logout">
+  <button class="link-btn" type="submit"><i class="ti ti-logout" aria-hidden="true"></i>{{ ui.words("خروج از حساب", "Sign out") }}</button>
+</form>
+<div id="noAccess" hidden></div>
+{% endblock %}
