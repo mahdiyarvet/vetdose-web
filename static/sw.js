@@ -8,7 +8,7 @@
 //
 // Bump CACHE when this logic changes. Bump DATA when the shape of the /api/ answers
 // changes (a stored answer from the old shape must never be shown).
-const CACHE = "vetdose-v35";
+const CACHE = "vetdose-v36";
 const DATA = "vetdose-data-v1";
 // Short: from Iran even an awake host takes a few seconds, and the fresh answer still replaces
 // the stored one (app.js keepFresh), so the vet should not stare at a blank screen meanwhile.
@@ -62,6 +62,9 @@ self.addEventListener("fetch", e => {
   // Only our own GET requests; the wake-up call must really reach the server
   if (req.method !== "GET" || url.origin !== location.origin
       || url.pathname === "/health" || url.pathname === "/sw.js") return;
+  // Only the app itself has a stored copy. Sign-in, sign-up, profile and admin pages always
+  // come from the server: the stored app must never appear in their place on a slow network.
+  if (req.mode === "navigate" && url.pathname !== "/") return;
 
   const isApi = url.pathname.startsWith("/api/");
   const cacheName = isApi ? DATA : CACHE;

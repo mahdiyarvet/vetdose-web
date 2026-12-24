@@ -1,0 +1,27 @@
+{% extends "account_base.html" %}
+{% import "_account.html" as ui %}
+{% block title_fa %}بازیابی رمز{% endblock %}
+{% block title_en %}Reset password{% endblock %}
+{% block card %}
+<h1 id="pageTitle" class="login-heading" data-fa="بازیابی رمز عبور" data-en="Reset your password">بازیابی رمز عبور</h1>
+{{ ui.error_box(error) }}
+
+<form class="login-form" method="post" action="/forgot" data-busy>
+  <label class="login-label" for="phone" data-fa="شماره موبایل حساب" data-en="Your account's mobile number">شماره موبایل حساب</label>
+  <div class="login-field">
+    <i class="ti ti-device-mobile" aria-hidden="true"></i>
+    <input id="phone" name="phone" type="tel" inputmode="tel" dir="ltr" value="{{ phone }}" placeholder="09123456789"
+           autocomplete="tel" required maxlength="20" {% if not phone %}autofocus{% endif %}/>
+  </div>
+
+  {{ ui.password_field("password", "password", "رمز عبور تازه", "New password", "new-password") }}
+  <p class="login-hint" data-fa="دست‌کم ۶ حرف یا عدد" data-en="At least 6 characters">دست‌کم ۶ حرف یا عدد</p>
+
+  <button class="login-submit" type="submit">
+    <span data-fa="دریافت کد تأیید" data-en="Send me the code">دریافت کد تأیید</span>
+    <i class="ti ti-message-2" aria-hidden="true"></i>
+  </button>
+</form>
+
+<p class="auth-switch"><a href="/login" data-fa="برگشت به ورود" data-en="Back to sign in">برگشت به ورود</a></p>
+{% endblock %}

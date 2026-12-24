@@ -6,18 +6,28 @@ does not expose. The server reaches them only through three database functions
 (vd_login, vd_check, vd_logout), so it needs nothing but the publishable key, which is
 safe to keep in the code. The user's phone never talks to Supabase, only to our server.
 
+People can also sign up themselves: mobile number (their user name) and a password, proved by
+a code sent by SMS (sms.py). Those database functions also want VD_SERVER_KEY, a secret kept only
+on the host, so that nobody else can ask for codes. Without it, or without the SMS settings,
+sign-up stays closed and the site works as before. Database side: db/signup_and_profiles.sql.
+
 The browser keeps a random session token in an HttpOnly cookie; the database keeps only its hash.
 """
 
 import json
 import os
+import re
 import threading
 import time
 import urllib.error
 import urllib.request
 
+import sms
+
 SUPABASE_URL = os.environ.get("VD_SUPABASE_URL", "https://mawwjvhrsslpvafcvkgc.supabase.co")
 SUPABASE_KEY = os.environ.get("VD_SUPABASE_KEY", "sb_publishable_MDOYkp7ijOfxC6HkXHFkkg_RAWZT5UK")
+
+SERVER_KEY = os.environ.get("VD_SERVER_KEY", "")
 
 COOKIE = "vd_session"
 COOKIE_AGE = 365 * 24 * 3600
@@ -89,6 +99,29 @@ class SupabaseBackend:
     def admin_delete(self, token, username):
         _rpc("vd_admin_delete_user", {"p_token": token, "p_username": username})
 
+    # Sign-up and password reset: only our server may ask (p_key)
+    def signup_start(self, purpose, phone, password, email, ip):
+        return _rpc("vd_signup_start", {"p_key": SERVER_KEY, "p_purpose": purpose, "p_phone": phone,
+                                        "p_password": password, "p_email": email, "p_ip": ip})
+
+    def signup_resend(self, ticket, ip):
+        return _rpc("vd_signup_resend", {"p_key": SERVER_KEY, "p_ticket": ticket, "p_ip": ip})
+
+    def signup_finish(self, ticket, code, agent):
+        return _rpc("vd_signup_finish", {"p_key": SERVER_KEY, "p_ticket": ticket,
+                                         "p_code": code, "p_agent": agent})
+
+    # Profile: the user's own session token
+    def profile_get(self, token):
+        return _rpc("vd_profile_get", {"p_token": token})
+
+    def profile_save(self, token, full_name, job, education, age, email):
+        _rpc("vd_profile_save", {"p_token": token, "p_full_name": full_name, "p_job": job,
+                                 "p_education": education, "p_age": age, "p_email": email})
+
+    def change_password(self, token, old, new):
+        return _rpc("vd_change_password", {"p_token": token, "p_old": old, "p_new": new})
+
 
 backend = SupabaseBackend()
 
@@ -107,10 +140,43 @@ def typed(text):
     return (text or "").translate(_DIGITS).strip()
 
 
+_PHONE = re.compile(r"(?:\+98|0098|98|0)?(9[0-9]{9})")
+
+
+def phone_of(text):
+    """09xxxxxxxxx for an Iranian mobile number written any usual way, else None."""
+    match = _PHONE.fullmatch(re.sub(r"[\s\-()]", "", typed(text)))
+    return "0" + match.group(1) if match else None
+
+
+def signup_open():
+    return bool(SERVER_KEY) and sms.ready()
+
+
+def send_code(purpose, phone, password, email, ip):
+    """Start a sign-up ("signup") or password reset ("reset") and text the code. Returns the ticket."""
+    started = backend.signup_start(purpose, phone, password, email, ip)
+    sms.send_code(phone, started["code"])
+    return started["ticket"]
+
+
+def resend_code(ticket, ip):
+    again = backend.signup_resend(ticket, ip)
+    sms.send_code(again["phone"], again["code"])
+
+
+def confirm_code(ticket, code, agent=""):
+    """The session token once the code is right. Raises Refused(wrong_code, expired, ...)."""
+    result = backend.signup_finish(ticket, code, (agent or "")[:300])
+    if result.get("token"):
+        return result["token"]
+    raise Refused(result.get("error") or "refused")
+
+
 def login(username, password, agent=""):
     """A new session token, or None for a wrong name or password (or a locked account).
     Raises Expired when the password is right but the account's access has ended."""
-    username, password = typed(username), typed(password)
+    username, password = phone_of(username) or typed(username), typed(password)
     if not username or not password or len(username) > 60 or len(password) > 200:
         return None
     try:
@@ -122,14 +188,14 @@ def login(username, password, agent=""):
     return token
 
 
-def user_for(token):
-    """The signed-in user for this token, or None."""
+def user_for(token, fresh=False):
+    """The signed-in user for this token, or None. fresh: ask the database, not the cache."""
     if not token or len(token) > 128:
         return None
     now = time.time()
     with _lock:
         hit = _known.get(token)
-    if hit and now - hit[1] < CHECK_EVERY:
+    if hit and not fresh and now - hit[1] < CHECK_EVERY:
         return hit[0]
     try:
         user = backend.check(token)
@@ -151,6 +217,11 @@ def forget(username):
     with _lock:
         for token in [t for t, (user, _) in _known.items() if user.get("username") == username]:
             _known.pop(token, None)
+
+
+def forget_token(token):
+    with _lock:
+        _known.pop(token, None)
 
 
 def logout(token):

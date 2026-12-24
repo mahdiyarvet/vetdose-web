@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>{% block title_fa %}{% endblock %} — VetDose Pro</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='fonts.css', v=3) }}"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='tabler-icons.css', v=3) }}"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=30) }}"/>
+  <link rel="manifest" href="/manifest.json"/>
+  <meta name="theme-color" content="#0f1419"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="VetDose Pro"/>
+  <link rel="apple-touch-icon" href="/static/icon_180.png?v=2"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/icon_192.png?v=2"/>
+  {% include "_analytics.html" %}
+</head>
+<body class="login-page" data-lang="fa" data-title-fa="{{ self.title_fa() }}" data-title-en="{% block title_en %}{% endblock %}">
+
+<div class="login-top">
+  <button id="langToggle" class="lang-toggle" type="button" aria-label="Change language / تغییر زبان">EN / فا</button>
+</div>
+
+<main class="login-wrap">
+  <div class="login-hero" aria-hidden="true">
+    <span class="sp-icon sp-photo" data-icon="dog"></span><span class="sp-icon sp-photo" data-icon="cat"></span><span class="sp-icon sp-photo" data-icon="horse"></span><span class="sp-icon sp-photo" data-icon="rabbit"></span><span class="sp-icon sp-photo" data-icon="budgie"></span><span class="sp-icon sp-photo" data-icon="beardeddragon"></span>
+  </div>
+
+  <section class="login-card" aria-labelledby="pageTitle">
+    <div class="login-brand">
+      <div class="brand-mark brand-logo"><img src="/static/icon_192.png?v=2" alt="" width="192" height="192"/></div>
+      <div>
+        <p class="login-name">VetDose <span>Pro</span></p>
+        <p class="login-tagline" data-fa="محاسبه‌گر دوز داروهای دامپزشکی" data-en="Veterinary Drug Dosage Calculator">محاسبه‌گر دوز داروهای دامپزشکی</p>
+      </div>
+    </div>
+    {% block card %}{% endblock %}
+  </section>
+</main>
+
+<footer class="footer login-footer">
+  <div class="footer-author">
+    <span data-fa="ساخته و طراحی شده توسط" data-en="Designed & developed by">ساخته و طراحی شده توسط</span>
+    <strong data-fa="دکتر مهدیار رمزگویان" data-en="Dr. Mahdiyar Ramzgooyan">دکتر مهدیار رمزگویان</strong>
+  </div>
+  {% include "_legal.html" %}
+</footer>
+
+<script src="{{ url_for('static', filename='account.js', v=1) }}"></script>
+</body>
+</html>

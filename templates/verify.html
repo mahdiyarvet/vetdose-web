@@ -1,0 +1,33 @@
+{% extends "account_base.html" %}
+{% import "_account.html" as ui %}
+{% block title_fa %}کد تأیید{% endblock %}
+{% block title_en %}Verification code{% endblock %}
+{% block card %}
+<h1 id="pageTitle" class="login-heading" data-fa="کد تأیید را وارد کنید" data-en="Enter the code">کد تأیید را وارد کنید</h1>
+{% if purpose == "signup" %}{{ ui.steps(2) }}{% endif %}
+{{ ui.error_box(error) }}
+{% if sent and not error %}{{ ui.success_box("کد تازه فرستاده شد.", "A new code was sent.") }}{% endif %}
+
+<p class="verify-to">{{ ui.words("کد ۵ رقمی پیامک‌شده به این شماره:", "The 5-digit code texted to:") }} <b dir="ltr">{{ phone }}</b></p>
+
+<form class="login-form" method="post" action="/verify" data-busy>
+  <label class="visually-hidden" for="code" data-fa="کد تأیید" data-en="Code">کد تأیید</label>
+  <div class="login-field">
+    <input id="code" name="code" class="code-input" type="text" inputmode="numeric" dir="ltr"
+           autocomplete="one-time-code" required maxlength="5" placeholder="•••••" autofocus/>
+  </div>
+  <button class="login-submit" type="submit">
+    <span data-fa="تأیید" data-en="Confirm">تأیید</span>
+    <i class="ti ti-shield-check" aria-hidden="true"></i>
+  </button>
+</form>
+
+<form class="resend" method="post" action="/verify/resend">
+  <button id="resend" class="link-btn" type="submit" data-wait="{{ wait }}">
+    <i class="ti ti-refresh" aria-hidden="true"></i>
+    <span data-fa="ارسال دوباره‌ی کد" data-en="Send the code again">ارسال دوباره‌ی کد</span>
+    <b id="countdown" dir="ltr"></b>
+  </button>
+</form>
+<p class="auth-switch"><a href="{{ '/register' if purpose == 'signup' else '/forgot' }}" data-fa="تغییر شماره" data-en="Change the number">تغییر شماره</a></p>
+{% endblock %}

@@ -18,7 +18,7 @@ import sys
 
 from fontTools import subset
 
-VERSION = 2
+VERSION = 3
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FULL = os.path.join(ROOT, "tools", "tabler-icons")
 ICON = re.compile(r'\.ti-([a-z0-9-]+):before\{content:"\\([0-9a-f]+)"\}')

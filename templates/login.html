@@ -6,8 +6,8 @@
   <title>ورود — VetDose Pro</title>
   <meta name="description" content="VetDose Pro — محاسبه‌گر دوز داروهای دامپزشکی بر اساس Plumb's و BSAVA"/>
   <link rel="stylesheet" href="{{ url_for('static', filename='fonts.css', v=3) }}"/>
-  <link rel="stylesheet" href="{{ url_for('static', filename='tabler-icons.css', v=2) }}"/>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=29) }}"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='tabler-icons.css', v=3) }}"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=30) }}"/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="VetDose Pro"/>
   <meta property="og:title" content="VetDose Pro — محاسبه‌گر دوز داروهای دامپزشکی"/>
@@ -62,7 +62,11 @@
     {% endif %}
 
     <form id="loginForm" class="login-form" method="post" action="/login" novalidate>
+      {% if signup_open %}
+      <label class="login-label" for="username" data-fa="شماره موبایل یا نام کاربری" data-en="Mobile number or username">شماره موبایل یا نام کاربری</label>
+      {% else %}
       <label class="login-label" for="username" data-fa="نام کاربری" data-en="Username">نام کاربری</label>
+      {% endif %}
       <div class="login-field">
         <i class="ti ti-user" aria-hidden="true"></i>
         <input id="username" name="username" type="text" dir="ltr" value="{{ username }}"
@@ -93,10 +97,23 @@
       </button>
     </form>
 
+    {% if signup_open %}
+    <p class="auth-switch"><a href="/forgot" data-fa="رمز را فراموش کرده‌اید؟" data-en="Forgot your password?">رمز را فراموش کرده‌اید؟</a></p>
+    <a class="login-submit secondary signup-link" href="/register">
+      <span data-fa="ثبت‌نام با شماره موبایل" data-en="Sign up with your mobile">ثبت‌نام با شماره موبایل</span>
+      <i class="ti ti-user-plus" aria-hidden="true"></i>
+    </a>
+    {% endif %}
+
     <p class="login-note">
       <i class="ti ti-shield-check" aria-hidden="true"></i>
+      {% if signup_open %}
+      <span data-fa="۳۱ روز اول رایگان است. پس از ورود، روی همین دستگاه وارد می‌مانید."
+            data-en="The first 31 days are free. Once signed in, you stay signed in on this device.">۳۱ روز اول رایگان است. پس از ورود، روی همین دستگاه وارد می‌مانید.</span>
+      {% else %}
       <span data-fa="حساب کاربری را مدیر سایت به شما می‌دهد. پس از ورود، روی همین دستگاه وارد می‌مانید."
             data-en="Your account is issued by the site administrator. Once signed in, you stay signed in on this device.">حساب کاربری را مدیر سایت به شما می‌دهد. پس از ورود، روی همین دستگاه وارد می‌مانید.</span>
+      {% endif %}
     </p>
   </section>
 

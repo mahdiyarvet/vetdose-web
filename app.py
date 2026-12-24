@@ -12,6 +12,7 @@ import os
 import re
 from flask import Flask, render_template, jsonify, request, redirect, g
 
+import account
 import auth
 
 from default_doses import load_default_doses
@@ -21,6 +22,8 @@ from exotic import Reference
 mimetypes.add_type("image/webp", ".webp")
 
 app = Flask(__name__)
+app.register_blueprint(account.pages)
+app.context_processor(lambda: {"signup_open": auth.signup_open()})
 
 # ---------------------------------------------------------------------------
 # Load drug database once at startup
@@ -150,25 +153,28 @@ def sitemap():
 # ---------------------------------------------------------------------------
 # Sign-in: everything but the login page, static files and the keep-alive needs an account
 # ---------------------------------------------------------------------------
-PUBLIC = ("/login", "/terms", "/health", "/sw.js", "/manifest.json", "/robots.txt", "/sitemap.xml")
+PUBLIC = ("/login", "/terms", "/health", "/sw.js", "/manifest.json", "/robots.txt", "/sitemap.xml") + account.PUBLIC
 
 
 @app.before_request
 def require_login():
     if request.path in PUBLIC or request.path.startswith("/static/"):
         return None
-    g.user = auth.user_for(request.cookies.get(auth.COOKIE))
+    token = request.cookies.get(auth.COOKIE)
+    g.user = auth.user_for(token)
     if g.user:
+        # someone who just signed up fills in their profile first (asked again without the
+        # cache: it may have been filled in a moment ago)
+        if request.path == "/" and g.user.get("needs_profile"):
+            g.user = auth.user_for(token, fresh=True) or g.user
+            if g.user.get("needs_profile"):
+                return redirect("/profile")
         return None
     if request.path.startswith("/api/"):
         return jsonify({"error": "login required"}), 401
     # keep the query string (campaign tags) for the analytics on the login page
     query = request.query_string.decode()
     return redirect("/login" + ("?" + query if query else ""))
-
-
-def _secure():
-    return request.is_secure or request.headers.get("X-Forwarded-Proto", "") == "https"
 
 
 @app.route("/login", methods=["GET", "POST"])
@@ -187,10 +193,7 @@ def login():
         return render_template("login.html", error="expired", username=username), 403
     if not token:
         return render_template("login.html", error="wrong", username=username), 401
-    response = redirect("/")
-    response.set_cookie(auth.COOKIE, token, max_age=auth.COOKIE_AGE, httponly=True,
-                        secure=_secure(), samesite="Lax", path="/")
-    return response
+    return account.sign_in(redirect("/"), token)
 
 
 @app.route("/terms")
@@ -287,7 +290,7 @@ def no_store_pages(response):
 
 @app.route("/")
 def index():
-    return render_template("index.html", is_admin=_is_admin())
+    return render_template("index.html", is_admin=_is_admin(), has_profile=account.has_profile(g.user))
 
 
 @app.route("/api/drugs")

@@ -1,0 +1,98 @@
+{% extends "account_base.html" %}
+{% import "_account.html" as ui %}
+{% block title_fa %}پروفایل{% endblock %}
+{% block title_en %}Profile{% endblock %}
+{% block card %}
+{% if welcome %}
+<h1 id="pageTitle" class="login-heading" data-fa="خوش آمدید! مشخصات خود را وارد کنید" data-en="Welcome! Tell us about yourself">خوش آمدید! مشخصات خود را وارد کنید</h1>
+{{ ui.steps(3) }}
+{% else %}
+<h1 id="pageTitle" class="login-heading" data-fa="پروفایل من" data-en="My profile">پروفایل من</h1>
+{% endif %}
+{{ ui.error_box(error) }}
+{% if done %}{{ ui.success_box("مشخصات ذخیره شد.", "Saved.") }}{% endif %}
+{% if password_done %}{{ ui.success_box("رمز عبور عوض شد.", "The password was changed.") }}{% endif %}
+
+{% if data %}
+{% if not welcome %}
+<dl class="account-facts">
+  <div><dt><i class="ti ti-device-mobile" aria-hidden="true"></i>{{ ui.words("نام کاربری", "User name") }}</dt><dd dir="ltr">{{ data.username }}</dd></div>
+  {% if data.access_until %}
+  <div><dt><i class="ti ti-calendar" aria-hidden="true"></i>{{ ui.words("دسترسی تا", "Access until") }}</dt><dd data-date="{{ data.access_until }}">{{ data.access_until[:10] }}</dd></div>
+  {% endif %}
+</dl>
+{% endif %}
+
+<form class="login-form" method="post" action="/profile" data-busy>
+  <label class="login-label" for="full_name" data-fa="نام و نام خانوادگی" data-en="Full name">نام و نام خانوادگی</label>
+  <div class="login-field">
+    <i class="ti ti-user" aria-hidden="true"></i>
+    <input id="full_name" name="full_name" type="text" dir="auto" value="{{ form.get('full_name', '') }}"
+           autocomplete="name" required maxlength="80" {% if welcome %}autofocus{% endif %}/>
+  </div>
+
+  <label class="login-label" for="job" data-fa="شغل" data-en="Job">شغل</label>
+  <div class="login-field">
+    <i class="ti ti-briefcase" aria-hidden="true"></i>
+    <input id="job" name="job" type="text" dir="auto" value="{{ form.get('job', '') }}" list="jobs"
+           autocomplete="organization-title" required maxlength="80"/>
+  </div>
+  <datalist id="jobs">
+    <option value="دامپزشک"></option><option value="دانشجوی دامپزشکی"></option><option value="تکنسین دامپزشکی"></option><option value="دستیار دامپزشک"></option><option value="دامدار"></option>
+  </datalist>
+
+  <div class="profile-grid">
+    <div>
+      <label class="login-label" for="education" data-fa="تحصیلات" data-en="Education">تحصیلات</label>
+      <div class="login-field">
+        <i class="ti ti-school" aria-hidden="true"></i>
+        <select id="education" name="education" required>
+          <option value="" data-fa="انتخاب کنید" data-en="Choose">انتخاب کنید</option>
+          {% for key, fa, en in education %}
+          <option value="{{ key }}" data-fa="{{ fa }}" data-en="{{ en }}" {% if form.get('education') == key %}selected{% endif %}>{{ fa }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div>
+      <label class="login-label" for="age" data-fa="سن" data-en="Age">سن</label>
+      <div class="login-field">
+        <i class="ti ti-cake" aria-hidden="true"></i>
+        <input id="age" name="age" type="text" inputmode="numeric" dir="ltr" value="{{ form.get('age', '') }}" required maxlength="3"/>
+      </div>
+    </div>
+  </div>
+
+  <label class="login-label" for="email" data-fa="ایمیل (اختیاری)" data-en="E-mail (optional)">ایمیل (اختیاری)</label>
+  <div class="login-field">
+    <i class="ti ti-mail" aria-hidden="true"></i>
+    <input id="email" name="email" type="email" dir="ltr" value="{{ form.get('email', '') }}" autocomplete="email" maxlength="120"/>
+  </div>
+
+  <button class="login-submit" type="submit">
+    {% if welcome %}<span data-fa="ذخیره و ورود به برنامه" data-en="Save and open the app">ذخیره و ورود به برنامه</span>
+    {% else %}<span data-fa="ذخیره" data-en="Save">ذخیره</span>{% endif %}
+    <i class="ti ti-device-floppy" aria-hidden="true"></i>
+  </button>
+</form>
+
+{% if not welcome %}
+<details class="password-box" {% if error in ("password_wrong", "password_short") %}open{% endif %}>
+  <summary><i class="ti ti-key" aria-hidden="true"></i>{{ ui.words("تغییر رمز عبور", "Change password") }}</summary>
+  <form class="login-form" method="post" action="/profile/password" data-busy>
+    {{ ui.password_field("old", "old", "رمز فعلی", "Current password", "current-password") }}
+    {{ ui.password_field("new", "new", "رمز تازه", "New password", "new-password") }}
+    <button class="login-submit secondary" type="submit">
+      <span data-fa="عوض کردن رمز" data-en="Change it">عوض کردن رمز</span>
+      <i class="ti ti-check" aria-hidden="true"></i>
+    </button>
+  </form>
+</details>
+<p class="auth-switch"><a href="/" data-fa="برگشت به برنامه" data-en="Back to the app">برگشت به برنامه</a></p>
+{% endif %}
+{% endif %}
+
+<form class="resend" method="post" action="/logout">
+  <button class="link-btn" type="submit"><i class="ti ti-logout" aria-hidden="true"></i>{{ ui.words("خروج از حساب", "Sign out") }}</button>
+</form>
+{% endblock %}

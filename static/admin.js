@@ -7,6 +7,12 @@
   const t = (fa, en) => lang === "fa" ? fa : en;
   let users = [];
 
+  const EDUCATION = {
+    diploma: ["دیپلم", "High school"], associate: ["کاردانی", "Associate"], bachelor: ["کارشناسی", "Bachelor's"],
+    master: ["کارشناسی ارشد", "Master's"], dvm_student: ["دانشجوی دامپزشکی", "Vet student"],
+    dvm: ["DVM", "DVM"], specialist: ["دکترای تخصصی", "Specialist / PhD"], other: ["سایر", "Other"],
+  };
+
   const ERRORS = {
     bad_username: ["نام کاربری درست نیست: فقط حروف کوچک انگلیسی، عدد، نقطه، خط تیره یا زیرخط، ۳ تا ۴۰ حرف.",
                    "Invalid username: lowercase English letters, digits, dot, dash or underscore, 3–40 characters."],
@@ -101,7 +107,8 @@
     const q = $("search").value.trim().toLowerCase();
     const list = $("userList");
     list.innerHTML = "";
-    const shown = users.filter(u => !q || u.username.includes(q) || (u.display_name || "").toLowerCase().includes(q));
+    const shown = users.filter(u => !q || u.username.includes(q) || (u.display_name || "").toLowerCase().includes(q)
+      || (u.email || "").toLowerCase().includes(q));
     $("listStatus").textContent = users.length && !shown.length ? t("کاربری با این جستجو پیدا نشد.", "No user matches.") : "";
     for (const u of shown) list.append(userRow(u));
   }
@@ -132,6 +139,13 @@
       el("span", "", t("ساخته‌شده: ", "Created: ") + when(u.created_at)),
     );
     if (u.access_until) meta.append(el("span", "", t("دسترسی تا: ", "Access until: ") + day(u.access_until)));
+    if (u.email) meta.append(el("span", "", t("ایمیل: ", "E-mail: ") + u.email));
+    if (u.profile) {   // people who signed up themselves
+      const education = EDUCATION[u.profile.education] || [u.profile.education, u.profile.education];
+      meta.append(el("span", "", t("شغل: ", "Job: ") + u.profile.job),
+                  el("span", "", t("تحصیلات: ", "Education: ") + t(...education)),
+                  el("span", "", t("سن: ", "Age: ") + num(u.profile.age)));
+    }
 
     const actions = el("div", "admin-actions");
     const resetBox = el("div", "admin-reset");

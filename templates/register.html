@@ -1,0 +1,45 @@
+{% extends "account_base.html" %}
+{% import "_account.html" as ui %}
+{% block title_fa %}ثبت‌نام{% endblock %}
+{% block title_en %}Sign up{% endblock %}
+{% block card %}
+<h1 id="pageTitle" class="login-heading" data-fa="ساخت حساب کاربری" data-en="Create your account">ساخت حساب کاربری</h1>
+{{ ui.steps(1) }}
+{{ ui.error_box(error) }}
+
+<form class="login-form" method="post" action="/register" data-busy>
+  <label class="login-label" for="phone" data-fa="شماره موبایل" data-en="Mobile number">شماره موبایل</label>
+  <div class="login-field">
+    <i class="ti ti-device-mobile" aria-hidden="true"></i>
+    <input id="phone" name="phone" type="tel" inputmode="tel" dir="ltr" value="{{ phone }}" placeholder="09123456789"
+           autocomplete="tel" required maxlength="20" {% if not phone %}autofocus{% endif %}/>
+  </div>
+  <p class="login-hint" data-fa="همین شماره نام کاربری شما می‌شود." data-en="This number will be your user name.">همین شماره نام کاربری شما می‌شود.</p>
+
+  <label class="login-label" for="email" data-fa="ایمیل (اختیاری)" data-en="E-mail (optional)">ایمیل (اختیاری)</label>
+  <div class="login-field">
+    <i class="ti ti-mail" aria-hidden="true"></i>
+    <input id="email" name="email" type="email" dir="ltr" value="{{ email }}" autocomplete="email" maxlength="120"/>
+  </div>
+
+  {{ ui.password_field("password", "password", "رمز عبور", "Password", "new-password") }}
+  <p class="login-hint" data-fa="دست‌کم ۶ حرف یا عدد" data-en="At least 6 characters">دست‌کم ۶ حرف یا عدد</p>
+
+  <p class="login-terms">
+    <span data-fa="ثبت‌نام به معنای پذیرش" data-en="By signing up you accept the">ثبت‌نام به معنای پذیرش</span>
+    <a href="/terms" data-fa="شرایط استفاده" data-en="Terms of Use">شرایط استفاده</a>
+    <span data-fa="است." data-en=".">است.</span>
+  </p>
+
+  <button class="login-submit" type="submit">
+    <span data-fa="دریافت کد تأیید" data-en="Send me the code">دریافت کد تأیید</span>
+    <i class="ti ti-message-2" aria-hidden="true"></i>
+  </button>
+</form>
+
+<p class="auth-switch">{{ ui.words("حساب دارید؟", "Have an account?") }} <a href="/login" data-fa="ورود" data-en="Sign in">ورود</a></p>
+<p class="login-note">
+  <i class="ti ti-gift" aria-hidden="true"></i>
+  {{ ui.words("۳۱ روز اول رایگان است. کد تأیید با پیامک به همین شماره فرستاده می‌شود.", "The first 31 days are free. A code is texted to this number.") }}
+</p>
+{% endblock %}

@@ -1,0 +1,58 @@
+{# pieces shared by the sign-up, password and profile pages #}
+{% set ERRORS = {
+  "bad_phone": ("شماره موبایل درست نیست. مثل ۰۹۱۲۳۴۵۶۷۸۹ وارد کنید.", "Invalid mobile number. Enter it like 09123456789."),
+  "short_password": ("رمز عبور باید دست‌کم ۶ حرف یا عدد باشد.", "The password must be at least 6 characters."),
+  "bad_email": ("ایمیل درست نیست. می‌توانید آن را خالی بگذارید.", "Invalid e-mail address. You may leave it empty."),
+  "exists": ("با این شماره قبلاً حساب ساخته شده است. وارد شوید یا رمز تازه بگیرید.", "This number already has an account. Sign in or reset the password."),
+  "no_user": ("حسابی با این شماره پیدا نشد.", "No account was found for this number."),
+  "too_soon": ("برای این شماره همین الان کد خواسته شده است. ۹۰ ثانیه صبر کنید.", "A code was just requested for this number. Wait 90 seconds."),
+  "too_many": ("تعداد درخواست کد زیاد شده است. چند ساعت بعد دوباره امتحان کنید.", "Too many code requests. Try again in a few hours."),
+  "daily_cap": ("امروز ارسال کد ممکن نیست. فردا دوباره امتحان کنید.", "Codes cannot be sent today. Please try again tomorrow."),
+  "sms": ("پیامک فرستاده نشد. چند دقیقه بعد دوباره امتحان کنید.", "The SMS could not be sent. Try again in a few minutes."),
+  "unavailable": ("سرور حساب‌ها در دسترس نیست. چند لحظه بعد دوباره امتحان کنید.", "The account server is not reachable. Try again in a moment."),
+  "wrong_code": ("کد درست نیست. ۵ رقم پیامک را وارد کنید.", "Wrong code. Enter the 5 digits from the SMS."),
+  "too_many_tries": ("چند بار کد اشتباه وارد شد. کد تازه بگیرید.", "Too many wrong codes. Ask for a new one."),
+  "expired": ("مهلت این کد تمام شده است. کد تازه بگیرید.", "This code has expired. Ask for a new one."),
+  "access_ended": ("رمز عوض شد، ولی دوره‌ی دسترسی این حساب تمام شده است.", "The password was changed, but this account's access period has ended."),
+  "full_name": ("نام و نام خانوادگی را کامل بنویسید.", "Enter your full name."),
+  "job": ("شغل خود را بنویسید.", "Enter your job."),
+  "education": ("تحصیلات خود را انتخاب کنید.", "Choose your education."),
+  "age": ("سن را به عدد وارد کنید (۱۲ تا ۱۰۰).", "Enter your age as a number (12 to 100)."),
+  "password_wrong": ("رمز فعلی درست نیست.", "The current password is wrong."),
+  "password_short": ("رمز تازه باید دست‌کم ۶ حرف یا عدد باشد.", "The new password must be at least 6 characters."),
+} %}
+
+{% macro words(fa, en) %}<span data-fa="{{ fa }}" data-en="{{ en }}">{{ fa }}</span>{% endmacro %}
+
+{% macro error_box(code) %}
+{% if code %}{% set text = ERRORS.get(code, ERRORS["unavailable"]) %}
+<div class="login-error" role="alert"><i class="ti ti-alert-circle" aria-hidden="true"></i><span data-fa="{{ text[0] }}" data-en="{{ text[1] }}">{{ text[0] }}</span></div>
+{% endif %}
+{% endmacro %}
+
+{% macro success_box(fa, en) %}
+<div class="login-ok" role="status"><i class="ti ti-circle-check" aria-hidden="true"></i>{{ words(fa, en) }}</div>
+{% endmacro %}
+
+{# where the new user is: 1 number, 2 code, 3 profile #}
+{% macro steps(now) %}
+<ol class="steps" aria-label="مراحل ثبت‌نام">
+  {% for fa, en in [("شماره", "Number"), ("کد پیامکی", "SMS code"), ("مشخصات", "Profile")] %}
+  <li class="{{ 'done' if loop.index < now else ('now' if loop.index == now else '') }}"{% if loop.index == now %} aria-current="step"{% endif %}>
+    <b>{% if loop.index < now %}<i class="ti ti-check" aria-hidden="true"></i>{% else %}{{ words(["۱", "۲", "۳"][loop.index0], loop.index|string) }}{% endif %}</b>{{ words(fa, en) }}
+  </li>
+  {% endfor %}
+</ol>
+{% endmacro %}
+
+{% macro password_field(id, name, fa, en, autocomplete, focus=false) %}
+<label class="login-label" for="{{ id }}" data-fa="{{ fa }}" data-en="{{ en }}">{{ fa }}</label>
+<div class="login-field">
+  <i class="ti ti-lock" aria-hidden="true"></i>
+  <input id="{{ id }}" name="{{ name }}" type="password" dir="ltr" autocomplete="{{ autocomplete }}"
+         required maxlength="200" {% if focus %}autofocus{% endif %}/>
+  <button class="login-eye" type="button" data-eye="{{ id }}" aria-pressed="false" aria-label="نمایش رمز عبور">
+    <i class="ti ti-eye" aria-hidden="true"></i>
+  </button>
+</div>
+{% endmacro %}
