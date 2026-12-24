@@ -300,6 +300,13 @@ class SmsTests(unittest.TestCase):
         self.assertEqual(json.loads(request.data),
                          {"bodyId": int(sms.BODY_ID), "to": PHONE, "args": ["12345"]})
 
+    def test_the_whole_address_may_be_given_as_the_token(self):
+        body = io.BytesIO(json.dumps({"recId": 3741437414}).encode())
+        with mock.patch.dict(os.environ, {**SETTINGS, "MELIPAYAMAK_TOKEN": " %ssecret-token/ " % sms.URL}), \
+                mock.patch("urllib.request.urlopen", return_value=body) as urlopen:
+            sms.send_code(PHONE, "12345")
+        self.assertEqual(urlopen.call_args[0][0].full_url, sms.URL + "secret-token")
+
     def test_error_codes_are_not_success(self):
         for record in (0, -4, 35, None, ""):
             with self.assertLogs("sms", "WARNING"), self.assertRaises(sms.NotSent, msg=record):

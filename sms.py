@@ -28,7 +28,8 @@ def ready():
 
 
 def send_code(phone, code):
-    token = os.environ.get("MELIPAYAMAK_TOKEN", "").strip()
+    # the console's copy button gives the whole address; the token is its last part
+    token = os.environ.get("MELIPAYAMAK_TOKEN", "").strip().rstrip("/").rsplit("/", 1)[-1]
     # errors are logged by their type only: the address holds the token
     try:
         body = {"bodyId": int(os.environ.get("MELIPAYAMAK_BODY_ID") or BODY_ID), "to": phone, "args": [code]}
