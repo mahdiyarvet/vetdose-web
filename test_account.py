@@ -307,10 +307,37 @@ class SmsTests(unittest.TestCase):
             sms.send_code(PHONE, "12345")
         self.assertEqual(urlopen.call_args[0][0].full_url, sms.URL + "secret-token")
 
+    def answers(self, *records):
+        """Sends a code while the service gives these answers; returns the requests it got."""
+        bodies = [io.BytesIO(json.dumps({"recId": r, "status": "reason"}).encode()) for r in records]
+        with mock.patch.dict(os.environ, SETTINGS), self.assertLogs("sms", "WARNING"), \
+                mock.patch("urllib.request.urlopen", side_effect=bodies) as urlopen:
+            try:
+                sms.send_code(PHONE, "12345")
+                self.sent = True
+            except sms.NotSent:
+                self.sent = False
+        return [call[0][0] for call in urlopen.call_args_list]
+
     def test_error_codes_are_not_success(self):
         for record in (0, -4, 35, None, ""):
-            with self.assertLogs("sms", "WARNING"), self.assertRaises(sms.NotSent, msg=record):
-                self.answer(record)
+            self.assertEqual(len(self.answers(record, record)), 2)
+            self.assertFalse(self.sent, record)
+
+    def test_own_line_when_the_pattern_is_refused(self):
+        first, second = self.answers(None, 3741437414)
+        self.assertTrue(self.sent)
+        self.assertEqual(first.full_url, sms.URL + "secret-token")
+        self.assertEqual(second.full_url, sms.LINE_URL + "secret-token")
+        self.assertEqual(json.loads(second.data),
+                         {"from": sms.LINE, "to": PHONE, "text": sms.LINE_TEXT % "12345"})
+
+    def test_no_second_message_after_a_timeout(self):
+        with mock.patch.dict(os.environ, SETTINGS), self.assertLogs("sms", "WARNING"), \
+                mock.patch("urllib.request.urlopen", side_effect=TimeoutError) as urlopen, \
+                self.assertRaises(sms.NotSent):
+            sms.send_code(PHONE, "12345")
+        self.assertEqual(urlopen.call_count, 1)
 
     def test_the_token_never_reaches_the_log(self):
         with mock.patch.dict(os.environ, SETTINGS), \
