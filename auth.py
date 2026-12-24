@@ -27,7 +27,7 @@ import sms
 SUPABASE_URL = os.environ.get("VD_SUPABASE_URL", "https://mawwjvhrsslpvafcvkgc.supabase.co")
 SUPABASE_KEY = os.environ.get("VD_SUPABASE_KEY", "sb_publishable_MDOYkp7ijOfxC6HkXHFkkg_RAWZT5UK")
 
-SERVER_KEY = os.environ.get("VD_SERVER_KEY", "")
+SERVER_KEY = os.environ.get("VD_SERVER_KEY", "").strip()      # a pasted value often ends in a newline
 
 COOKIE = "vd_session"
 COOKIE_AGE = 365 * 24 * 3600
