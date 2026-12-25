@@ -6,11 +6,12 @@ import csv
 import os
 import tempfile
 import json
+import re
 import unittest
 import unittest.mock
 from xml.etree import ElementTree
 
-from app import DRUGS, app
+from app import DRUGS, EXOTIC, app
 from test_auth import signed_in_client
 from default_doses import load_default_doses
 
@@ -50,6 +51,21 @@ class AppTests(unittest.TestCase):
         # the calculator and its data stay behind the sign-in
         self.assertEqual(anonymous.get("/").status_code, 302)
         self.assertEqual(anonymous.get("/api/drugs").status_code, 401)
+
+    def test_intro_page_is_public_and_shows_no_drug(self):
+        anonymous = app.test_client()
+        response = anonymous.get("/dose-calculator")
+        self.assertEqual(response.status_code, 200)
+        html = response.get_data(as_text=True)
+        self.assertIn('<link rel="canonical" href="https://vetdosepro.ir/dose-calculator"/>', html)
+        self.assertIn('href="/login"', html)
+        self.assertIn('href="/dose-calculator"', anonymous.get("/login").get_data(as_text=True))
+        # the counts it states are the real ones, and the paid data stays behind the sign-in
+        fa = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
+        self.assertIn(str(len(DRUGS)).translate(fa) + " دارو", html)
+        self.assertIn(str(len(EXOTIC.drugs)).translate(fa) + " دارو", html)
+        for name in DRUGS:
+            self.assertNotRegex(html, r"\b" + re.escape(name) + r"\b")
 
     def test_terms_page_is_public_and_linked(self):
         # the terms must be readable before signing in, and every page links to them

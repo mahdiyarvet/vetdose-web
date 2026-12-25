@@ -144,7 +144,7 @@ def robots():
 @app.route("/sitemap.xml")
 def sitemap():
     """The public pages, for Google"""
-    urls = "".join(f"<url><loc>{SITE}{path}</loc></url>" for path in ("/login", "/terms"))
+    urls = "".join(f"<url><loc>{SITE}{path}</loc></url>" for path in ("/dose-calculator", "/terms"))
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     return app.response_class(xml, mimetype="application/xml")
@@ -153,7 +153,7 @@ def sitemap():
 # ---------------------------------------------------------------------------
 # Sign-in: everything but the login page, static files and the keep-alive needs an account
 # ---------------------------------------------------------------------------
-PUBLIC = ("/login", "/terms", "/health", "/sw.js", "/manifest.json", "/robots.txt", "/sitemap.xml") + account.PUBLIC
+PUBLIC = ("/login", "/terms", "/dose-calculator", "/health", "/sw.js", "/manifest.json", "/robots.txt", "/sitemap.xml") + account.PUBLIC
 
 
 @app.before_request
@@ -205,6 +205,12 @@ def login():
 def terms():
     """Terms of use and ownership notice: public, so it can be read before signing in"""
     return render_template("terms.html")
+
+
+@app.route("/dose-calculator")
+def intro():
+    """What the calculator is, for people who come from a search. Public: no drug or dose is shown"""
+    return render_template("intro.html", site=SITE)
 
 
 @app.route("/logout", methods=["POST"])
