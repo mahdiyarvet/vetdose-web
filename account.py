@@ -9,6 +9,7 @@ import time
 from flask import Blueprint, g, redirect, render_template, request
 
 import auth
+import payment
 import sms
 
 pages = Blueprint("account", __name__)
@@ -17,7 +18,7 @@ pages = Blueprint("account", __name__)
 PUBLIC = ("/register", "/forgot", "/verify", "/verify/resend")
 
 # all that someone who signed up can open until they have paid
-BEFORE_PAYMENT = ("/waiting", "/profile", "/profile/password", "/logout")
+BEFORE_PAYMENT = ("/waiting", "/buy", "/profile", "/profile/password", "/logout")
 
 PENDING = "vd_code"          # cookie of a sign-up waiting for its code: purpose.phone.sent-at.ticket
 PENDING_AGE = 30 * 60
@@ -177,12 +178,15 @@ def has_profile(user):
 @pages.route("/waiting")
 def waiting():
     # not from the cache, so that a payment opens the app at once
-    user = auth.user_for(request.cookies.get(auth.COOKIE), fresh=True) or g.user
+    token = request.cookies.get(auth.COOKIE)
+    user = auth.user_for(token, fresh=True) or g.user
+    if user.get("awaiting_payment") and payment.settle_lost(token):
+        user = auth.user_for(token, fresh=True) or g.user
     if not user.get("awaiting_payment"):
         return redirect("/")
     if user.get("needs_profile"):
         return redirect("/profile")
-    return render_template("waiting.html", phone=user["username"])
+    return render_template("waiting.html", phone=user["username"], ended=user.get("access_ended"))
 
 
 def _profile_page(form=None, error=None, status=200, **flags):
@@ -208,7 +212,8 @@ def profile():
         return redirect("/")
     if request.method == "GET":
         return _profile_page(done=request.args.get("saved") == "1",
-                             password_done=request.args.get("password") == "1")
+                             password_done=request.args.get("password") == "1",
+                             bought=request.args.get("bought") == "1")
 
     form = {key: " ".join((request.form.get(key) or "").split())[:120]
             for key in ("full_name", "job", "education", "age", "email")}

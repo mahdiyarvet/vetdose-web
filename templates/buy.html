@@ -1,0 +1,24 @@
+{% extends "account_base.html" %}
+{% import "_account.html" as ui with context %}
+{% block title_fa %}پیش‌فاکتور{% endblock %}
+{% block title_en %}Order summary{% endblock %}
+{% block card %}
+<h1 id="pageTitle" class="login-heading" data-fa="پیش‌فاکتور" data-en="Order summary">پیش‌فاکتور</h1>
+{{ ui.error_box(error) }}
+<dl class="account-facts invoice">
+  <div><dt>{{ ui.words("خریدار", "Buyer") }}</dt><dd>{% if name %}<bdi>{{ name }}</bdi><br/>{% endif %}<bdi dir="ltr">{{ phone }}</bdi></dd></div>
+  <div><dt>{{ ui.words("خدمت", "Service") }}</dt><dd>{{ ui.words("اشتراک " ~ plan.fa ~ " VetDose Pro", "VetDose Pro, " ~ plan.en) }}</dd></div>
+  <div><dt>{{ ui.words("شروع", "Starts") }}</dt><dd>{% if left %}{{ ui.words("بعد از پایان اشتراک فعلی،", "after the current one ends,") }} <span data-date="{{ left }}">{{ left[:10] }}</span>{% else %}{{ ui.words("بلافاصله بعد از پرداخت", "as soon as you pay") }}{% endif %}</dd></div>
+  <div class="invoice-total"><dt>{{ ui.words("مبلغ قابل پرداخت", "Total") }}</dt><dd>{{ ui.words(toman(plan.toman) ~ " تومان", toman(plan.toman, False) ~ " toman") }}</dd></div>
+</dl>
+{% if pay_open %}
+<form class="login-form" method="post" action="/buy" data-busy>
+  <input type="hidden" name="plan" value="{{ key }}"/>
+  <p class="login-terms">{{ ui.words("پرداخت به معنای پذیرش", "By paying you accept the") }} <a href="/terms" data-fa="شرایط استفاده و خرید" data-en="terms of use and purchase">شرایط استفاده و خرید</a> {{ ui.words("است.", ".") }}</p>
+  <button class="login-submit" type="submit">{{ ui.words("پرداخت با زرین‌پال", "Pay with ZarinPal") }}<i class="ti ti-credit-card" aria-hidden="true"></i></button>
+</form>
+{% elif error != "pay_closed" %}
+<p class="login-note"><i class="ti ti-clock" aria-hidden="true"></i>{{ ui.words("پرداخت اینترنتی به‌زودی باز می‌شود و همان موقع پیامک می‌گیرید.", "Online payment opens soon and we will text you then.") }}</p>
+{% endif %}
+<p class="auth-switch"><a href="/pricing" data-fa="انتخاب اشتراک دیگر" data-en="Choose another plan">انتخاب اشتراک دیگر</a></p>
+{% endblock %}

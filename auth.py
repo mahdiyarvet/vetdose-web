@@ -111,6 +111,30 @@ class SupabaseBackend:
         return _rpc("vd_signup_finish", {"p_key": SERVER_KEY, "p_ticket": ticket,
                                          "p_code": code, "p_agent": agent})
 
+    # Payments: only our server may ask (p_key)
+    def payment_start(self, token, plan, months, rial):
+        return _rpc("vd_payment_start", {"p_key": SERVER_KEY, "p_token": token, "p_plan": plan,
+                                         "p_months": months, "p_amount": rial})
+
+    def payment_opened(self, number, authority):
+        _rpc("vd_payment_opened", {"p_key": SERVER_KEY, "p_id": number, "p_authority": authority})
+
+    def payment_get(self, authority):
+        return _rpc("vd_payment_get", {"p_key": SERVER_KEY, "p_authority": authority})
+
+    def payment_unsettled(self, token):
+        return _rpc("vd_payment_unsettled", {"p_key": SERVER_KEY, "p_token": token})
+
+    def payment_cancel(self, authority):
+        _rpc("vd_payment_cancel", {"p_key": SERVER_KEY, "p_authority": authority})
+
+    def payment_finish(self, authority, ref, card):
+        return _rpc("vd_payment_finish", {"p_key": SERVER_KEY, "p_authority": authority,
+                                          "p_ref": ref, "p_card": card})
+
+    def admin_payments(self, token):
+        return _rpc("vd_admin_payments", {"p_token": token})
+
     # Profile: the user's own session token
     def profile_get(self, token):
         return _rpc("vd_profile_get", {"p_token": token})

@@ -40,6 +40,7 @@
 <p class="auth-switch">{{ ui.words("حساب دارید؟", "Have an account?") }} <a href="/login" data-fa="ورود" data-en="Sign in">ورود</a></p>
 <p class="login-note">
   <i class="ti ti-message-2" aria-hidden="true"></i>
-  {{ ui.words("محاسبه‌گر با خرید اشتراک باز می‌شود. به محض نصب درگاه پرداخت، برایتان پیامک می‌آید.", "The calculator opens once you buy a subscription. We will text you as soon as online payment is ready.") }}
+  {% if pay_open %}{{ ui.words("بعد از ثبت‌نام اشتراک را انتخاب می‌کنید؛ محاسبه‌گر بعد از پرداخت همان لحظه باز می‌شود.", "You choose a subscription after signing up; the calculator opens as soon as you have paid.") }}{% else %}
+  {{ ui.words("محاسبه‌گر با خرید اشتراک باز می‌شود. به محض نصب درگاه پرداخت، برایتان پیامک می‌آید.", "The calculator opens once you buy a subscription. We will text you as soon as online payment is ready.") }}{% endif %}
 </p>
 {% endblock %}

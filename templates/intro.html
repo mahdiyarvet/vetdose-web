@@ -28,8 +28,8 @@
   <meta property="og:url" content="{{ site }}/dose-calculator"/>
   <meta property="og:image" content="{{ site }}/static/icon_512.png?v=2"/>
   <link rel="stylesheet" href="{{ url_for('static', filename='fonts.css', v=3) }}"/>
-  <link rel="stylesheet" href="{{ url_for('static', filename='tabler-icons.css', v=3) }}"/>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=31) }}"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='tabler-icons.css', v=4) }}"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=32) }}"/>
   <link rel="manifest" href="/manifest.json"/>
   <meta name="theme-color" content="#0f1419"/>
   <link rel="apple-touch-icon" href="/static/icon_180.png?v=2"/>
@@ -54,7 +54,9 @@
     <h1>{{ t("محاسبه دوز دارو دامپزشکی", "Veterinary drug dose calculator") }}</h1>
     <p class="intro-lead">{{ t("وزن حیوان و غلظت دارو را وارد کنید؛ VetDose Pro دوز کل و حجم دارو را طبق کتاب مرجع حساب می‌کند. برای سگ، گربه، اسب، دام و حیوانات اگزوتیک، ویژه‌ی دامپزشکان و دانشجویان دامپزشکی.", "Enter the weight and the drug concentration; VetDose Pro works out the total dose and the volume from the reference book. For dogs, cats, horses, farm animals and exotics. Made for veterinarians and veterinary students.") }}</p>
     {{ buttons() }}
-    {% if signup_open %}
+    {% if pay_open and signup_open %}
+    <p class="intro-note">{{ t("بعد از ثبت‌نام اشتراک را می‌خرید و محاسبه‌گر همان لحظه باز می‌شود.", "After signing up you buy a subscription, and the calculator opens at once.") }}</p>
+    {% elif signup_open %}
     <p class="intro-note">{{ t("ثبت‌نام همین حالا باز است. خود محاسبه‌گر با خرید اشتراک فعال می‌شود و وقتی پرداخت اینترنتی آماده شد، پیامک می‌گیرید.", "Sign-up is open now. The calculator itself opens with a subscription, and we will text you when online payment is ready.") }}</p>
     {% endif %}
   </header>

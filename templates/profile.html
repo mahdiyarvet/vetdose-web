@@ -11,6 +11,7 @@
 {% endif %}
 {{ ui.error_box(error) }}
 {% if done %}{{ ui.success_box("مشخصات ذخیره شد.", "Saved.") }}{% endif %}
+{% if bought %}{{ ui.success_box("پرداخت شما ثبت شد و اشتراک اضافه شد.", "Your payment was received and the subscription added.") }}{% endif %}
 {% if password_done %}{{ ui.success_box("رمز عبور عوض شد.", "The password was changed.") }}{% endif %}
 
 {% if data %}
@@ -21,6 +22,9 @@
   <div><dt><i class="ti ti-calendar" aria-hidden="true"></i>{{ ui.words("دسترسی تا", "Access until") }}</dt><dd data-date="{{ data.access_until }}">{{ data.access_until[:10] }}</dd></div>
   {% endif %}
 </dl>
+{% if plans and data.access_until %}
+<a class="login-submit renew-link" href="/pricing">{{ ui.words("تمدید اشتراک", "Renew the subscription") }}<i class="ti ti-refresh" aria-hidden="true"></i></a>
+{% endif %}
 {% endif %}
 
 <form class="login-form" method="post" action="/profile" data-busy>

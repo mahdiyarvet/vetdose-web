@@ -18,6 +18,10 @@
   "job": ("شغل خود را بنویسید.", "Enter your job."),
   "education": ("تحصیلات خود را انتخاب کنید.", "Choose your education."),
   "age": ("سن را به عدد وارد کنید (۱۲ تا ۱۰۰).", "Enter your age as a number (12 to 100)."),
+  "pay_closed": ("پرداخت اینترنتی هنوز باز نشده است. به محض باز شدن، پیامک می‌گیرید.", "Online payment is not open yet. We will text you as soon as it is."),
+  "pay_failed": ("درگاه پرداخت جواب نداد. پولی کم نشده است. چند لحظه بعد دوباره امتحان کنید.", "The payment gateway did not answer. Nothing was charged. Try again in a moment."),
+  "pay_too_many": ("تعداد تلاش‌ها زیاد شده است. یک ساعت بعد دوباره امتحان کنید.", "Too many attempts. Try again in an hour."),
+  "pay_refused": ("برای این حساب خرید اشتراک لازم نیست یا ممکن نیست.", "This account does not need, or cannot buy, a subscription."),
   "password_wrong": ("رمز فعلی درست نیست.", "The current password is wrong."),
   "password_short": ("رمز تازه باید دست‌کم ۶ حرف یا عدد باشد.", "The new password must be at least 6 characters."),
 } %}
@@ -32,6 +36,22 @@
 
 {% macro success_box(fa, en) %}
 <div class="login-ok" role="status"><i class="ti ti-circle-check" aria-hidden="true"></i>{{ words(fa, en) }}</div>
+{% endmacro %}
+
+{# the price list; a card leads to the pre-invoice, or first to an account #}
+{% macro plan_cards(target) %}
+<ul class="plans">
+  {% for key, plan in plans.items() %}
+  <li class="plan">
+    <div class="plan-name">{{ words("اشتراک " ~ plan.fa, plan.en ~ " subscription") }}</div>
+    <div class="plan-price"><b>{{ words(toman(plan.toman), toman(plan.toman, False)) }}</b>{{ words("تومان", "toman") }}</div>
+    {% if plan.months > 1 %}{% set monthly = (plan.toman / plan.months / 1000)|round|int * 1000 %}
+    <div class="plan-monthly">{{ words("حدود ماهی " ~ toman(monthly) ~ " تومان", "about " ~ toman(monthly, False) ~ " toman a month") }}</div>
+    {% endif %}
+    {% if target %}<a class="login-submit" href="{{ target if target != '/buy' else '/buy?plan=' ~ key }}">{{ words("انتخاب", "Choose") }}<span class="visually-hidden">{{ words(plan.fa, plan.en) }}</span></a>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
 {% endmacro %}
 
 {# where the new user is: 1 number, 2 code, 3 profile #}

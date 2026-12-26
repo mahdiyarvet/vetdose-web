@@ -6,8 +6,8 @@
   <title>ورود — VetDose Pro</title>
   <meta name="description" content="VetDose Pro — محاسبه‌گر دوز داروهای دامپزشکی بر اساس Plumb's و BSAVA"/>
   <link rel="stylesheet" href="{{ url_for('static', filename='fonts.css', v=3) }}"/>
-  <link rel="stylesheet" href="{{ url_for('static', filename='tabler-icons.css', v=3) }}"/>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=31) }}"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='tabler-icons.css', v=4) }}"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=32) }}"/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="VetDose Pro"/>
   <meta property="og:title" content="VetDose Pro — محاسبه‌گر دوز داروهای دامپزشکی"/>
@@ -107,7 +107,10 @@
 
     <p class="login-note">
       <i class="ti ti-shield-check" aria-hidden="true"></i>
-      {% if signup_open %}
+      {% if pay_open and signup_open %}
+      <span data-fa="ثبت‌نام کنید و اشتراک بخرید؛ محاسبه‌گر بعد از پرداخت همان لحظه باز می‌شود."
+            data-en="Sign up and buy a subscription; the calculator opens as soon as you have paid.">ثبت‌نام کنید و اشتراک بخرید؛ محاسبه‌گر بعد از پرداخت همان لحظه باز می‌شود.</span>
+      {% elif signup_open %}
       <span data-fa="می‌توانید همین حالا ثبت‌نام کنید. محاسبه‌گر با خرید اشتراک باز می‌شود. به محض نصب درگاه پرداخت، برایتان پیامک می‌آید."
             data-en="You can sign up now. The calculator opens once you buy a subscription. We will text you as soon as online payment is ready.">می‌توانید همین حالا ثبت‌نام کنید. محاسبه‌گر با خرید اشتراک باز می‌شود. به محض نصب درگاه پرداخت، برایتان پیامک می‌آید.</span>
       {% else %}

@@ -1,16 +1,25 @@
 {% extends "account_base.html" %}
-{% import "_account.html" as ui %}
+{% import "_account.html" as ui with context %}
 {% block title_fa %}در انتظار خرید اشتراک{% endblock %}
 {% block title_en %}Waiting for payment{% endblock %}
 {% block card %}
+{% if ended %}
+<h1 id="pageTitle" class="login-heading" data-fa="اشتراک شما تمام شده است" data-en="Your subscription has ended">اشتراک شما تمام شده است</h1>
+{% else %}
 <h1 id="pageTitle" class="login-heading" data-fa="ثبت‌نام شما انجام شد" data-en="You are signed up">ثبت‌نام شما انجام شد</h1>
 {{ ui.steps(4) }}
+{% endif %}
+{% if pay_open %}
+<p class="verify-to">{{ ui.words("یک اشتراک انتخاب کنید. بعد از پرداخت، محاسبه‌گر همان لحظه با همین حساب باز می‌شود.", "Choose a subscription. The calculator opens with this same account as soon as you have paid.") }}</p>
+{{ ui.plan_cards("/buy") }}
+{% else %}
 {{ ui.success_box("به محض اینکه درگاه پرداخت نصب شد، برایتان پیامک می‌آید.", "We will text you as soon as online payment is ready.") }}
 
 <p class="verify-to">{{ ui.words("بعد از خرید اشتراک، محاسبه‌گر دوز با همین حساب برایتان باز می‌شود. تا آن موقع لازم نیست کاری بکنید.", "Once you buy a subscription, the dose calculator opens with this same account. There is nothing to do until then.") }}</p>
 
+{% endif %}
 <dl class="account-facts">
-  <div><dt><i class="ti ti-device-mobile" aria-hidden="true"></i>{{ ui.words("پیامک به این شماره می‌آید", "We will text") }}</dt><dd dir="ltr">{{ phone }}</dd></div>
+  <div><dt><i class="ti ti-device-mobile" aria-hidden="true"></i>{% if pay_open %}{{ ui.words("حساب شما", "Your account") }}{% else %}{{ ui.words("پیامک به این شماره می‌آید", "We will text") }}{% endif %}</dt><dd dir="ltr">{{ phone }}</dd></div>
 </dl>
 
 <a class="login-submit secondary signup-link" href="/profile">

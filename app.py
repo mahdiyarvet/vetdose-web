@@ -14,6 +14,7 @@ from flask import Flask, render_template, jsonify, request, redirect, g
 
 import account
 import auth
+import payment
 
 from default_doses import load_default_doses
 from exotic import Reference
@@ -23,7 +24,9 @@ mimetypes.add_type("image/webp", ".webp")
 
 app = Flask(__name__)
 app.register_blueprint(account.pages)
-app.context_processor(lambda: {"signup_open": auth.signup_open()})
+app.register_blueprint(payment.pages)
+app.context_processor(lambda: {"signup_open": auth.signup_open(), "pay_open": payment.ready(),
+                               "plans": payment.for_sale(), "toman": payment.toman})
 
 # ---------------------------------------------------------------------------
 # Load drug database once at startup
@@ -144,7 +147,7 @@ def robots():
 @app.route("/sitemap.xml")
 def sitemap():
     """The public pages, for Google"""
-    urls = "".join(f"<url><loc>{SITE}{path}</loc></url>" for path in ("/dose-calculator", "/terms"))
+    urls = "".join(f"<url><loc>{SITE}{path}</loc></url>" for path in ("/dose-calculator", "/pricing", "/terms"))
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     return app.response_class(xml, mimetype="application/xml")
@@ -153,7 +156,7 @@ def sitemap():
 # ---------------------------------------------------------------------------
 # Sign-in: everything but the login page, static files and the keep-alive needs an account
 # ---------------------------------------------------------------------------
-PUBLIC = ("/login", "/terms", "/dose-calculator", "/health", "/sw.js", "/manifest.json", "/robots.txt", "/sitemap.xml") + account.PUBLIC
+PUBLIC = ("/login", "/terms", "/dose-calculator", "/health", "/sw.js", "/manifest.json", "/robots.txt", "/sitemap.xml") + account.PUBLIC + payment.PUBLIC
 
 
 @app.before_request
@@ -164,8 +167,8 @@ def require_login():
     g.user = auth.user_for(token)
     if g.user:
         # someone who just signed up fills in their profile first (asked again without the
-        # cache: it may have been filled in a moment ago)
-        if request.path == "/" and g.user.get("needs_profile"):
+        # cache: it may have been filled in, or the account paid for, a moment ago)
+        if request.path == "/" and (g.user.get("needs_profile") or g.user.get("awaiting_payment")):
             g.user = auth.user_for(token, fresh=True) or g.user
             if g.user.get("needs_profile"):
                 return redirect("/profile")
@@ -267,6 +270,11 @@ def admin_users():
     if password:
         auth.forget(username)
     return response
+
+
+@app.route("/api/admin/payments")
+def admin_payments():
+    return _admin_call("admin_payments")
 
 
 @app.route("/api/admin/users/<username>/<action>", methods=["POST"])

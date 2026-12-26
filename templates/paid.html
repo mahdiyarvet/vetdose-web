@@ -1,0 +1,25 @@
+{% extends "account_base.html" %}
+{% import "_account.html" as ui %}
+{% block title_fa %}نتیجه‌ی پرداخت{% endblock %}
+{% block title_en %}Payment result{% endblock %}
+{% block card %}
+{% if state == "paid" %}
+<h1 id="pageTitle" class="login-heading" data-fa="پرداخت انجام شد" data-en="Payment received">پرداخت انجام شد</h1>
+{{ ui.success_box("اشتراک شما فعال شد و محاسبه‌گر باز است.", "Your subscription is active and the calculator is open.") }}
+<dl class="account-facts">
+  {% if plan %}<div><dt>{{ ui.words("اشتراک", "Subscription") }}</dt><dd>{{ ui.words(plan.fa, plan.en) }}</dd></div>{% endif %}
+  {% if payment.access_until %}<div><dt>{{ ui.words("تا تاریخ", "Until") }}</dt><dd data-date="{{ payment.access_until }}">{{ payment.access_until[:10] }}</dd></div>{% endif %}
+  <div><dt>{{ ui.words("شماره پیگیری", "Reference number") }}</dt><dd dir="ltr">{{ payment.ref_id }}</dd></div>
+</dl>
+<a class="login-submit" href="/">{{ ui.words("باز کردن محاسبه‌گر", "Open the calculator") }}</a>
+{% elif state == "failed" %}
+<h1 id="pageTitle" class="login-heading" data-fa="پرداخت انجام نشد" data-en="Payment not completed">پرداخت انجام نشد</h1>
+<p class="verify-to">{{ ui.words("خرید لغو شد یا بانک آن را نپذیرفت. اگر پولی از حسابتان کم شده، «بررسی دوباره» را بزنید.", "The purchase was canceled or the bank did not accept it. If money left your account, press “Check again”.") }}</p>
+<a class="login-submit" href="/buy?plan={{ payment.plan }}">{{ ui.words("پرداخت دوباره", "Try again") }}<i class="ti ti-refresh" aria-hidden="true"></i></a>
+<a class="login-submit secondary signup-link" href="/pay/callback?Authority={{ payment.authority }}&amp;Status=OK">{{ ui.words("بررسی دوباره", "Check again") }}</a>
+{% else %}
+<h1 id="pageTitle" class="login-heading" data-fa="نتیجه هنوز معلوم نیست" data-en="We do not know the result yet">نتیجه هنوز معلوم نیست</h1>
+<p class="verify-to">{{ ui.words("جواب درگاه به ما نرسید. دوباره پرداخت نکنید؛ چند لحظه بعد «بررسی دوباره» را بزنید.", "The gateway did not answer us. Do not pay again; press “Check again” in a moment.") }}</p>
+<a class="login-submit" href="{{ again }}">{{ ui.words("بررسی دوباره", "Check again") }}<i class="ti ti-refresh" aria-hidden="true"></i></a>
+{% endif %}
+{% endblock %}

@@ -5,7 +5,7 @@
   let lang = "fa";
   try { if (localStorage.getItem("vd_lang") === "en") lang = "en"; } catch (e) {}
   const t = (fa, en) => lang === "fa" ? fa : en;
-  let users = [];
+  let users = [], payments = null;
 
   const EDUCATION = {
     diploma: ["دیپلم", "High school"], associate: ["کاردانی", "Associate"], bachelor: ["کارشناسی", "Bachelor's"],
@@ -204,6 +204,33 @@
     return li;
   }
 
+  // ── Payments ──
+  function renderPayments() {
+    const list = $("payList");
+    list.innerHTML = "";
+    if (!payments) return;
+    const toman = rial => num(rial / 10) + t(" تومان", " toman");
+    $("payStatus").textContent = payments.length
+      ? t(`${num(payments.length)} پرداخت، جمعاً `, `${num(payments.length)} payments, total `) + toman(payments.reduce((s, p) => s + p.amount_rial, 0))
+      : t("هنوز پرداختی انجام نشده است.", "No payments yet.");
+    for (const p of payments) {
+      const li = el("li");
+      const phone = el("bdi", "", p.username);
+      phone.dir = "ltr";
+      const who = el("span", "", p.display_name ? p.display_name + " · " : "");
+      who.append(phone);
+      li.append(who, el("b", "", toman(p.amount_rial)),
+        el("small", "", [day(p.paid_at), t(`اشتراک ${num(p.months)} ماهه`, `${p.months} months`),
+                         t("شماره پیگیری: ", "Reference: ") + (p.ref_id || "–")].join(" · ")));
+      list.append(li);
+    }
+  }
+
+  async function loadPayments() {
+    try { payments = await api("payments"); renderPayments(); }
+    catch (e) { $("payStatus").textContent = errorText(e.message); }
+  }
+
   async function act(path, body, done) {
     try {
       await api(path, body);
@@ -285,6 +312,7 @@
     document.querySelector(".admin-back i").className = "ti " + (lang === "fa" ? "ti-arrow-right" : "ti-arrow-left");
     renderStats();
     renderList();
+    renderPayments();
   }
   $("langToggle").addEventListener("click", () => {
     lang = lang === "fa" ? "en" : "fa";
@@ -294,4 +322,5 @@
 
   if (lang !== "fa") applyLang();
   load();
+  loadPayments();
 })();

@@ -1,0 +1,21 @@
+{% extends "account_base.html" %}
+{% import "_account.html" as ui with context %}
+{% block title_fa %}قیمت اشتراک{% endblock %}
+{% block title_en %}Pricing{% endblock %}
+{% block card %}
+<h1 id="pageTitle" class="login-heading" data-fa="قیمت اشتراک" data-en="Subscription prices">قیمت اشتراک</h1>
+{% if plans %}
+{{ ui.plan_cards(("/buy" if signed_in else ("/register" if signup_open else "/login")) if can_buy else "") }}
+<ul class="plan-has">
+  <li><i class="ti ti-check" aria-hidden="true"></i>{{ ui.words("همه‌ی امکانات در هر سه اشتراک یکی است؛ فقط مدت فرق می‌کند.", "Every plan has every feature; only the length differs.") }}</li>
+  <li><i class="ti ti-check" aria-hidden="true"></i>{{ ui.words("محاسبه‌ی دوز و حجم برای سگ، گربه، اسب، دام و حیوانات اگزوتیک", "Dose and volume for dogs, cats, horses, farm animals and exotics") }}</li>
+  <li><i class="ti ti-check" aria-hidden="true"></i>{{ ui.words("تمدید زودتر از موعد به روزهای باقی‌مانده اضافه می‌شود.", "Renewing early adds to the days you have left.") }}</li>
+</ul>
+{% if not pay_open %}
+<p class="login-note"><i class="ti ti-clock" aria-hidden="true"></i>{{ ui.words("پرداخت اینترنتی به‌زودی باز می‌شود. اگر ثبت‌نام کنید، همان موقع پیامک می‌گیرید.", "Online payment opens soon. Sign up and we will text you when it does.") }}</p>
+{% endif %}
+{% else %}
+<p class="verify-to">{{ ui.words("قیمت‌ها به‌زودی اعلام می‌شود.", "Prices will be announced soon.") }}</p>
+{% endif %}
+<p class="auth-switch"><a href="/" data-fa="برگشت" data-en="Back">برگشت</a></p>
+{% endblock %}

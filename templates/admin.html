@@ -6,8 +6,8 @@
   <meta name="robots" content="noindex"/>
   <title>مدیریت کاربران — VetDose Pro</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='fonts.css', v=3) }}"/>
-  <link rel="stylesheet" href="{{ url_for('static', filename='tabler-icons.css', v=3) }}"/>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=31) }}"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='tabler-icons.css', v=4) }}"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=32) }}"/>
   <meta name="theme-color" content="#0f1419"/>
   <link rel="icon" type="image/png" sizes="192x192" href="/static/icon_192.png?v=2"/>
 </head>
@@ -84,6 +84,12 @@
     </div>
   </section>
 
+  <section class="card admin-card" aria-labelledby="payTitle">
+    <h2 id="payTitle" class="section-title"><span data-fa="پرداخت‌ها" data-en="Payments">پرداخت‌ها</span></h2>
+    <p id="payStatus" class="login-hint" role="status" aria-live="polite"></p>
+    <ul id="payList" class="admin-pays"></ul>
+  </section>
+
   <section class="card admin-card" aria-labelledby="listTitle">
     <div class="admin-list-head">
       <h2 id="listTitle" class="section-title"><span data-fa="کاربران" data-en="Users">کاربران</span></h2>
@@ -99,6 +105,6 @@
 
 <div id="toast" class="admin-toast" role="status" aria-live="polite" hidden></div>
 
-<script src="{{ url_for('static', filename='admin.js', v=4) }}"></script>
+<script src="{{ url_for('static', filename='admin.js', v=5) }}"></script>
 </body>
 </html>
